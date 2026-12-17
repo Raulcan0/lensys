@@ -1,6 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:lensys/evaluacion/models/evaluacion.dart';
-import 'package:lensys/evaluacion/models/calificacion.dart';
+import 'package:lensys/evaluacion/domain/models/evaluacion.dart';
+import 'package:lensys/evaluacion/domain/models/calificacion.dart';
 import 'package:uuid/uuid.dart';
 
 /// Servicio para gestión de evaluaciones

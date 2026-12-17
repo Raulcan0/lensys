@@ -3,10 +3,11 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
-import '../models/asociado.dart';
-import '../models/empresa.dart';
-import 'principios_screen.dart';
-import '../widgets/drawer_lensys.dart';
+import 'package:lensys/evaluacion/domain/models/asociado.dart';
+import 'package:lensys/evaluacion/domain/nivel.dart';
+import 'package:lensys/evaluacion/domain/models/empresa.dart';
+import 'package:lensys/evaluacion/screens/principios_screen.dart';
+import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
 import 'package:lensys/evaluacion/widgets/chat_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -74,22 +75,13 @@ class _AsociadoScreenState extends State<AsociadoScreen>
       }
 
       // Normalizamos cargo a mayúsculas para robustez
-      ejecutivos =
+      List<Asociado> dePorNivel(Nivel nivel) =>
           asociadosCargados
-              .where((a) => a.cargo.toString().toUpperCase() == 'EJECUTIVO')
+              .where((a) => Nivel.desdeCargoAsociado(a.cargo) == nivel)
               .toList();
-      gerentes =
-          asociadosCargados
-              .where((a) => a.cargo.toString().toUpperCase() == 'GERENTE')
-              .toList();
-      miembros =
-          asociadosCargados
-              .where(
-                (a) =>
-                    a.cargo.toString().toUpperCase() == 'MIEMBRO' ||
-                    a.cargo.toString().toUpperCase() == 'MIEMBRO DE EQUIPO',
-              )
-              .toList();
+      ejecutivos = dePorNivel(Nivel.ejecutivo);
+      gerentes = dePorNivel(Nivel.gerente);
+      miembros = dePorNivel(Nivel.miembro);
 
       if (mounted) setState(() {});
     } catch (e) {
@@ -234,19 +226,20 @@ class _AsociadoScreenState extends State<AsociadoScreen>
 
                     if (!mounted) return;
                     setState(() {
-                      switch (cargoUpper) {
-                        case 'EJECUTIVO':
+                      switch (Nivel.desdeCargoAsociado(cargoUpper)) {
+                        case Nivel.ejecutivo:
                           ejecutivos.add(nuevo);
                           _tabController?.index = 0;
                           break;
-                        case 'GERENTE':
+                        case Nivel.gerente:
                           gerentes.add(nuevo);
                           _tabController?.index = 1;
                           break;
-                        case 'MIEMBRO':
-                        case 'MIEMBRO DE EQUIPO':
+                        case Nivel.miembro:
                           miembros.add(nuevo);
                           _tabController?.index = 2;
+                          break;
+                        case null:
                           break;
                       }
                       progresoAsociado[nuevoId] = 0.0;

@@ -1,7 +1,9 @@
-import 'package:lensys/evaluacion/models/asociado.dart';
-import 'package:lensys/evaluacion/models/calificacion.dart';
-import 'package:lensys/evaluacion/models/empresa.dart';
-import 'package:lensys/evaluacion/models/principio_json.dart';
+import 'package:lensys/evaluacion/domain/models/asociado.dart';
+import 'package:lensys/evaluacion/domain/models/calificacion.dart';
+import 'package:lensys/evaluacion/domain/models/empresa.dart';
+import 'package:lensys/evaluacion/domain/models/principio_json.dart';
+import 'package:lensys/evaluacion/domain/nivel.dart';
+import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/screens/tablas_screen.dart'
     as tablas_screen;
 import 'package:lensys/evaluacion/services/json_service.dart';
@@ -10,7 +12,7 @@ import 'package:flutter/material.dart';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
-import 'comportamiento_evaluacion_screen.dart';
+import 'package:lensys/evaluacion/screens/comportamiento_evaluacion_screen.dart';
 
 class PrincipiosScreen extends StatefulWidget {
   final Empresa empresa;
@@ -38,45 +40,6 @@ class _PrincipiosScreenState extends State<PrincipiosScreen> {
 
   final SupabaseService _supabaseService = SupabaseService();
 
-  // Normaliza variantes de cargo a valores canónicos usados en los JSON
-  // Ejemplos: "M. Equipo", "m.equipo", "Miembro de equipo" -> "MIEMBRO"
-  String _normalizeCargo(String raw) {
-    final s = raw.toUpperCase().replaceAll('.', '').replaceAll(',', '').trim();
-    if (s.contains('MIEMBRO')) return 'MIEMBRO';
-    // Aceptar abreviaturas como "M EQUIPO", "M EQUIPO" o simplemente "M"
-    if (RegExp(r'^M(\s|$)', caseSensitive: false).hasMatch(s)) return 'MIEMBRO';
-    if (s.contains('GERENTE')) return 'GERENTE';
-    if (s.contains('EJECUTIVO')) return 'EJECUTIVO';
-    return s;
-  }
-
-  String nombreDimension(String id) {
-    switch (id) {
-      case '1':
-        return 'IMPULSORES CULTURALES';
-      case '2':
-        return 'MEJORA CONTINUA';
-      case '3':
-        return 'ALINEAMIENTO EMPRESARIAL';
-      default:
-        return 'DIMENSIÓN DESCONOCIDA';
-    }
-  }
-
-  String obtenerNombreDimensionInterna(String id) {
-    // Puedes adaptar esto según tus necesidades internas de nombres
-    switch (id) {
-      case '1':
-        return 'impulsores_culturales';
-      case '2':
-        return 'mejora_continua';
-      case '3':
-        return 'alineamiento_empresarial';
-      default:
-        return 'desconocida';
-    }
-  }
-
   @override
   void initState() {
     super.initState();
@@ -96,13 +59,13 @@ class _PrincipiosScreenState extends State<PrincipiosScreen> {
 
       final todosLosPrincipios =
           datosJson.map((e) => PrincipioJson.fromJson(e)).toList();
-  final cargoNormalizado = _normalizeCargo(widget.asociado.cargo);
+  final cargoNormalizado = Nivel.normalizarCargoJson(widget.asociado.cargo);
 
       final principiosFiltrados =
           todosLosPrincipios.where((p) {
             final niveles = p.nivel
                 .split(',')
-                .map((n) => _normalizeCargo(n))
+                .map((n) => Nivel.normalizarCargoJson(n))
                 .toList();
             return niveles.contains(cargoNormalizado);
           }).toList();
@@ -152,7 +115,7 @@ class _PrincipiosScreenState extends State<PrincipiosScreen> {
       appBar: AppBar(
         title: Center(
           child: Text(
-            nombreDimension(widget.dimensionId),
+            ShingoCatalogo.nombrePorId(widget.dimensionId),
             style: const TextStyle(color: Colors.white),
           ),
         ),
@@ -163,7 +126,7 @@ class _PrincipiosScreenState extends State<PrincipiosScreen> {
             icon: const Icon(Icons.assessment, color: Colors.white),
             onPressed: () {
               String nombreDimensionInternaActual =
-                  obtenerNombreDimensionInterna(widget.dimensionId);
+                  ShingoCatalogo.claveRutaPorId(widget.dimensionId);
               Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -198,7 +161,7 @@ class _PrincipiosScreenState extends State<PrincipiosScreen> {
                         padding: const EdgeInsets.all(16.0),
                         child: Center(
                                           child: Builder(builder: (context) {
-                                            final cargoLabel = _normalizeCargo(widget.asociado.cargo);
+                                            final cargoLabel = Nivel.normalizarCargoJson(widget.asociado.cargo);
                                             final muestra = cargoLabel == 'MIEMBRO' ? 'MIEMBRO DE EQUIPO' : cargoLabel;
                                             return Text(
                                               'EVALUANDO A: ${widget.asociado.nombre}\n'
@@ -361,22 +324,15 @@ class _PrincipiosScreenState extends State<PrincipiosScreen> {
                                                       _,
                                                     ) => ComportamientoEvaluacionScreen(
                                                       principio: principio,
-                                                      cargo:
-                                                          widget.asociado.cargo,
                                                       evaluacionId:
                                                           widget.evaluacionId,
                                                       dimensionId:
                                                           widget.dimensionId,
                                                       empresaId:
                                                           widget.empresa.id,
-                                                      asociadoId:
-                                                          widget.asociado.id,
-                                                      dimension:
-                                                          widget.dimensionId,
                                                       calificacionExistente:
                                                           calificacionActual,
                                                       asociado: widget.asociado,
-                                                      principioNomre: '',
                                                     ),
                                               ),
                                             );

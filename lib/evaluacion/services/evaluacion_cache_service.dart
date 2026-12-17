@@ -1,24 +1,10 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
+import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
+import 'package:lensys/evaluacion/domain/texto.dart';
 import 'package:lensys/evaluacion/screens/tablas_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-
-// Parser local y tolerante para sistemas (List, JSON string, CSV)
-List<String> _parseSistemasDynamic(dynamic raw) {
-  if (raw == null) return <String>[];
-  if (raw is List) return raw.map((s) => s.toString().trim()).where((s) => s.isNotEmpty).toList();
-  if (raw is String) {
-    final str = raw.trim();
-    if (str.isEmpty) return <String>[];
-    try {
-      final decoded = json.decode(str);
-      if (decoded is List) return decoded.map((s) => s.toString().trim()).where((s) => s.isNotEmpty).toList();
-    } catch (_) {}
-    return str.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
-  }
-  return [raw.toString().trim()].where((s) => s.isNotEmpty).toList();
-}
 
 /// Servicio para sincronizar y escuchar las tres dimensiones en todos los dispositivos
 class DimensionesSyncService {
@@ -27,11 +13,8 @@ class DimensionesSyncService {
   >
   dimensionesNotifier =
       ValueNotifier<Map<String, Map<String, List<Map<String, dynamic>>>>>(
-        {
-          'Dimensión 1': {},
-          'Dimensión 2': {},
-          'Dimensión 3': {},
-        });
+        ShingoCatalogo.tablaVacia(),
+      );
 
   /// Sincroniza las tres dimensiones desde la base remota y actualiza el notifier
   static Future<void> syncTodasDimensiones(String empresaId) async {
@@ -44,11 +27,7 @@ class DimensionesSyncService {
     final List<Map<String, dynamic>> calificaciones =
         List<Map<String, dynamic>>.from(response);
 
-    final Map<String, Map<String, List<Map<String, dynamic>>>> tabla = {
-      'Dimensión 1': {},
-      'Dimensión 2': {},
-      'Dimensión 3': {},
-    };
+    final TablaDatos tabla = ShingoCatalogo.tablaVacia();
 
     for (final cal in calificaciones) {
       final dimensionId = cal['id_dimension']?.toString() ?? '1';
@@ -61,16 +40,12 @@ class DimensionesSyncService {
     final puntaje = (cal['puntaje'] ?? 0) as int;
 
     // Usar parser tolerante (soporta List, JSON-string, CSV)
-    final List<String> sistemas = _parseSistemasDynamic(sistemasRaw)
+    final List<String> sistemas = parseSistemas(sistemasRaw)
       .map((s) => s.titleCase())
       .toList();
 
       final String dimensionNombre =
-          dimensionId == '2'
-              ? 'Dimensión 2'
-              : dimensionId == '3'
-              ? 'Dimensión 3'
-              : 'Dimensión 1';
+          ShingoCatalogo.claveInternaDeIdDimension(dimensionId);
 
       String capitalizar(String s) {
         if (s.isEmpty) return s;
@@ -213,7 +188,7 @@ class EvaluacionCacheService {
     await init();
     final raw = _prefs!.getString(_keyTablaDatos);
     if (raw == null || raw.isEmpty) {
-      return {'Dimensión 1': {}, 'Dimensión 2': {}, 'Dimensión 3': {}};
+      return ShingoCatalogo.tablaVacia();
     }
     try {
       final decoded = jsonDecode(raw) as Map<String, dynamic>;
@@ -249,7 +224,7 @@ class EvaluacionCacheService {
         return MapEntry(dim, sub);
       });
     } catch (e) {
-      return {'Dimensión 1': {}, 'Dimensión 2': {}, 'Dimensión 3': {}};
+      return ShingoCatalogo.tablaVacia();
     }
   }
 
@@ -265,11 +240,7 @@ class EvaluacionCacheService {
     final List<Map<String, dynamic>> calificaciones =
         List<Map<String, dynamic>>.from(response);
 
-    final Map<String, Map<String, List<Map<String, dynamic>>>> tabla = {
-      'Dimensión 1': {},
-      'Dimensión 2': {},
-      'Dimensión 3': {},
-    };
+    final TablaDatos tabla = ShingoCatalogo.tablaVacia();
 
     for (final cal in calificaciones) {
       final dimensionId = cal['id_dimension']?.toString() ?? '1';
@@ -282,15 +253,12 @@ class EvaluacionCacheService {
     final puntaje = (cal['puntaje'] ?? 0) as int;
 
     // Usar parser tolerante (soporta List, JSON-string, CSV)
-    final List<String> sistemas = _parseSistemasDynamic(sistemasRaw)
+    final List<String> sistemas = parseSistemas(sistemasRaw)
       .map((s) => s.titleCase())
       .toList();
 
-      final String dimensionNombre = switch (dimensionId) {
-        '2' => 'Dimensión 2',
-        '3' => 'Dimensión 3',
-        _ => 'Dimensión 1',
-      };
+      final String dimensionNombre =
+          ShingoCatalogo.claveInternaDeIdDimension(dimensionId);
 
       String capitalizar(String s) {
         if (s.isEmpty) return s;

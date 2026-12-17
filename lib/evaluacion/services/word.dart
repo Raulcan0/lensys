@@ -3,8 +3,8 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
-import 'package:lensys/evaluacion/models/reporte_comportamiento.dart';
-export 'package:lensys/evaluacion/models/reporte_comportamiento.dart';
+import 'package:lensys/evaluacion/domain/models/reporte_comportamiento.dart';
+export 'package:lensys/evaluacion/domain/models/reporte_comportamiento.dart';
 
 class ReporteWordService {
   static Future<String> generarReporteWord(

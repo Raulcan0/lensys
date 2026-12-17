@@ -1,10 +1,10 @@
 // lib/screens/detalles_evaluacion.dart
 
-import 'package:lensys/evaluacion/models/empresa.dart';
+import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/screens/dashboard_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
-import '../widgets/drawer_lensys.dart';
+import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
 // Nueva importación
 
 class DetallesEvaluacionScreen extends StatefulWidget {

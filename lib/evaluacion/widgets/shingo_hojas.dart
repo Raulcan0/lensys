@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import '../screens/shingo_result.dart';
-import 'menu_reportes.dart';
+import 'package:lensys/evaluacion/screens/shingo_result.dart';
+import 'package:lensys/evaluacion/widgets/menu_reportes.dart';
 
 class HojaShingoWidget extends StatefulWidget {
   final String titulo;

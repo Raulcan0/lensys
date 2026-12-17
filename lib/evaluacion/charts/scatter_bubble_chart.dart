@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 
 class ScatterData {
   final double x;
@@ -21,18 +22,7 @@ class ScatterBubbleChart extends StatelessWidget {
   final List<ScatterData> data;
   final bool isDetail;
 
-  static const List<String> principleNames = [
-    'Respetar A Cada Individuo',
-    'Liderar Con Humildad',
-    'Buscar La Perfección',
-    'Abrazar El Pensamiento Científico',
-    'Enfocarse En El Proceso',
-    'Asegurar la Calidad en la Fuente',
-    'Mejorar el Flujo y Jalón de Valor',
-    'Pensar Sistémicamente',
-    'Crear Constancia de Propósito',
-    'Crear Valor para el Cliente',
-  ];
+  static const List<String> principleNames = ShingoCatalogo.principios;
 
   const ScatterBubbleChart({
     super.key,

@@ -3,8 +3,8 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
-import 'package:lensys/evaluacion/models/reporte_comportamiento.dart';
-export 'package:lensys/evaluacion/models/reporte_comportamiento.dart';
+import 'package:lensys/evaluacion/domain/models/reporte_comportamiento.dart';
+export 'package:lensys/evaluacion/domain/models/reporte_comportamiento.dart';
 
 class ReportePdfService {
   static Future<Uint8List> generarReportePdf(

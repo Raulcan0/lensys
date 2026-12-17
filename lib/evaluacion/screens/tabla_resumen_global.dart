@@ -1,9 +1,10 @@
 import 'package:lensys/evaluacion/screens/shingo_result.dart';
 import 'package:lensys/evaluacion/widgets/tabla_puntuacion_global.dart';
 import 'package:flutter/material.dart';
+import 'package:lensys/evaluacion/domain/scoring_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../widgets/tabla_shingo.dart';
-import '../widgets/termometro.dart';
+import 'package:lensys/evaluacion/widgets/tabla_shingo.dart';
+import 'package:lensys/evaluacion/widgets/termometro.dart';
 import 'package:lensys/evaluacion/screens/tablas_screen.dart';
 
 class TablaResumenGlobal extends ConsumerWidget {
@@ -17,7 +18,9 @@ class TablaResumenGlobal extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // Calcular puntos globales (máx 800)
-    final puntosGlobales = AuxTablaService.obtenerTotalPuntosGlobal();
+    final puntosGlobales = ScoringService.totalPuntosGlobal(
+      TablasDimensionScreen.tablaDatos,
+    );
 
     // Obtener resumen Shingo actual
     final resumenShingo =
@@ -49,11 +52,6 @@ class TablaResumenGlobal extends ConsumerWidget {
               // ======================================================
               TablaPuntuacionGlobal(
                 promediosPorDimension: promediosPorDimension,
-                puntuacionGlobal: const {
-                  'Dimensión 1': 250.0,
-                  'Dimensión 2': 350.0,
-                  'Dimensión 3': 200.0,
-                },
               ),
               const SizedBox(height: 32),
 

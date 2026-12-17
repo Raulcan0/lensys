@@ -2,9 +2,11 @@
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:lensys/evaluacion/models/empresa.dart';
+import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/screens/asociado_screen.dart';
 import 'package:lensys/evaluacion/screens/empresas_screen.dart';
+import 'package:lensys/evaluacion/domain/scoring_service.dart';
+import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/screens/tablas_screen.dart';
 import 'package:lensys/evaluacion/screens/shingo_result.dart' as shingo_screen;
 import 'package:lensys/evaluacion/screens/tabla_resumen_global.dart';
@@ -105,11 +107,7 @@ class _DimensionesScreenState extends State<DimensionesScreen> {
       await cache.limpiarEvaluacionCompleta();
 
       // Reiniciar tablas en memoria y persistir estado vacío
-      TablasDimensionScreen.tablaDatos = {
-        'Dimensión 1': {},
-        'Dimensión 2': {},
-        'Dimensión 3': {},
-      };
+      TablasDimensionScreen.tablaDatos = ShingoCatalogo.tablaVacia();
       await cache.guardarTablas(TablasDimensionScreen.tablaDatos);
       TablasDimensionScreen.dataChanged.value = !TablasDimensionScreen.dataChanged.value;
 
@@ -121,13 +119,7 @@ class _DimensionesScreenState extends State<DimensionesScreen> {
       // Reset en memoria de las hojas Shingo y persistir vacío
       try {
         shingo_screen.ShingoCategorias.tablaShingo = {
-          for (var cat in [
-            'seguridad/medio/ambiente/moral',
-            'satisfacción del cliente',
-            'calidad',
-            'costo/productividad',
-            'entregas',
-          ])
+          for (var cat in ShingoCatalogo.categoriasResultados)
             cat: shingo_screen.ShingoResultData()
         };
         await shingo_screen.ShingoCategorias.guardarTablaShingo();
@@ -139,11 +131,7 @@ class _DimensionesScreenState extends State<DimensionesScreen> {
       } catch (_) {}
 
       try {
-        DimensionesSyncService.dimensionesNotifier.value = {
-          'Dimensión 1': {},
-          'Dimensión 2': {},
-          'Dimensión 3': {},
-        };
+        DimensionesSyncService.dimensionesNotifier.value = ShingoCatalogo.tablaVacia();
       } catch (_) {}
 
       if (mounted) {
@@ -271,7 +259,7 @@ class _DimensionesScreenState extends State<DimensionesScreen> {
                                 );
                               if (mounted) setState(() {});
                             } else if (index == 4) {
-                              final promediosPorDimension = AuxTablaService.obtenerPromediosPorDimensionYCargo();
+                              final promediosPorDimension = ScoringService.promediosPorDimensionYCargo(TablasDimensionScreen.tablaDatos);
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(

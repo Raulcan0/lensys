@@ -1,5 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:lensys/evaluacion/models/empresa.dart';
+import 'package:lensys/evaluacion/domain/models/empresa.dart';
 
 /// Servicio para gestión de empresas
 class EmpresaService {

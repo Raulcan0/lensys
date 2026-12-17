@@ -27,7 +27,6 @@ class Calificacion {
     required this.sistemas,
     this.evidenciaUrl,
     required this.cargo,
-    required String principio,
   });
 
   factory Calificacion.fromMap(Map<String, dynamic> map) {
@@ -67,8 +66,6 @@ class Calificacion {
       evidenciaUrl: map['evidencia_url']?.toString(),
       // Preserve casing provided by the client/DB so we can store normalized Title Case
       cargo: (map['cargo'] ?? '').toString(),
-      // legacy constructor param kept for compatibility
-      principio: '',
     );
   }
 

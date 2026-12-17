@@ -3,7 +3,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:lensys/evaluacion/models/empresa.dart';
+import 'package:lensys/evaluacion/domain/models/empresa.dart';
+import 'package:lensys/evaluacion/domain/scoring_service.dart';
 import 'package:lensys/evaluacion/providers/text_size_provider.dart';
 import 'package:lensys/evaluacion/screens/dashboard_screen.dart';
 import 'package:lensys/evaluacion/screens/detalles_evaluacion.dart';
@@ -128,7 +129,9 @@ class DrawerLensys extends ConsumerWidget {
               onTap: () {
                 if (_noEmpresa(context, empresa)) return;
                 final promediosPorDimension =
-                    AuxTablaService.obtenerPromediosParaDetalles();
+                    ScoringService.promediosParaDetalles(
+                  TablasDimensionScreen.tablaDatos,
+                );
                 final dimensiones = promediosPorDimension.keys.toList();
                 if (dimensiones.isEmpty) {
                   ScaffoldMessenger.of(context).showSnackBar(

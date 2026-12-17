@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'dart:math';
 
 class SistemasRolScreen extends StatelessWidget {
@@ -42,26 +43,7 @@ class HorizontalBarSystemsChart extends StatelessWidget {
   final double maxY;
   final List<String> sistemasOrdenados;
 
-  static const List<String> _sistemasOrdenados = [
-    'Ambiental',
-    'Compromiso',
-    'Comunicación',
-    'Despliegue de Estrategia',
-    'Desarrollo de Personal',
-    'EHS',
-    'Gestión Visual',    
-    'Ideas de Mejora',
-    'Involucramiento',
-    'Medición',
-    'Planificación y Programación',
-    'Recompensas',
-    'Reconocimiento',
-    'Seguridad',
-    'Sistemas de Mejora',
-    'Solución de Problemas',
-    'Voz del Cliente',
-    'Visitas al Gemba',
-  ];
+  static const List<String> _sistemasOrdenados = ShingoCatalogo.sistemas;
 
   const HorizontalBarSystemsChart({
     super.key,

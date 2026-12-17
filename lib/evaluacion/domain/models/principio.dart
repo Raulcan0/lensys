@@ -1,4 +1,4 @@
-import 'package:lensys/evaluacion/models/comportamiento.dart';
+import 'package:lensys/evaluacion/domain/models/comportamiento.dart';
 
 class Principio {
   final String id;

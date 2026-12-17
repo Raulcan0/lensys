@@ -1,4 +1,4 @@
-import 'package:lensys/evaluacion/models/principio.dart';
+import 'package:lensys/evaluacion/domain/models/principio.dart';
 
 class Dimension {
   final String id;

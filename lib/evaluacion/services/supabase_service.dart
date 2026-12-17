@@ -3,11 +3,11 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:lensys/evaluacion/models/asociado.dart';
-import 'package:lensys/evaluacion/models/calificacion.dart';
-import 'package:lensys/evaluacion/models/empresa.dart';
-import 'package:lensys/evaluacion/models/evaluacion.dart';
-import 'package:lensys/evaluacion/models/level_averages.dart';
+import 'package:lensys/evaluacion/domain/models/asociado.dart';
+import 'package:lensys/evaluacion/domain/models/calificacion.dart';
+import 'package:lensys/evaluacion/domain/models/empresa.dart';
+import 'package:lensys/evaluacion/domain/models/evaluacion.dart';
+import 'package:lensys/evaluacion/domain/scoring_service.dart';
 import 'package:lensys/evaluacion/screens/tablas_screen.dart';
 import 'package:lensys/evaluacion/services/calap.dart';
 import 'package:lensys/evaluacion/services/evaluacion_cache_service.dart';
@@ -330,300 +330,6 @@ class SupabaseService {
     return publicUrl;
   }
 
-  Future<List<LevelAverages>> getDimensionAverages(String evaluacionId) async {
-    final response = await _client
-        .from('promedios_comportamientos')
-        .select('dimension, nivel, valor')
-        .eq('evaluacion_id', evaluacionId);
-
-    final Map<String, Map<String, List<double>>> tempAverages = {};
-
-    for (final row in response) {
-      final dimension = row['dimension'] as String;
-      final nivel = row['nivel'] as String;
-      final valor = (row['valor'] as num?)?.toDouble() ?? 0.0;
-
-      tempAverages.putIfAbsent(dimension, () => {});
-      tempAverages[dimension]!.putIfAbsent(nivel, () => []);
-      tempAverages[dimension]![nivel]!.add(valor);
-    }
-
-    final List<LevelAverages> result = [];
-    int idCounter = 0;
-
-    tempAverages.forEach((dimensionName, niveles) {
-      double sumEjecutivo = 0;
-      int countEjecutivo = 0;
-      double sumGerente = 0;
-      int countGerente = 0;
-      double sumMiembro = 0;
-      int countMiembro = 0;
-
-      for (var v in (niveles['Ejecutivo'] ?? [])) {
-        sumEjecutivo += v;
-        countEjecutivo++;
-      }
-      for (var v in (niveles['Gerente'] ?? [])) {
-        sumGerente += v;
-        countGerente++;
-      }
-      for (var v in (niveles['Miembro'] ?? [])) {
-        sumMiembro += v;
-        countMiembro++;
-      }
-
-      final avgEjecutivo =
-          countEjecutivo > 0 ? sumEjecutivo / countEjecutivo : 0.0;
-      final avgGerente = countGerente > 0 ? sumGerente / countGerente : 0.0;
-      final avgMiembro = countMiembro > 0 ? sumMiembro / countMiembro : 0.0;
-      final avgGeneral = (avgEjecutivo + avgGerente + avgMiembro) / 3;
-
-      int dimensionIdNumeric =
-          int.tryParse(dimensionName.replaceAll(RegExp(r'[^0-9]'), '')) ??
-          idCounter;
-
-      result.add(
-        LevelAverages(
-          id: idCounter++,
-          nombre: dimensionName,
-          ejecutivo: double.parse(avgEjecutivo.toStringAsFixed(2)),
-          gerente: double.parse(avgGerente.toStringAsFixed(2)),
-          miembro: double.parse(avgMiembro.toStringAsFixed(2)),
-          dimensionId: dimensionIdNumeric,
-          general: double.parse(avgGeneral.toStringAsFixed(2)),
-          nivel: '',
-        ),
-      );
-    });
-    return result;
-  }
-
-  Future<List<LevelAverages>> getLevelLineData(String evaluacionId) async {
-    final response = await _client
-        .from('promedios_comportamientos')
-        .select('nivel, valor')
-        .eq('evaluacion_id', evaluacionId);
-
-    final Map<String, List<double>> tempAverages = {};
-
-    for (final row in response) {
-      final nivel = row['nivel'] as String;
-      final valor = (row['valor'] as num?)?.toDouble() ?? 0.0;
-      tempAverages.putIfAbsent(nivel, () => []);
-      tempAverages[nivel]!.add(valor);
-    }
-
-    final List<LevelAverages> result = [];
-    int idCounter = 0;
-
-    tempAverages.forEach((nivelName, valores) {
-      double sum = valores.fold(0.0, (prev, el) => prev + el);
-      double avg = valores.isNotEmpty ? sum / valores.length : 0.0;
-
-      double ejecutivo = 0.0, gerente = 0.0, miembro = 0.0;
-      if (nivelName.toLowerCase() == 'ejecutivo') ejecutivo = avg;
-      if (nivelName.toLowerCase() == 'gerente') gerente = avg;
-      if (nivelName.toLowerCase() == 'miembro') miembro = avg;
-
-      result.add(
-        LevelAverages(
-          id: idCounter++,
-          nombre: nivelName,
-          ejecutivo: double.parse(ejecutivo.toStringAsFixed(2)),
-          gerente: double.parse(gerente.toStringAsFixed(2)),
-          miembro: double.parse(miembro.toStringAsFixed(2)),
-          dimensionId: 0,
-          general: double.parse(avg.toStringAsFixed(2)),
-          nivel: nivelName,
-        ),
-      );
-    });
-    return result;
-  }
-
-  Future<List<LevelAverages>> getPrinciplesAverages(String evaluacionId) async {
-    final response = await _client
-        .from('promedios_comportamientos')
-        .select('principio, nivel, valor')
-        .eq('evaluacion_id', evaluacionId);
-
-    final Map<String, Map<String, List<double>>> tempAverages =
-        {}; // principio -> (nivel -> [valores])
-
-    for (final row in response) {
-      final principio = row['principio'] as String;
-      final nivel = row['nivel'] as String;
-      final valor = (row['valor'] as num?)?.toDouble() ?? 0.0;
-
-      tempAverages.putIfAbsent(principio, () => {});
-      tempAverages[principio]!.putIfAbsent(nivel, () => []);
-      tempAverages[principio]![nivel]!.add(valor);
-    }
-
-    final List<LevelAverages> result = [];
-    int idCounter = 0;
-
-    tempAverages.forEach((principioName, niveles) {
-      double sumEjecutivo = 0, sumGerente = 0, sumMiembro = 0;
-      int countEjecutivo = 0, countGerente = 0, countMiembro = 0;
-
-      for (var v in (niveles['Ejecutivo'] ?? [])) {
-        sumEjecutivo += v;
-        countEjecutivo++;
-      }
-      for (var v in (niveles['Gerente'] ?? [])) {
-        sumGerente += v;
-        countGerente++;
-      }
-      for (var v in (niveles['Miembro'] ?? [])) {
-        sumMiembro += v;
-        countMiembro++;
-      }
-
-      final avgEjecutivo =
-          countEjecutivo > 0 ? sumEjecutivo / countEjecutivo : 0.0;
-      final avgGerente = countGerente > 0 ? sumGerente / countGerente : 0.0;
-      final avgMiembro = countMiembro > 0 ? sumMiembro / countMiembro : 0.0;
-      final avgGeneral = (avgEjecutivo + avgGerente + avgMiembro) / 3;
-
-      // Asumimos que los principios no tienen un ID numérico fácilmente extraíble del nombre.
-      // Usamos el contador para el ID del LevelAverage.
-      // El dimensionId no es directamente aplicable aquí.
-      result.add(
-        LevelAverages(
-          id: idCounter++,
-          nombre: principioName,
-          ejecutivo: double.parse(avgEjecutivo.toStringAsFixed(2)),
-          gerente: double.parse(avgGerente.toStringAsFixed(2)),
-          miembro: double.parse(avgMiembro.toStringAsFixed(2)),
-          dimensionId:
-              0, // No es específico de una dimensión en este contexto de resumen
-          general: double.parse(avgGeneral.toStringAsFixed(2)),
-          nivel: '',
-        ),
-      );
-    });
-    return result;
-  }
-
-  Future<List<LevelAverages>> getBehaviorAverages(String evaluacionId) async {
-    final response = await _client
-        .from('promedios_comportamientos')
-        .select('comportamiento, nivel, valor')
-        .eq('evaluacion_id', evaluacionId);
-
-    final Map<String, Map<String, List<double>>> tempAverages =
-        {}; // comportamiento -> (nivel -> [valores])
-
-    for (final row in response) {
-      final comportamiento = row['comportamiento'] as String;
-      final nivel = row['nivel'] as String;
-      final valor = (row['valor'] as num?)?.toDouble() ?? 0.0;
-
-      tempAverages.putIfAbsent(comportamiento, () => {});
-      tempAverages[comportamiento]!.putIfAbsent(nivel, () => []);
-      tempAverages[comportamiento]![nivel]!.add(valor);
-    }
-
-    final List<LevelAverages> result = [];
-    int idCounter = 0;
-
-    tempAverages.forEach((comportamientoName, niveles) {
-      double sumEjecutivo = 0, sumGerente = 0, sumMiembro = 0;
-      int countEjecutivo = 0, countGerente = 0, countMiembro = 0;
-
-      for (var v in (niveles['Ejecutivo'] ?? [])) {
-        sumEjecutivo += v;
-        countEjecutivo++;
-      }
-      for (var v in (niveles['Gerente'] ?? [])) {
-        sumGerente += v;
-        countGerente++;
-      }
-      for (var v in (niveles['Miembro'] ?? [])) {
-        sumMiembro += v;
-        countMiembro++;
-      }
-
-      final avgEjecutivo =
-          countEjecutivo > 0 ? sumEjecutivo / countEjecutivo : 0.0;
-      final avgGerente = countGerente > 0 ? sumGerente / countGerente : 0.0;
-      final avgMiembro = countMiembro > 0 ? sumMiembro / countMiembro : 0.0;
-      final avgGeneral = (avgEjecutivo + avgGerente + avgMiembro) / 3;
-
-      result.add(
-        LevelAverages(
-          id: idCounter++,
-          nombre: comportamientoName,
-          ejecutivo: double.parse(avgEjecutivo.toStringAsFixed(2)),
-          gerente: double.parse(avgGerente.toStringAsFixed(2)),
-          miembro: double.parse(avgMiembro.toStringAsFixed(2)),
-          dimensionId:
-              0, // No es específico de una dimensión en este contexto de resumen
-          general: double.parse(avgGeneral.toStringAsFixed(2)),
-          nivel: '',
-        ),
-      );
-    });
-    return result;
-  }
-
-  Future<List<LevelAverages>> getSystemAverages(String evaluacionId) async {
-    final response = await _client
-        .from('promedios_sistemas')
-        .select('sistema, nivel, conteo')
-        .eq('evaluacion_id', evaluacionId);
-
-    final Map<String, Map<String, int>> tempCounts =
-        {}; // sistema -> (nivel -> conteo_total)
-
-    for (final row in response) {
-      final sistema = row['sistema'] as String;
-      final nivel = row['nivel'] as String;
-      final conteo = (row['conteo'] as num?)?.toInt() ?? 0;
-
-      tempCounts.putIfAbsent(sistema, () => {});
-      tempCounts[sistema]!.update(
-        nivel,
-        (existing) => existing + conteo,
-        ifAbsent: () => conteo,
-      );
-    }
-
-    final List<LevelAverages> result = [];
-    int idCounter = 0;
-
-    tempCounts.forEach((sistemaName, niveles) {
-      final conteoEjecutivo = (niveles['Ejecutivo'] ?? 0).toDouble();
-      final conteoGerente = (niveles['Gerente'] ?? 0).toDouble();
-      final conteoMiembro = (niveles['Miembro'] ?? 0).toDouble();
-
-      // Para sistemas, 'general' podría ser la suma de conteos o un promedio de ellos.
-      // Usaremos la suma de los conteos como valor "general" para representar la actividad total del sistema.
-      // O, si se prefiere un promedio, podría ser (conteoEjecutivo + conteoGerente + conteoMiembro) / 3.
-      // Por coherencia con los otros gráficos que muestran promedios, un promedio de los conteos podría ser más adecuado
-      // si estos valores se van a comparar o mostrar de manera similar.
-      // Sin embargo, dado que son conteos, la suma podría ser más intuitiva.
-      // Optaré por un promedio de los conteos para mantener la escala si se grafican juntos.
-      final generalValue =
-          (conteoEjecutivo + conteoGerente + conteoMiembro) / 3;
-
-      result.add(
-        LevelAverages(
-          id: idCounter++,
-          nombre: sistemaName,
-          ejecutivo: conteoEjecutivo,
-          gerente: conteoGerente,
-          miembro: conteoMiembro,
-          dimensionId: 0,
-          general: double.parse(generalValue.toStringAsFixed(2)),
-          nivel: '',
-        ),
-      );
-    });
-    return result;
-  }
-
   Future<double> obtenerProgresoAsociado({
     required String evaluacionId,
     required String asociadoId,
@@ -636,10 +342,7 @@ class SupabaseService {
         .eq('id_empresa', evaluacionId)
         .eq('id_dimension', int.tryParse(dimensionId) ?? -1);
 
-    final total = response.length;
-    final mapaTotales = {'1': 6, '2': 14, '3': 8};
-    final totalDimension = mapaTotales[dimensionId] ?? 1;
-    return total / totalDimension;
+    return ScoringService.progresoDimension(response.length, dimensionId);
   }
 
   Future<double> obtenerProgresoDimension(
@@ -653,11 +356,10 @@ class SupabaseService {
           .eq('id_empresa', empresaId)
           .eq('id_dimension', int.tryParse(dimensionId) ?? -1);
 
-      final total = (response as List).length;
-      const mapaTotales = {'1': 6, '2': 14, '3': 8};
-      final totalDimension = mapaTotales[dimensionId] ?? 1;
-
-      return total / totalDimension;
+      return ScoringService.progresoDimension(
+        (response as List).length,
+        dimensionId,
+      );
     } catch (e) {
       return 0.0; // Return 0.0 in case of an error
     }
@@ -695,10 +397,7 @@ class SupabaseService {
               .toSet()
               .length;
 
-      const mapaTotales = {'1': 6, '2': 14, '3': 8};
-      final totalDimension = mapaTotales[dimensionId] ?? 1;
-
-      return evaluados / totalDimension;
+      return ScoringService.progresoDimension(evaluados, dimensionId);
     } catch (e) {
       return 0.0;
     }

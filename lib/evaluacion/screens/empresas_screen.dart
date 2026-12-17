@@ -7,8 +7,8 @@ import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
-import '../models/empresa.dart';
-import 'dimensiones_screen.dart';
+import 'package:lensys/evaluacion/domain/models/empresa.dart';
+import 'package:lensys/evaluacion/screens/dimensiones_screen.dart';
 
 // Servicio para empresas
 final empresaService = EmpresaService();

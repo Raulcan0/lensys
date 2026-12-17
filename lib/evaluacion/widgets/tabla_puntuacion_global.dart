@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lensys/evaluacion/domain/nivel.dart';
 
 class TablaPuntuacionGlobal extends StatelessWidget {
   final Map<String, Map<String, double>> promediosPorDimension;
@@ -6,7 +7,6 @@ class TablaPuntuacionGlobal extends StatelessWidget {
   const TablaPuntuacionGlobal({
     super.key,
     required this.promediosPorDimension,
-    required Map<String, double> puntuacionGlobal,
   });
 
   static const List<Map<String, dynamic>> sections = [
@@ -36,13 +36,7 @@ class TablaPuntuacionGlobal extends StatelessWidget {
     },
   ];
 
-  String _normalizeCargo(String c) {
-    final up = c.toUpperCase().replaceAll(RegExp(r'\s+'), ' ').trim();
-    if (up == 'MIEMBRO' || up == 'MIEMBRO DE EQUIPO' || up == 'MIEMBROS') {
-      return 'MIEMBROS DE EQUIPO';
-    }
-    return up;
-  }
+  String _normalizeCargo(String c) => Nivel.normalizarCargoPlural(c);
 
   double _valorCargo5(String dimensionId, String cargo) {
     final mapa = promediosPorDimension[dimensionId];

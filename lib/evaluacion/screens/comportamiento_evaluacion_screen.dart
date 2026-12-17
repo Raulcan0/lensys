@@ -1,7 +1,9 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'dart:typed_data';
-import 'package:lensys/evaluacion/models/calificacion.dart';
+import 'package:lensys/evaluacion/domain/models/calificacion.dart';
+import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
+import 'package:lensys/evaluacion/domain/texto.dart';
 import 'package:lensys/evaluacion/services/calificacion_service.dart';
 import 'package:lensys/evaluacion/services/storage_service.dart';
 import 'package:lensys/evaluacion/widgets/sistemas_asociados.dart';
@@ -15,68 +17,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:uuid/uuid.dart';
 
-import 'package:lensys/evaluacion/models/principio_json.dart';
-import 'package:lensys/evaluacion/models/asociado.dart';
-
-/// Sistemas sugeridos por comportamiento
-const Map<String, String> sistemasRecomendadosPorComportamiento = {
-  "Soporte": "Desarrollo de Personal, Medición, Reconocimiento",
-  "Reconocer":
-      "Medición, Involucramiento, Reconocimiento, Desarrollo de Personal",
-  "Comunidad": "Seguridad, Ambiental, EHS, Compromiso, Desarrollo de Personal",
-  "Liderazgo de Servidor": "Desarrollo de Personal",
-  "Valorar": "Desarrollo de Personal, Involucramiento",
-  "Empoderar": "Medición, Reconocimiento, Desarrollo de Personal",
-  "Mentalidad": "Sistemas de Mejora",
-  "Estructura": "Sistemas de Mejora",
-  "Reflexionar": "Solución de Problemas",
-  "Análisis": "Solución de Problemas",
-  "Colaborar": "Solución de Problemas",
-  "Comprender": "Solución de Problemas, Gestión Visual",
-  "Diseño": "Sistemas de Mejora, Gestión Visual",
-  "Atribución": "Sistemas de Mejora, Solución de Problemas",
-  "A Prueba de Errores": "Sistemas de Mejora, Solución de Problemas",
-  "Propiedad": "Sistemas de Mejora, Solución de Problemas",
-  "Conectar": "Sistemas de Mejora",
-  "Ininterrumpido": "Planificación y Programación, Sistemas de Mejora",
-  "Demanda": "Planificación y Programación",
-  "Eliminar": "Voz de cliente, Sistemas de Mejora",
-  "Optimizar": "Sistemas de Mejora, Despliegue de Estrategia",
-  "Impacto": "Sistemas de Mejora",
-  "Alinear": "Despliegue de Estrategia",
-  "Aclarar": "Comunicación, Despliegue de Estrategia",
-  "Comunicar": "Comunicación, Despliegue de Estrategia",
-  "Relación": "Voz del Cliente",
-  "Valor": "Voz del Cliente",
-  "Medida":
-      "Despliegue de Estrategia, Medición, Voz del Cliente, Recompensas, Reconocimientos",
-};
-
-/// Normaliza strings como "d2", "D3", "2" -> 2..3; fallback 1
-int _dimensionNumero(String raw) {
-  final m = RegExp(r'\d+').firstMatch(raw);
-  final n = int.tryParse(m?.group(0) ?? '') ?? 1;
-  if (n < 1 || n > 3) return 1;
-  return n;
-}
-
-/// Retorna la clave que TablasDimensionScreen espera: "Dimensión N"
-String obtenerNombreDimensionInterna(String raw) {
-  switch (_dimensionNumero(raw)) {
-    case 1:
-      return 'Dimensión 1';
-    case 2:
-      return 'Dimensión 2';
-    case 3:
-      return 'Dimensión 3';
-    default:
-      return 'Dimensión 1';
-  }
-}
+import 'package:lensys/evaluacion/domain/models/principio_json.dart';
+import 'package:lensys/evaluacion/domain/models/asociado.dart';
 
 class ComportamientoEvaluacionScreen extends ConsumerStatefulWidget {
   final PrincipioJson principio;
-  final String principioNomre;
   final Asociado asociado;
   final String evaluacionId;
   final String dimensionId; // puede venir "d1" o "1"
@@ -88,13 +33,9 @@ class ComportamientoEvaluacionScreen extends ConsumerStatefulWidget {
     required this.principio,
     required this.asociado,
     required this.evaluacionId,
-    required this.principioNomre,
     required this.dimensionId,
     required this.empresaId,
     this.calificacionExistente,
-    required String dimension,
-    required String cargo,
-    required String asociadoId,
   });
 
   @override
@@ -127,20 +68,6 @@ class _ComportamientoEvaluacionScreenState
     } else {
       calificacion = 0;
     }
-  }
-
-  String _normalizeTitle(String raw) {
-    final s = raw.toString().trim();
-    if (s.isEmpty) return '';
-    return s
-        .split(RegExp(r"\s+"))
-        .map(
-          (w) =>
-              w.isEmpty
-                  ? w
-                  : (w[0].toUpperCase() + w.substring(1).toLowerCase()),
-        )
-        .join(' ');
   }
 
   Future<void> _saveSelectedSystems(List<String> selected) async {
@@ -205,9 +132,9 @@ class _ComportamientoEvaluacionScreenState
       final nombreComp =
           widget.principio.benchmarkComportamiento.split(':').first.trim();
       // Normalizar principio y cargo para guardado (mantener texto legible)
-      final principioNorm = _normalizeTitle(widget.principio.nombre);
-      final cargoNorm = _normalizeTitle(widget.asociado.cargo);
-      final dimIdNum = _dimensionNumero(widget.dimensionId);
+      final principioNorm = normalizarTitulo(widget.principio.nombre);
+      final cargoNorm = normalizarTitulo(widget.asociado.cargo);
+      final dimIdNum = ShingoCatalogo.numeroDimension(widget.dimensionId);
 
       // Buscar calificación existente si no vino por parámetro
       final existente =
@@ -257,7 +184,6 @@ class _ComportamientoEvaluacionScreenState
         observaciones: obs,
         sistemas: sistemasSeleccionados,
         evidenciaUrl: evidenciaUrl,
-        principio: principioNorm,
         principioNombre: principioNorm,
       );
 
@@ -274,7 +200,7 @@ class _ComportamientoEvaluacionScreenState
       // Actualiza tabla en memoria y cache (esto ya togglea dataChanged)
       await TablasDimensionScreen.actualizarDato(
         widget.evaluacionId,
-        dimension: obtenerNombreDimensionInterna(widget.dimensionId),
+        dimension: ShingoCatalogo.claveInternaDesde(widget.dimensionId),
         comportamiento: nombreComp,
         cargo: cargoNorm,
         valor: calificacion,
@@ -688,12 +614,12 @@ class _ComportamientoEvaluacionScreenState
             ),
 
             // Sugeridos por comportamiento
-            if (sistemasRecomendadosPorComportamiento.containsKey(
+            if (ShingoCatalogo.sistemasRecomendadosPorComportamiento.containsKey(
               widget.principio.benchmarkComportamiento.split(':').first.trim(),
             )) ...[
               const SizedBox(height: 8),
               Text(
-                sistemasRecomendadosPorComportamiento[widget
+                ShingoCatalogo.sistemasRecomendadosPorComportamiento[widget
                         .principio
                         .benchmarkComportamiento
                         .split(':')

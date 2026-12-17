@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 
 class GroupedBarChart extends StatelessWidget {
   final Map<String, List<double>> data;
@@ -16,36 +17,7 @@ class GroupedBarChart extends StatelessWidget {
     this.isDetail = false,
   });
 
-  static const labels = [
-    'Soporte',
-    'Reconocer',
-    'Comunidad',
-    'Liderazgo de Servidor',
-    'Valorar',
-    'Empoderar',
-    'Mentalidad',
-    'Estructura',
-    'Reflexionar',
-    'Análisis',
-    'Colaborar',
-    'Comprender',
-    'Diseño',
-    'Atribución',
-    'A Prueba de Errores',
-    'Propiedad',
-    'Conectar',
-    'Ininterrumpido',
-    'Demanda',
-    'Eliminar',
-    'Optimizar',
-    'Impacto',
-    'Alinear',
-    'Aclarar',
-    'Comunicar',
-    'Relación',
-    'Valor',
-    'Medida',
-  ];
+  static const labels = ShingoCatalogo.comportamientos;
 
   String _wrapLabel(String label) {
     if (label.contains(' ')) {

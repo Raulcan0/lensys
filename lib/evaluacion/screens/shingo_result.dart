@@ -3,7 +3,10 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:lensys/evaluacion/models/empresa.dart';
+import 'package:lensys/evaluacion/domain/models/empresa.dart';
+import 'package:lensys/evaluacion/domain/models/shingo_result_data.dart';
+import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
+export 'package:lensys/evaluacion/domain/models/shingo_result_data.dart';
 import 'package:lensys/evaluacion/services/evaluacion_cache_service.dart';
 import 'package:lensys/evaluacion/widgets/shingo_hojas.dart';
 import 'package:lensys/evaluacion/services/shingoservice.dart';
@@ -17,13 +20,7 @@ class ShingoCategorias extends StatefulWidget {
   const ShingoCategorias({super.key, this.empresa, this.evaluacionId});
 
   static Map<String, ShingoResultData> tablaShingo = {
-    for (var cat in [
-      'seguridad/medio/ambiente/moral',
-      'satisfacción del cliente',
-      'calidad',
-      'costo/productividad',
-      'entregas',
-    ])
+    for (var cat in ShingoCatalogo.categoriasResultados)
       cat: ShingoResultData()
   };
   // Notificador para que otras pantallas puedan suscribirse y refrescarse
@@ -50,7 +47,7 @@ class ShingoCategorias extends StatefulWidget {
         loaded[e.key] = ShingoResultData.fromJson(decoded);
       } catch (_) {}
     }
-    for (var cat in ['seguridad/medio/ambiente/moral', 'satisfacción del cliente', 'calidad', 'costo/productividad', 'entregas']) {
+    for (var cat in ShingoCatalogo.categoriasResultados) {
       loaded.putIfAbsent(cat, () => ShingoResultData());
     }
     tablaShingo = loaded;
@@ -182,13 +179,7 @@ class ShingoCategorias extends StatefulWidget {
 }
 
 class _ShingoCategoriasState extends State<ShingoCategorias> {
-  List<String> categorias = [
-    'seguridad/medio/ambiente/moral',
-    'satisfacción del cliente',
-    'calidad',
-    'costo/productividad',
-    'entregas',
-  ];
+  List<String> categorias = [...ShingoCatalogo.categoriasResultados];
 
   @override
   void initState() {
@@ -441,44 +432,4 @@ class _ShingoCategoriasState extends State<ShingoCategorias> {
       ),
     );
   }
-}
-
-class ShingoResultData {
-  Map<String, String> campos;
-  File? imagen;
-  int calificacion;
-  Map<String, ShingoResultData> subcategorias;
-
-  ShingoResultData({
-    Map<String, String>? campos,
-    this.imagen,
-    int? calificacion,
-    Map<String, ShingoResultData>? subcategorias,
-  })  : campos = campos ?? {
-          'Cómo se calcula': '',
-          'Cómo se mide': '',
-          '¿Por qué es importante?': '',
-          'Sistemas usados para mejorar': '',
-          'Explicación de desviaciones': '',
-          'Cambios en 3 años': '',
-          'Cómo se definen metas': '',
-        },
-        calificacion = calificacion ?? 0,
-        subcategorias = subcategorias ?? {};
-
-  Map<String, dynamic> toJson() => {
-        'campos': campos,
-        'imagen': imagen?.path,
-        'calificacion': calificacion,
-        'subcategorias': subcategorias.map((k, v) => MapEntry(k, v.toJson())),
-      };
-
-  factory ShingoResultData.fromJson(Map<String, dynamic> json) => ShingoResultData(
-        campos: Map<String, String>.from(json['campos'] ?? {}),
-        imagen: json['imagen'] != null ? File(json['imagen']) : null,
-        calificacion: json['calificacion'] ?? 0,
-        subcategorias: (json['subcategorias'] != null)
-            ? Map<String, ShingoResultData>.from((json['subcategorias'] as Map).map((k, v) => MapEntry(k, ShingoResultData.fromJson(Map<String, dynamic>.from(v as Map)))))
-            : {},
-      );
 }

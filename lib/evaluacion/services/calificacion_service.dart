@@ -1,4 +1,4 @@
-import 'package:lensys/evaluacion/models/calificacion.dart';
+import 'package:lensys/evaluacion/domain/models/calificacion.dart';
 import 'package:lensys/evaluacion/services/supabase_service.dart';
 
 class CalificacionService {
