@@ -1,0 +1,89 @@
+name: lensys
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.7.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  supabase_flutter: ^2.0.0
+  cupertino_icons: ^1.0.8
+  uuid: ^4.3.1
+  fl_chart: ^1.1.1
+  google_fonts: ^6.2.1
+  image_picker: ^1.1.2
+  font_awesome_flutter: ^10.5.0
+  responsive_framework: ^1.5.1
+  flutter_slidable: ^4.0.0
+
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
+
+  path: ^1.8.3
+  meta: ^1.16.0
+  intl: ^0.20.2
+  shared_preferences: ^2.2.3
+  path_provider: ^2.1.5
+  get_it: ^9.0.5
+  flutter_riverpod: ^3.0.3
+
+  flutter_localizations:
+    sdk: flutter
+
+  file_picker: ^10.2.0
+  share_plus: ^12.0.1
+  cross_file: ^0.3.4+2
+  http: ^1.4.0
+  package_info_plus: ^9.0.0
+  url_launcher: ^6.3.1
+  dio: ^5.8.0+1
+
+  permission_handler: ^13.0.2
+
+  pdf: ^3.10.8
+  printing: ^5.12.0
+  screenshot: ^3.0.0
+
+  provider: ^6.1.5
+  fluentui_system_icons: ^1.1.273
+  file_selector: ^1.0.3
+  connectivity_plus: ^7.0.0
+  excel: ^4.0.6
+  docx_template: ^0.4.0
+  open_filex: ^4.7.0
+  hive_flutter: ^1.1.0
+  archive: ^3.6.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+  pubspec_checker: ^1.0.9
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/diagnostico/t1.json
+    - assets/diagnostico/t2.json
+    - assets/lmes/lmes.webp
+    - assets/diagnostico/t3.json
+    - assets/lmes/lmes.json
+    - assets/logo.webp
+    - assets/shingomodel.webp
+    - assets/logoblanco.webp
+    - assets/portada.webp
+    - assets/portada.pdf
+    - assets/estructura_base.json
+    - assets/app_icon.ico
+    - assets/fonts/Roboto-Regular.ttf
+    - assets/fonts/Roboto-Bold.ttf
+    - assets/fonts/Helvetica.ttf
+    - assets/fonts/Helvetica-Bold.ttf
+    - assets/ico.ico

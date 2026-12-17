@@ -1,0 +1,422 @@
+[
+    {
+        "id": 1,
+        "seccion": "Sistema de Gestión",
+        "Benchmark": "Existe un programa formal y eficaz, con una sólida estructura organizativa que abarca la visión, la estrategia y los objetivos, con una amplia colaboración (catch-ball) horizontal y vertical para garantizar la alineación. Enfoque claro en las iniciativas estratégicas clave, que se implementan desde la alta dirección hasta todos los niveles de la organización. Los empleados comprenden cómo su trabajo se relaciona con los objetivos y estrategias de la empresa.",
+        "Tema": "Implementación de políticas",
+        "preguntas guia": "Programa formal y estructura organizativa ¿La empresa cuenta con un programa formal y eficaz, con una estructura organizativa clara que integra visión, estrategia y objetivos?Despliegue de los objetivos estratégicos ¿Existe un mecanismo formal para la alineación y despliegue de los objetivos estratégicos que cubre toda la organización?Colaboración horizontal y vertical (catch-ball) ¿Existe un proceso de colaboración fluida entre niveles jerárquicos y áreas, que garantice la alineación estratégica?Implementación de iniciativas estratégicas ¿Las iniciativas estratégicas clave se implementan de manera consistente desde la alta dirección hasta todos los niveles de la organización?Conexión entre trabajo individual y objetivos corporativos ¿Los empleados comprenden cómo su trabajo contribuye directamente a los objetivos y estrategias de la empresa?"
+    },
+    {
+        "id": 2,
+        "seccion": "Sistema de Gestión",
+        "Benchmark": "Existe seguimiento e informes en formato de gestión visual, realizados mediante revisiones diarias, semanales y mensuales en el Gemba. Los procesos están estabilizados, lo que facilita la detección de anomalías. Cuando surgen problemas, en la mayoría de los casos se recurre a un análisis del proceso para abordarlos. Existe una buena comprensión y alineación en todos los niveles de la organización respecto a las prioridades diarias.",
+        "Tema": "Sistema de Gestión",
+        "preguntas guia": "Gestión visual y seguimiento ¿Con qué frecuencia se utilizan informes en formato de gestión visual para dar seguimiento a las operaciones (diario, semanal, mensual)?Estabilidad de procesos  ¿Los procesos están suficientemente estandarizados y estabilizados para facilitar la detección temprana de anomalías?Resolución de problemas   ¿Cuando surgen problemas, qué tan consistente es el uso del análisis de procesos como método principal para abordarlos?Alineación organizacional ¿Existe una comprensión clara y compartida en todos los niveles de la organización respecto a las prioridades diarias?Disciplina en el Gemba ¿Qué tan sistemáticas y efectivas son las revisiones realizadas en el Gemba para asegurar la mejora continua?"
+    },
+    {
+        "id": 3,
+        "seccion": "Sistema de Gestión",
+        "Benchmark": "Se han identificado las mejores prácticas de liderazgo y se han definido los procedimientos de trabajo estándar. Los líderes se adhieren sistemáticamente a estos comportamientos deseables; lideran en el terreno, no desde la oficina. Las reuniones escalonadas permiten comunicar de forma rápida y eficaz las anomalías en los procesos y los problemas empresariales.",
+        "Tema": "Trabajo estándar del líder",
+        "preguntas guia": "Prácticas de liderazgo ¿Los líderes de la empresa aplican de manera consistente las mejores prácticas de liderazgo previamente identificadas?Procedimientos estándar ¿Los procedimientos de trabajo definidos están claramente documentados y se siguen de forma sistemática en las operaciones diarias?Liderazgo en el terreno  ¿Los líderes participan activamente en las operaciones en el terreno, en lugar de dirigir únicamente desde la oficina?Comunicación de anomalías  ¿Las reuniones escalonadas permiten detectar y comunicar rápidamente las anomalías en los procesos?Resolución de problemas empresariales  ¿Los problemas de negocio se comunican y gestionan eficazmente a través de estas reuniones y prácticas de liderazgo?"
+    },
+    {
+        "id": 4,
+        "seccion": "Sistema de Gestión",
+        "Benchmark": "Se ha implementado un programa de gestión diaria altamente eficaz, con la participación de muchos empleados. Existe evidencia sólida de que la mayoría de los procesos son estables y la mejora del rendimiento se mantiene. Los indicadores de rendimiento son oportunos, visuales y significativos; se utilizan para una toma de decisiones eficaz.",
+        "Tema": "Mejora continua",
+        "preguntas guia": "Programa de gestión diaria ¿El programa de gestión diaria está implementado de manera eficaz y cuenta con la participación activa de la mayoría de los empleados?Estabilidad de procesos ¿Existe evidencia clara de que la mayoría de los procesos son estables y mantienen mejoras sostenidas en el rendimiento?Indicadores de rendimiento ¿Los indicadores de rendimiento se presentan de forma oportuna, visual y significativa para los equipos?Uso de indicadores en decisiones ¿Los indicadores de rendimiento se utilizan de manera sistemática para apoyar la toma de decisiones eficaz?Cultura de mejora continua ¿La empresa demuestra una cultura sólida de mejora continua basada en la gestión diaria y el seguimiento de indicadores?"
+    },
+    {
+        "id": 5,
+        "seccion": "Liderazgo Centrado en las Personas",
+        "Benchmark": "Los miembros del equipo (empleados) tienen la autonomía para tomar decisiones, experimentar, aprender de los errores y resolver problemas en un entorno seguro. Se valora a los empleados por su intelecto, su empatía y su capacidad de trabajo. Son responsables de los procesos en su área de la cadena de valor y reciben formación y capacitación continua en diversos aspectos del pensamiento crítico y la resolución de problemas. Se confía en que los empleados implementen numerosas ideas de mejora mediante un sencillo proceso de validación, donde la dirección ya no supone un obstáculo para la aprobación.",
+        "Tema": "Respeto a los miembros del equipo",
+        "preguntas guia": "Autonomía y toma de decisiones ¿Los empleados tienen autonomía real para tomar decisiones, experimentar y aprender de los errores en un entorno seguro?Valoración del talento humano  ¿La organización reconoce y valora de manera consistente el intelecto, la empatía y la capacidad de trabajo de los empleados?Responsabilidad sobre procesos  ¿Los empleados asumen plena responsabilidad de los procesos en su área de la cadena de valor?Formación continua  ¿La empresa ofrece formación y capacitación constante en pensamiento crítico y resolución de problemas?Implementación de mejoras  ¿Los empleados pueden implementar numerosas ideas de mejora mediante un proceso de validación ágil, sin que la dirección sea un obstáculo?"
+    },
+    {
+        "id": 6,
+        "seccion": "Liderazgo Centrado en las Personas",
+        "Benchmark": "Los empleados se sienten valorados y respetados por la dirección; saben hacia dónde se dirige la empresa y por qué. Confían en que la dirección se preocupa tanto por ellos como por los clientes de forma positiva y significativa. La dirección fomenta la autorreflexión para mejorar la forma en que los líderes dirigen (por ejemplo, mediante la retroalimentación 360, encuestas de compromiso, coaching de liderazgo, etc.). Existe evidencia clara de una mejora significativa en la cultura o el compromiso durante los últimos 3 a 5 años, o bien se muestran consistentemente puntuaciones de compromiso altas o muy altas superiores al 70 %.",
+        "Tema": "Moral",
+        "preguntas guia": "Valoración y respeto ¿Los empleados perciben de manera consistente que son valorados y respetados por la dirección?Claridad estratégica  ¿Los empleados comprenden claramente hacia dónde se dirige la empresa y las razones detrás de esa dirección?Confianza en la dirección  ¿Existe confianza sólida en que la dirección se preocupa de forma significativa tanto por los empleados como por los clientes?Prácticas de autorreflexión del liderazgo  ¿La dirección fomenta activamente la autorreflexión y utiliza herramientas como retroalimentación 360, encuestas de compromiso o coaching de liderazgo?Evidencia de mejora cultural  ¿Se observa evidencia clara de una mejora significativa en la cultura y el compromiso en los últimos 3 a 5 años, o bien se mantienen puntuaciones de compromiso superiores al 70 % de manera consistente?"
+    },
+    {
+        "id": 7,
+        "seccion": "Liderazgo Centrado en las Personas",
+        "Benchmark": "Los problemas se consideran comoproblemas de procesoSe espera que las personas los reporten tan pronto como ocurran. Existe un protocolo para que las personas adecuadas acudan de inmediato al Gemba para analizar el problema. Los miembros del equipo participan diariamente en la identificación de la(s) causa(s) raíz y en la propuesta de soluciones y contramedidas para eliminar o controlar los problemas de forma permanente. Se realiza una autoevaluación de la calidad de las actividades de resolución de problemas. La resolución de problemas es un componente esencial de todos los puestos de trabajo.",
+        "Tema": "Resolución de problemas",
+        "preguntas guia": "Percepción de los problemas ¿Los problemas se consideran de manera sistemática como problemas de proceso y se reportan inmediatamente al ocurrir?Protocolo de análisis en el Gemba  ¿Existe un protocolo claro y eficaz para que las personas adecuadas acudan de inmediato al Gemba a analizar los problemas?Participación en causas raíz  ¿Los miembros del equipo participan diariamente en la identificación de causas raíz y en la propuesta de soluciones y contramedidas?Autoevaluación de la calidad de resolución  ¿Se realizan autoevaluaciones regulares sobre la calidad de las actividades de resolución de problemas?Integración en los puestos de trabajo  ¿La resolución de problemas está integrada como un componente esencial en todos los puestos de trabajo de la organización?"
+    },
+    {
+        "id": 8,
+        "seccion": "Liderazgo Centrado en las Personas",
+        "Benchmark": "El desarrollo de los empleados es una prioridad absoluta para todos los niveles de liderazgo. La planta invierte recursos para garantizar que los líderes y gerentes practiquen habilidades efectivas de comunicación y escucha, además de fortalecer sus habilidades de relaciones interpersonales y de coaching. Los líderes participan frecuentemente en sesiones de coaching y capacitación en el entorno laboral (Gemba), enfocadas en desarrollar la capacidad de identificar y eliminar desperdicios, resolver problemas y brindar un excelente servicio al cliente. Existe un alto nivel de confianza entre empleados y líderes.",
+        "Tema": "Desarrollo de empleados",
+        "preguntas guia": "Prioridad del desarrollo ¿El desarrollo de los empleados es considerado una prioridad absoluta en todos los niveles de liderazgo?Inversión en habilidades de liderazgo  ¿La planta invierte de manera consistente en recursos para fortalecer las habilidades de comunicación, escucha, relaciones interpersonales y coaching de los líderes? Participación en coaching y capacitación ¿Los líderes participan frecuentemente en sesiones de coaching y capacitación en el entorno laboral (Gemba)?Aplicación práctica en la mejora  ¿Los líderes aplican lo aprendido en la identificación y eliminación de desperdicios, resolución de problemas y mejora del servicio al cliente?Nivel de confianza  ¿Existe un alto nivel de confianza mutua entre empleados y líderes dentro de la organización?"
+    },
+    {
+        "id": 9,
+        "seccion": "Liderazgo Centrado en las Personas",
+        "Benchmark": "Numerosos programas de reconocimiento formales en marcha. El reconocimiento informal es una parte integral de la cultura y se manifiesta a través de acciones abiertas y genuinas. Se hace hincapié en celebrar y reconocer las pequeñas mejoras incrementales y el crecimiento y desarrollo del equipo. Los programas de reconocimiento están claramente vinculados al rendimiento, Los objetivos de ahorro de costes no entran en conflicto con los objetivos/prácticas Lean. Los programas de reconocimiento están en consonancia con los objetivos de Lean.",
+        "Tema": "Recompensas y reconocimiento",
+        "preguntas guia": "Programas formales de reconocimiento  ¿Existen numerosos programas de reconocimiento formales en marcha y se aplican de manera consistente?Reconocimiento informal en la cultura  ¿El reconocimiento informal es parte integral de la cultura y se manifiesta en acciones abiertas y genuinas?Celebración de mejoras incrementales  ¿Se enfatiza de forma sistemática la celebración y reconocimiento de pequeñas mejoras y del desarrollo del equipo?Vinculación con el rendimiento  ¿Los programas de reconocimiento están claramente vinculados al rendimiento y no se limitan a aspectos simbólicos?Alineación con Lean  ¿Los programas de reconocimiento están en consonancia con los objetivos Lean y no entran en conflicto con metas de ahorro de costes?"
+    },
+    {
+        "id": 10,
+        "seccion": "Seguridad y salud ambiental",
+        "Benchmark": "El cumplimiento normativo del programa de seguridad está bien desarrollado y muestra resultados positivos año tras año. La cultura de seguridad, que mejora continuamente (por ejemplo, mediante comités de seguridad de los empleados, programas de mejora de la seguridad, recorridos Gemba de seguridad, eventos Kaizen de seguridad, etc.), se mantiene vigente y las métricas demuestran resultados positivos año tras año. Existe evidencia clara de que la ergonomía (en oficinas y operaciones) se considera seriamente en el diseño de los puestos de trabajo y los espacios laborales, y los incidentes que estuvieron a punto de ocurrir se aprovechan constantemente como oportunidades de mejora. Los empleados están comprometidos y demuestran una clara implicación con el programa de seguridad.",
+        "Tema": "Seguridad",
+        "preguntas guia": "Cumplimiento normativo en seguridad  ¿El programa de seguridad está bien desarrollado y muestra resultados positivos de manera consistente año tras año?Cultura de seguridad y mejora continua  ¿La cultura de seguridad se mantiene vigente y mejora continuamente mediante comités, programas, recorridos Gemba o eventos Kaizen?Ergonomía en el diseño de puestos  ¿Existe evidencia clara de que la ergonomía se considera seriamente en el diseño de puestos y espacios laborales?Gestión de incidentes potenciales  ¿Los incidentes que estuvieron a punto de ocurrir se aprovechan sistemáticamente como oportunidades de mejora?Compromiso de los empleados  ¿Los empleados demuestran un alto nivel de compromiso e implicación con el programa de seguridad?"
+    },
+    {
+        "id": 11,
+        "seccion": "Seguridad y salud ambiental",
+        "Benchmark": "La empresa ha reducido el consumo de energía en sus operaciones internas y logística. Trabaja activamente para lograr cero residuos enviados a vertederos. Además, ayuda a clientes, proveedores y empleados a reducir su consumo energético, tanto en los desplazamientos diarios como en el hogar.",
+        "Tema": "Energía",
+        "preguntas guia": "Reducción interna de energía ¿En qué medida la empresa ha logrado disminuir de forma verificable el consumo energético en sus operaciones y logística?Gestión de residuos ¿Qué tan cerca está la empresa de alcanzar la meta de cero residuos enviados a vertederos, y cómo lo demuestra?Apoyo a clientes y proveedores ¿Qué tan efectivas son las acciones de la empresa para ayudar a clientes y proveedores a reducir su consumo energético?Impacto en empleados ¿En qué grado la empresa fomenta y facilita que sus empleados reduzcan su consumo energético en desplazamientos y en el hogar?Transparencia y evidencia ¿Qué tan clara y confiable es la información que la empresa proporciona sobre los resultados de estas iniciativas?"
+    },
+    {
+        "id": 12,
+        "seccion": "Seguridad y salud ambiental",
+        "Benchmark": "Se presta especial atención a los programas medioambientales. La planta avanza hacia la neutralidad de carbono. Se miden y controlan las fuentes de energía alternativas (por ejemplo, utilizando un alto porcentaje de energía procedente de fuentes renovables).",
+        "Tema": "Neutralidad de carbono",
+        "preguntas guia": "Programas medioambientales ¿Qué tan sólidos y estructurados son los programas medioambientales implementados por la empresa, y cómo se evalúa su impacto real?Avance hacia la neutralidad de carbono ¿En qué medida la empresa ha definido metas claras y verificables para alcanzar la neutralidad de carbono, y qué progreso demuestra hasta ahora?Uso de energías renovables ¿Qué porcentaje de la energía utilizada por la planta proviene de fuentes renovables, y cómo se compara con estándares del sector?Medición y control de fuentes alternativas ¿Qué tan rigurosos y transparentes son los sisTema de medición y control de las fuentes de energía alternativas que emplea la empresa?Transparencia y comunicación ¿Qué tan clara, confiable y accesible es la información que la empresa comparte sobre sus avances en sostenibilidad y energía renovable?"
+    },
+    {
+        "id": 13,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "Se realizaron grandes esfuerzos para identificar desperdicios de forma rápida y sencilla. Se eliminaron con éxito la sobreproducción, el procesamiento excesivo, los tiempos de espera, los movimientos innecesarios, los defectos, etc. El transporte fue mínimo. Existen indicios de que estos sistemas se revisan y mejoran periódicamente.",
+        "Tema": "Reducción de desperdicios",
+        "preguntas guia": "Detección de desperdicios ¿Qué tan rápido y eficazmente logra la empresa identificar anomalías en sus procesos operativos?Eliminación de desperdicios ¿En qué medida la empresa ha conseguido reducir o eliminar la sobreproducción, el procesamiento excesivo, los tiempos de espera y los movimientos innecesarios?Gestión de defectos y calidad ¿Qué tan exitosos son los sisTema de la empresa para minimizar defectos y asegurar la calidad del producto o servicio?Optimización del transporte ¿Qué tan eficiente es la empresa en mantener el transporte al mínimo necesario sin afectar la operación?Revisión y mejora continua ¿Con qué frecuencia y rigor se revisan y mejoran los Sistema de Gestión para asegurar que las prácticas sigan siendo efectivas?"
+    },
+    {
+        "id": 14,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "La puntualidad en las entregas (OTD, por sus siglas en inglés) es consistentemente alta, sin errores de envío; cuando surgen problemas, el análisis de la causa raíz los elimina a medida que se producen.",
+        "Tema": "Entrega a tiempo",
+        "preguntas guia": "Consistencia en la puntualidad ¿Qué tan constante es la empresa en cumplir con la puntualidad de sus entregas en diferentes periodos de tiempo?Exactitud en los envíos ¿En qué medida la empresa asegura que los envíos se realizan sin errores en cantidad, destino o documentación?Gestión de problemas ¿Qué tan rápido y eficazmente se identifican y atienden los problemas que surgen en el proceso de entrega?Análisis de causa raíz ¿Con qué rigor y frecuencia se aplica el análisis de causa raíz para eliminar problemas de manera definitiva?Mejora continua en OTD ¿Qué tan evidente es que la empresa revisa y mejora periódicamente sus sisTema de entrega para mantener o elevar el nivel de puntualidad?"
+    },
+    {
+        "id": 15,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "Se entiende claramente el concepto de calidad en origen y se busca evitar que un defecto se transmita a la siguiente etapa del proceso. Siempre que es posible, se han implementado métodos poka-yoke (a prueba de errores) para eliminar aquellos que podrían generar defectos. Se presta especial atención a la calidad del proceso, así como a la calidad del producto. Los productos se envían a los clientes prácticamente libres de defectos.",
+        "Tema": "Calidad",
+        "preguntas guia": "Aplicación del concepto de calidad en origen ¿Qué tan claramente se evidencia que la empresa evita que los defectos se transmitan a la siguiente etapa del proceso?Implementación de métodos poka-yoke ¿En qué medida se han aplicado sisTema a prueba de errores para prevenir defectos de manera efectiva?Atención a la calidad del proceso ¿Qué tan consistente es la empresa en asegurar la calidad de los procesos internos, además de la calidad del producto final?Resultados en calidad del producto ¿Qué tan cercano al “cero defectos” es el nivel de los productos enviados a los clientes?Mejora continua en sisTema de calidad ¿Con qué frecuencia y rigor se revisan e incrementan los mecanismos de control de calidad para mantener altos estándares?"
+    },
+    {
+        "id": 16,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "Los inventarios de materia prima, sistemas kanban y productos en proceso tienen ubicaciones claras, cantidades definidas y una justificación precisa. Estos niveles se ajustan periódicamente según las variaciones en la demanda de los clientes. Los indicadores clave de éxito del inventario (precisión, reducción de niveles y mayor velocidad) muestran una mejora significativa.",
+        "Tema": "Materia prima",
+        "preguntas guia": "Claridad y organización de inventarios ¿Qué tan claramente están definidas y señalizadas las ubicaciones y cantidades de materia prima, productos en proceso y sisTema kanban?Justificación de niveles de inventario ¿En qué medida la empresa presenta una justificación precisa y documentada para los niveles de inventario que mantiene?Ajuste a la demanda del cliente ¿Qué tan eficazmente se ajustan los niveles de inventario en función de las variaciones en la demanda de los clientes?Indicadores clave de éxito (KPI) ¿Qué tan consistente es la mejora en indicadores como precisión del inventario, reducción de niveles y mayor velocidad de flujo?Revisión y mejora periódica ¿Con qué frecuencia y rigor se revisan los sisTema de inventario para asegurar que sigan alineados con las necesidades del mercado y la eficiencia operativa?"
+    },
+    {
+        "id": 17,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "Los inventarios de productos terminados están bien organizados y los niveles son claros a simple vista. Se comprende perfectamente la cantidad de inventario disponible y su razón de ser.",
+        "Tema": "Productos terminados",
+        "preguntas guia": "Organización visual del inventario ¿Qué tan evidente y clara es la organización de los inventarios de productos terminados a simple vista?Claridad en los niveles de inventario ¿En qué medida los niveles de inventario están definidos y son fácilmente comprensibles para cualquier observador?Conocimiento de cantidades disponibles ¿Qué tan preciso y confiable es el entendimiento de la cantidad de inventario disponible en todo momento?Justificación de los niveles de inventario ¿Qué tan sólida y documentada es la razón de ser de los niveles de inventario mantenidos por la empresa?Transparencia y accesibilidad de la información ¿Qué tan accesible y clara es la información sobre inventarios para quienes toman decisiones operativas o estratégicas?"
+    },
+    {
+        "id": 18,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "Los materiales y la información se entregan puntualmente y son fácilmente accesibles para quienes realizan el trabajo. La organización de los materiales y la información reduce el estrés y la tensión de los operarios, permitiéndoles centrarse principalmente en tareas de valor añadido. Existen señales claras para solicitarlos.",
+        "Tema": "Manejo de materiales",
+        "preguntas guia": "Puntualidad en la entrega de materiales e información ¿Qué tan consistente es la empresa en garantizar que los materiales y la información lleguen puntualmente a los operarios?Accesibilidad de recursos ¿En qué medida los materiales y la información están organizados y disponibles de forma sencilla para quienes realizan el trabajo?Impacto en el bienestar de los operarios ¿Qué tan evidente es que la organización de materiales e información reduce el estrés y la tensión de los trabajadores?Enfoque en tareas de valor añadido ¿Qué tan exitosamente la empresa logra que los operarios se concentren en actividades de valor añadido gracias a la buena gestión de recursos?Claridad de señales para solicitar materiales e información ¿Qué tan claras y efectivas son las señales o mecanismos que permiten a los operarios solicitar materiales e información cuando lo necesitan?"
+    },
+    {
+        "id": 19,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "Se entiende que el trabajo estandarizado es la mejor manera de realizar una tarea. Se sigue al 100%. La organización cuenta con un protocolo sencillo para mejorar las prácticas de trabajo estandarizado o modificarlas para adaptarse a los cambios en el tiempo de ciclo. La dotación de personal y el trabajo estandarizado se ajustan intencionalmente según la demanda.",
+        "Tema": "Trabajo estándar",
+        "preguntas guia": "Adopción del trabajo estandarizado ¿En qué medida se sigue al 100% el trabajo estandarizado en las tareas diarias de la organización?Protocolos de mejora y adaptación ¿Qué tan sencillo y eficaz es el protocolo de la empresa para mejorar o modificar las prácticas de trabajo estandarizado?Flexibilidad ante cambios en el ciclo ¿Qué tan bien se ajustan los métodos estandarizados cuando cambian los tiempos de ciclo o las condiciones operativas?Alineación con la demanda ¿En qué medida la dotación de personal y el trabajo estandarizado se ajustan intencionalmente según la variación en la demanda?Mejora continua del sistema estandarizado ¿Qué tan evidente es que la empresa revisa y perfecciona periódicamente sus prácticas de trabajo estandarizado para mantener su efectividad?"
+    },
+    {
+        "id": 20,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "La información y los materiales se gestionan a lo largo de toda la cadena de suministro en función de la demanda real de los clientes.",
+        "Tema": "SisTema Pull",
+        "preguntas guia": "Alineación con la demanda real ¿En qué medida la gestión de materiales e información se ajusta directamente a la demanda real de los clientes?Visibilidad y control de la cadena de suministro ¿Qué tan clara y confiable es la visibilidad de los flujos de materiales e información a lo largo de toda la cadena de suministro?Eficiencia operativa ¿Qué tan efectiva es la gestión en reducir excesos de inventario, retrasos o cuellos de botella gracias al enfoque en la demanda real?Flexibilidad y capacidad de respuesta ¿Qué tan rápido y eficazmente puede la empresa adaptar sus flujos de materiales e información ante cambios en la demanda de los clientes?Resultados medibles ¿Qué tan evidente es la mejora en indicadores clave (tiempos de entrega, precisión de inventarios, satisfacción del cliente) gracias a esta gestión?"
+    },
+    {
+        "id": 21,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "Sistema robusto para sincronizar el flujo de materiales e información y así satisfacer las necesidades de los clientes internos y externos. El tiempo de ciclo se utiliza para detectar problemas de inmediato, en el momento y lugar en que surgen.",
+        "Tema": "Sincronización",
+        "preguntas guia": "Sincronización de flujo de materiales e información ¿Qué tan robusto y confiable es el sistema de la empresa para sincronizar materiales e información en toda la cadena de valor?Satisfacción de clientes internos y externos ¿En qué medida el sistema asegura que las necesidades de clientes internos y externos se cumplen de manera oportuna y precisa?Uso del tiempo de ciclo como indicador ¿Qué tan efectivamente se utiliza el tiempo de ciclo para detectar problemas en el momento y lugar en que surgen?Capacidad de respuesta inmediata ¿Qué tan rápido y eficazmente se corrigen los problemas identificados gracias al monitoreo del tiempo de ciclo?Mejora continua del sistema de sincronización ¿Con qué frecuencia y rigor se revisa y perfecciona el sistema de sincronización para mantener su robustez y adaptabilidad?"
+    },
+    {
+        "id": 22,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "Se ha implementado un sistema completo de control visual de la producción para nivelar, secuenciar y controlar la producción independientemente del volumen o la mezcla.",
+        "Tema": "Carga nivelada",
+        "preguntas guia": "Nivelación de la producción ¿Qué tan efectivamente el sistema visual permite nivelar la producción independientemente del volumen o la mezcla?Secuenciación de tareas ¿En qué medida el sistema asegura que las tareas se ejecuten en el orden correcto y sin interrupciones?Control de la producción ¿Qué tan confiable es el sistema visual para controlar el flujo de producción en tiempo real?Adaptabilidad del sistema ¿Qué tan bien se ajusta el sistema visual a cambios en el volumen de producción o en la mezcla de productos?Claridad y accesibilidad de la información ¿Qué tan clara y comprensible es la información proporcionada por el sistema visual para todos los niveles de la organización?"
+    },
+    {
+        "id": 23,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "Los programas de mantenimiento preventivo de equipos son altamente efectivos e incluyen la participación del operador. Los equipos producen un producto de calidad al ritmo requerido, prácticamente el 100% del tiempo. La Eficiencia General de los Equipos (OEE) se utiliza para los equipos clave con el fin de maximizar la capacidad de producción. Las averías y las paradas, tanto menores como mayores, son poco frecuentes o inexistentes.",
+        "Tema": "Programas de mantenimiento",
+        "preguntas guia": "Efectividad del mantenimiento preventivo ¿Qué tan exitosos son los programas de mantenimiento preventivo en mantener los equipos funcionando sin interrupciones?Participación de los operadores ¿En qué medida los operadores participan activamente en las actividades de mantenimiento preventivo y contribuyen a su efectividad?Calidad y ritmo de producción ¿Qué tan consistentemente los equipos producen productos de calidad al ritmo requerido, prácticamente el 100% del tiempo?Uso de OEE en equipos clave ¿Qué tan rigurosamente se utiliza la Eficiencia General de los Equipos (OEE) para maximizar la capacidad de producción en los equipos críticos?Frecuencia de averías y paradas ¿Qué tan poco frecuentes o inexistentes son las averías y paradas, tanto menores como mayores, en los equipos?"
+    },
+    {
+        "id": 24,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "Se han implementado controles visuales exhaustivos y eficaces para indicar situaciones anómalas en tiempo real; además, se han establecido procesos de respuesta y escalamiento rápidos para controlar las anomalías con prontitud. Gracias a una buena gestión visual, los empleados pueden identificar fácilmente las excepciones.",
+        "Tema": "Retroalimentación visual del desempeño",
+        "preguntas guia": "Eficacia de los controles visuales ¿Qué tan exhaustivos y claros son los controles visuales para indicar situaciones anómalas en tiempo real?Rapidez en la respuesta a anomalías ¿En qué medida los procesos de respuesta y escalamiento permiten controlar las anomalías con prontitud?Accesibilidad de la información visual ¿Qué tan fácil resulta para los empleados identificar excepciones gracias a la gestión visual implementada?Consistencia en la detección de anomalías ¿Qué tan confiable es el sistema para detectar anomalías en diferentes áreas y momentos de la operación?Mejora continua del sistema visual ¿Con qué frecuencia y rigor se revisan y perfeccionan los controles visuales para mantener su efectividad?"
+    },
+    {
+        "id": 25,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "Se han identificado y comprendido a la perfección los flujos de valor, desde la ideación hasta la obtención de ingresos, y la información se comparte fácilmente entre departamentos. Existe una gran alineación en toda la organización con los clientes atendidos. La planta fomenta la comprensión de las expectativas del cliente entre todos sus empleados.",
+        "Tema": "Flujos de valor",
+        "preguntas guia": "Identificación y comprensión de flujos de valor ¿Qué tan claramente se han identificado y comprendido los flujos de valor desde la ideación hasta la obtención de ingresos?Compartición de información entre departamentos ¿En qué medida la información fluye de manera sencilla y eficaz entre los distintos departamentos de la organización?Alineación organizacional con los clientes ¿Qué tan fuerte y consistente es la alineación de toda la organización con las necesidades y expectativas de los clientes atendidos?Fomento de la comprensión del cliente entre empleados ¿Qué tan evidente es que la planta promueve activamente la comprensión de las expectativas del cliente entre todos sus empleados?Impacto en la satisfacción del cliente ¿Qué tan claramente se refleja esta gestión de flujos de valor y alineación interna en una mayor satisfacción de los clientes?"
+    },
+    {
+        "id": 26,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "El método 5S se ha integrado a la cultura organizacional y se utiliza para reducir el desperdicio. Las acciones 5S se centran más en facilitar la detección de interrupciones en el flujo de trabajo e identificar anomalías, que en el orden y la limpieza. Existen evidencias de que estos sistemas se revisan y mejoran periódicamente. Las actividades 5S son responsabilidad de los empleados, quienes reconocen los beneficios reales de estas prácticas y las gestionan.",
+        "Tema": "5S",
+        "preguntas guia": "Integración cultural  ¿En qué medida el método 5S está realmente integrado en la cultura organizacional y no solo aplicado como una práctica aislada?Enfoque en detección de anomalías  ¿Qué tan efectivas son las acciones 5S para facilitar la identificación de interrupciones en el flujo de trabajo y anomalías, más allá del orden y la limpieza? Revisión y mejora continua  ¿Con qué frecuencia y rigor se revisan y mejoran los sisTema 5S dentro de la organización?Responsabilidad de los empleados  ¿Hasta qué punto los empleados asumen la responsabilidad directa de las actividades 5S y las gestionan de manera autónoma?Reconocimiento de beneficios  ¿Qué tan claramente los empleados reconocen y valoran los beneficios reales derivados de la implementación de las prácticas 5S?"
+    },
+    {
+        "id": 27,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "Los tiempos de cambio/configuración permiten la producción de una amplia variedad de productos; los tiempos de configuración son inferiores a 10 minutos en todos los equipos o procesos críticos. Existen enfoques bien definidos y ampliamente conocidos para reducir los tiempos de configuración. Los cambios complejos se coordinan para que se realicen sin problemas.",
+        "Tema": "Tiempo de cambio",
+        "preguntas guia": "Variedad de productos  ¿En qué medida los tiempos de cambio\/configuración permiten producir una amplia variedad de productos sin afectar la eficiencia?Rapidez en configuraciones críticas  ¿Qué tan consistente es el cumplimiento de tiempos de configuración inferiores a 10 minutos en equipos o procesos críticos?Definición de enfoques de mejora  ¿Qué tan claros, estructurados y conocidos son los enfoques establecidos para reducir los tiempos de configuración?Coordinación de cambios complejos  ¿Con qué eficacia se coordinan los cambios complejos para que se realicen sin interrupciones ni problemas en la producción?Difusión y aplicación práctica  ¿En qué medida los enfoques y prácticas para reducir tiempos de configuración son comprendidos y aplicados por todo el personal involucrado?"
+    },
+    {
+        "id": 28,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "El flujo de trabajo va más allá de la simple producción de componentes en una sola celda; idealmente, se fabrica un producto completo en la misma celda, listo para ser entregado al cliente. La distribución del área de trabajo favorece el flujo de materiales e información y minimiza el transporte y otros tipos de desperdicio.",
+        "Tema": "Diseño para el flujo",
+        "preguntas guia": "Producción en celda completa  ¿En qué medida las celdas de trabajo producen un producto completo, listo para ser entregado al cliente, más allá de componentes aislados?Diseño del área de trabajo  ¿Qué tan bien la distribución del área favorece el flujo continuo de materiales e información dentro de la celda?Minimización de transporte  ¿Hasta qué punto se logra reducir el transporte innecesario de materiales entre procesos o áreas?Reducción de desperdicios  ¿Qué tan efectiva es la disposición del área de trabajo para minimizar otros tipos de desperdicio (tiempo, movimientos, esperas)?Integración del flujo con la cultura organizacional  ¿En qué medida el enfoque de flujo de trabajo en celdas completas está integrado como parte de la cultura y prácticas habituales de la empresa?"
+    },
+    {
+        "id": 29,
+        "seccion": "Mejora de operaciones",
+        "Benchmark": "La asignación de personal a los procesos se realiza de manera que los miembros del equipo se ajusten a la demanda. Los operarios polivalentes realizan su trabajo siguiendo prácticas estandarizadas que garantizan un equilibrio entre las tareas y la capacidad de satisfacer la demanda del cliente. Los empleados rotan con frecuencia para mantener sus habilidades actualizadas.",
+        "Tema": "Capacitación cruzada",
+        "preguntas guia": "Asignación flexible de personal  ¿En qué medida la asignación de personal a los procesos se ajusta de manera efectiva a la variación en la demanda?Polivalencia de los operarios  ¿Qué tan frecuente y consistente es la participación de operarios polivalentes en diferentes tareas siguiendo prácticas estandarizadas?Equilibrio entre tareas y capacidad  ¿Hasta qué punto las prácticas estandarizadas garantizan un balance adecuado entre las tareas realizadas y la capacidad de satisfacer la demanda del cliente?Rotación de empleados  ¿Con qué frecuencia y eficacia los empleados rotan entre diferentes funciones para mantener sus habilidades actualizadas?Impacto en la satisfacción del cliente ¿En qué medida la asignación flexible, la polivalencia y la rotación contribuyen a cumplir de manera confiable con los requerimientos del cliente?"
+    },
+    {
+        "id": 30,
+        "seccion": "Operaciones comerciales",
+        "Benchmark": "Comprensión clara de cómo se aplican los ocho tipos de desperdicio clásicos a las áreas de soporte en la organización. Los departamentos de soporte (por ejemplo, RR. HH., Finanzas, Ingeniería, etc.) eliminaron con éxito la sobreproducción de información, el procesamiento excesivo, los tiempos de espera, la búsqueda excesiva de información, los defectos y las repeticiones de trabajo. Brindan un soporte eficaz a los departamentos que generan valor directo para los clientes. Existen pruebas de que estos sistemas se revisan y mejoran periódicamente.",
+        "Tema": "Reducción de residuos Producción",
+        "preguntas guia": "Comprensión de desperdicios en soporte ¿En qué medida los departamentos de soporte comprenden claramente cómo se aplican los ocho tipos de desperdicio clásicos a sus procesos?Eliminación de desperdicios específicos  ¿Qué tan efectiva ha sido la eliminación de sobreproducción de información, procesamiento excesivo, tiempos de espera, búsqueda innecesaria, defectos y repeticiones de trabajo?Eficacia del soporte a áreas de valor  ¿Hasta qué punto los departamentos de soporte brindan apoyo eficaz y oportuno a las áreas que generan valor directo para los clientes?Revisión y mejora continua  ¿Con qué frecuencia y rigor se revisan y mejoran los sisTema de soporte para asegurar que se mantenga la reducción de desperdicios?Difusión y apropiación de prácticas  ¿En qué medida los enfoques de reducción de desperdicios son conocidos, aplicados y valorados por todo el personal de soporte?"
+    },
+    {
+        "id": 31,
+        "seccion": "Operaciones comerciales",
+        "Benchmark": "Los niveles de servicio para las actividades del departamento de soporte son consistentemente altos, sin errores; cuando surgen problemas, el análisis de la causa raíz los elimina a medida que ocurren.",
+        "Tema": "Niveles de servicio",
+        "preguntas guia": "Consistencia del servicio:  ¿Con qué frecuencia el departamento de soporte mantiene niveles de servicio altos y sin errores en sus actividades?Gestión de problemas:  ¿El equipo logra identificar y resolver los problemas en el momento en que ocurren?Análisis de causa raíz:  ¿Se aplica de manera sistemática el análisis de causa raíz para eliminar los problemas recurrentes?Prevención de reincidencias:  ¿Los problemas solucionados permanecen resueltos sin volver a presentarse en el futuro?Eficiencia en la respuesta:  ¿La velocidad y calidad de la respuesta del soporte cumplen consistentemente con las expectativas de los usuarios internos o externos?"
+    },
+    {
+        "id": 32,
+        "seccion": "Operaciones comerciales",
+        "Benchmark": "Se entiende claramente el concepto de calidad en origen y se busca evitar que un defecto se transmita a la siguiente etapa del proceso. Siempre que es posible, se han implementado métodos poka-yoke (a prueba de errores) para eliminar aquellos que podrían generar defectos. Se aplica un enfoque riguroso y eficaz a la calidad de las transacciones y los flujos de información para garantizar que los procesos proporcionen la información correcta en el momento preciso. Los resultados del departamento se entregan prácticamente sin defectos.",
+        "Tema": "Calidad",
+        "preguntas guia": "Comprensión del concepto de calidad en origen  ¿El personal entiende y aplica claramente el principio de evitar que los defectos se transmitan a la siguiente etapa del proceso?Uso de métodos poka-yoke  ¿Se han implementado de manera sistemática y eficaz mecanismos a prueba de errores para prevenir defectos?Gestión de calidad en transacciones e información  ¿Los procesos garantizan que la información transmitida sea correcta, completa y entregada en el momento preciso?Rigor en el enfoque de calidad  ¿El departamento aplica un método estructurado y eficaz para asegurar la calidad en cada flujo de trabajo?Resultados sin defectos  ¿Los entregables del departamento se producen y entregan consistentemente sin defectos o con un nivel mínimo de errores?"
+    },
+    {
+        "id": 33,
+        "seccion": "Operaciones comerciales",
+        "Benchmark": "Flujo de información altamente eficaz y sincronizado que garantiza que las áreas multifuncionales clave (ingeniería, compras, ventas, operaciones, etc.) de la organización estén alineadas diariamente para satisfacer la demanda de los clientes internos y externos.",
+        "Tema": "Sincronización de información",
+        "preguntas guia": "Sincronización del flujo de información  ¿La información entre las áreas multifuncionales (ingeniería, compras, ventas, operaciones, etc.) fluye de manera eficaz y sin retrasos?Alineación diaria de áreas clave  ¿Las áreas multifuncionales logran mantenerse alineadas diariamente para cumplir con los objetivos comunes?Orientación hacia la demanda del cliente  ¿El flujo de información asegura que las necesidades de clientes internos y externos se atiendan de manera oportuna y precisa?Eficacia en la comunicación interdepartamental  ¿La comunicación entre departamentos es clara, completa y evita malentendidos que puedan afectar la operación?Impacto en la satisfacción del cliente  ¿El nivel de coordinación y sincronización contribuye directamente a satisfacer consistentemente la demanda de los clientes?"
+    },
+    {
+        "id": 34,
+        "seccion": "Operaciones comerciales",
+        "Benchmark": "Los departamentos de soporte (ventas, atención al cliente, ingeniería, etc.) son altamente eficaces para equilibrar las cargas de trabajo y ajustar la capacidad a la demanda. La amplia colaboración evita la sobrecarga del personal de soporte y las operaciones. La organización evita eficazmente la creación de flujos de trabajo desiguales a diario y los picos de demanda al final de cada mes o trimestre.",
+        "Tema": "Carga de nivel",
+        "preguntas guia": "Equilibrio de cargas de trabajo  ¿Los departamentos de soporte logran distribuir de manera eficaz las cargas de trabajo para evitar sobrecargas?Ajuste de capacidad a la demanda  ¿La organización adapta oportunamente la capacidad de los equipos de soporte según la variación en la demanda?Colaboración interdepartamental  ¿Existe una amplia colaboración entre las áreas de soporte que previene la sobrecarga tanto del personal como de las operaciones?Prevención de flujos de trabajo desiguales  ¿La empresa evita eficazmente la creación de flujos de trabajo desbalanceados en las operaciones diarias?Gestión de picos de demanda  ¿La organización controla y previene los picos de demanda al final de cada mes o trimestre?"
+    },
+    {
+        "id": 35,
+        "seccion": "Operaciones comerciales",
+        "Benchmark": "Se entiende que el trabajo estandarizado es la mejor manera de realizar una tarea. Se sigue el trabajo estandarizado al 100%. La organización cuenta con un protocolo sencillo para mejorar las prácticas de trabajo estandarizado. La dotación de personal y el trabajo estandarizado se ajustan intencionalmente según la demanda.",
+        "Tema": "Trabajo estandarizado",
+        "preguntas guia": "Comprensión del trabajo estandarizado  ¿El personal entiende claramente que el trabajo estandarizado es la mejor manera de realizar una tarea?Cumplimiento del trabajo estandarizado  ¿Se sigue el trabajo estandarizado de manera completa y consistente en todas las actividades (100%)?Mejora de prácticas estandarizadas  ¿La organización cuenta con un protocolo sencillo y eficaz para mejorar continuamente las prácticas de trabajo estandarizado?Ajuste de dotación de personal  ¿La dotación de personal se adapta intencionalmente en función de la demanda para mantener la eficacia del trabajo estandarizado?Flexibilidad del trabajo estandarizado  ¿Los procedimientos estandarizados se ajustan de manera intencional y controlada según la variación en la demanda?"
+    },
+    {
+        "id": 36,
+        "seccion": "Operaciones comerciales",
+        "Benchmark": "Se han implementado controles visuales amplios y significativos para indicar situaciones anormales en tiempo real; se han establecido procesos de respuesta rápida y de escalamiento eficaces para controlar rápidamente las anomalías e identificar la causa raíz de los problemas de rendimiento (por ejemplo, en relación con los flujos de información, la precisión, la puntualidad, etc.).",
+        "Tema": "Retroalimentación visual del desempeño",
+        "preguntas guia": "Implementación de controles visuales  ¿Los controles visuales son amplios, significativos y permiten identificar situaciones anormales en tiempo real?Eficacia de los procesos de respuesta rápida  ¿La organización cuenta con procesos de respuesta inmediata que controlan eficazmente las anomalías cuando ocurren?Escalamiento de problemas  ¿Existen mecanismos claros y efectivos de escalamiento para asegurar que las anomalías críticas se atiendan sin demora?Análisis de causa raíz  ¿Se aplica de manera sistemática y rigurosa el análisis de causa raíz para identificar y eliminar problemas de rendimiento?Cobertura de áreas críticas  ¿Los controles y procesos abarcan de forma eficaz los flujos de información, la precisión y la puntualidad en las operaciones?"
+    },
+    {
+        "id": 37,
+        "seccion": "Operaciones comerciales",
+        "Benchmark": "La gestión se basa en flujos de valor claramente definidos, con métricas integrales y, posiblemente, gestores de flujos de valor. Los flujos de valor se comprenden a la perfección, desde la ideación hasta la obtención de ingresos, y la información se comparte fácilmente entre departamentos. Existe una alta alineación en toda la organización con los clientes atendidos. La planta fomenta la comprensión de las expectativas del cliente entre todos sus empleados.",
+        "Tema": "Flujos de valor",
+        "preguntas guia": "Definición de flujos de valor  ¿Los flujos de valor están claramente definidos y gestionados con métricas integrales y responsables asignados?Comprensión integral del flujo de valor  ¿La organización comprende de manera completa los flujos de valor desde la ideación hasta la obtención de ingresos?Compartición de información entre departamentos  ¿La información se comparte de forma sencilla, transparente y eficaz entre los distintos departamentos?Alineación con clientes atendidos  ¿Existe una alta alineación organizacional respecto a las necesidades y expectativas de los clientes?Cultura de orientación al cliente  ¿La planta fomenta activamente que todos los empleados comprendan las expectativas del cliente y las integren en su trabajo diario?"
+    },
+    {
+        "id": 38,
+        "seccion": "Operaciones comerciales",
+        "Benchmark": "El método 5S se ha integrado a la cultura organizacional y se utiliza para reducir el desperdicio. Las acciones 5S se centran más en facilitar la detección de interrupciones en el flujo de trabajo e identificar anomalías, que en el orden y la limpieza. Existen evidencias de que estos sistemas se revisan y mejoran periódicamente. Las actividades 5S son responsabilidad de los empleados, quienes reconocen los beneficios reales de estas prácticas y las gestionan.",
+        "Tema": "5S",
+        "preguntas guia": "Integración cultural del método 5S  ¿El método 5S está plenamente integrado en la cultura organizacional y se utiliza para reducir desperdicios de manera sistemática?Enfoque en detección de anomalías  ¿Las acciones 5S se centran en facilitar la detección de interrupciones en el flujo de trabajo e identificar anomalías más allá del orden y la limpieza?Revisión y mejora periódica  ¿Existen evidencias claras de que los sisTema 5S se revisan y mejoran periódicamente para mantener su eficacia?Responsabilidad de los empleados  ¿Los empleados asumen la responsabilidad directa de las actividades 5S y las gestionan de manera autónoma?Reconocimiento de beneficios reales  ¿El personal reconoce los beneficios tangibles de las prácticas 5S y los aplica en su trabajo diario?"
+    },
+    {
+        "id": 39,
+        "seccion": "Operaciones comerciales",
+        "Benchmark": "La distribución de los espacios de trabajo facilita la fluidez y fomenta la colaboración. El flujo de información va más allá de la simple producción de información en un solo departamento. Se tienen en cuenta las necesidades de otros departamentos en cuanto a puntualidad, formato y facilidad de uso de la información. Se reduce el tiempo dedicado a buscar la información correcta.",
+        "Tema": "Diseño para el flujo",
+        "preguntas guia": "Diseño de espacios de trabajo  ¿La distribución de los espacios facilita de manera efectiva la fluidez de las operaciones y fomenta la colaboración entre equipos?Alcance del flujo de información  ¿El flujo de información trasciende a un solo departamento y conecta de manera eficaz a múltiples áreas de la organización?Consideración de necesidades interdepartamentales  ¿Se tienen en cuenta de forma sistemática las necesidades de otros departamentos en cuanto a puntualidad, formato y facilidad de uso de la información?Accesibilidad y usabilidad de la información  ¿La información se presenta en formatos claros y accesibles que permiten su uso inmediato por diferentes áreas?Reducción del tiempo de búsqueda  ¿La organización logra reducir significativamente el tiempo que los empleados dedican a buscar la información correcta?"
+    },
+    {
+        "id": 40,
+        "seccion": "Gestión de la cadena de valor extendida",
+        "Benchmark": "La dotación de personal para los procesos se ajusta a la demanda. Los operarios polivalentes realizan su trabajo siguiendo prácticas estandarizadas que garantizan un equilibrio entre las tareas y la capacidad de satisfacer la demanda del cliente. Los empleados rotan con frecuencia para mantener sus habilidades actualizadas.",
+        "Tema": "Capacitación cruzada",
+        "preguntas guia": "Ajuste de personal a la demanda  ¿La dotación de personal en los procesos se adapta de manera eficaz y oportuna a las variaciones en la demanda?Polivalencia de los operarios  ¿Los operarios polivalentes realizan sus tareas siguiendo prácticas estandarizadas que aseguran equilibrio y capacidad de respuesta?Cumplimiento de prácticas estandarizadas  ¿Las prácticas estandarizadas se aplican de forma consistente para garantizar calidad y eficiencia en la atención a la demanda?Rotación de empleados  ¿Los empleados rotan con frecuencia suficiente para mantener sus habilidades actualizadas y evitar la especialización rígida?Impacto en la satisfacción del cliente  ¿El equilibrio entre tareas, personal polivalente y rotación contribuye directamente a satisfacer la demanda del cliente de manera confiable?"
+    },
+    {
+        "id": 41,
+        "seccion": "Gestión de la cadena de valor extendida",
+        "Benchmark": "Se identifican claramente las partes interesadas clave y se consideran sus requisitos en el ciclo de diseño del producto o proceso. La mejora del tiempo del ciclo de diseño es una métrica clave. Los distintos grupos funcionales involucrados en el diseño, la adquisición, la fabricación y la venta de nuevos productos se comunican activamente entre sí al inicio del ciclo y colaboran activamente durante todo el proceso de preparación del nuevo producto o proceso para su implementación.",
+        "Tema": "Diseño interno",
+        "preguntas guia": "Identificación de partes interesadas clave  ¿La organización identifica claramente a las partes interesadas relevantes y considera sus requisitos en el ciclo de diseño?Medición y mejora del tiempo de ciclo de diseño  ¿El tiempo del ciclo de diseño se mide sistemáticamente y se busca mejorar como métrica clave?Comunicación temprana entre áreas funcionales  ¿Los grupos de diseño, adquisición, fabricación y ventas se comunican activamente desde el inicio del ciclo de desarrollo?Colaboración continua durante el proceso  ¿Los distintos grupos funcionales colaboran de manera activa y sostenida durante todo el proceso de preparación del nuevo producto o proceso?Integración transversal para implementación eficaz  ¿La coordinación entre áreas asegura que el nuevo producto o proceso esté listo para su implementación sin retrasos ni conflictos?"
+    },
+    {
+        "id": 42,
+        "seccion": "Gestión de la cadena de valor extendida",
+        "Benchmark": "Se han implementado procesos específicos para impulsar innovaciones disruptivas, en lugar de limitarse a mejoras incrementales. La participación tanto de clientes como de proveedores es fundamental para el desarrollo de productos y servicios. Clientes y proveedores son bienvenidos y participan activamente en el proceso de diseño. Una comprensión profunda y significativa de las necesidades del cliente es un factor clave en todos los esfuerzos de diseño de productos y procesos.",
+        "Tema": "Diseño externo",
+        "preguntas guia": "Impulso de innovaciones disruptivas  ¿La organización cuenta con procesos específicos que fomentan innovaciones disruptivas más allá de mejoras incrementales?Participación de clientes en el diseño  ¿Los clientes son invitados y participan activamente en el proceso de diseño de productos y servicios?Participación de proveedores en el diseño  ¿Los proveedores son considerados actores clave y colaboran activamente en el desarrollo de productos y servicios?Comprensión profunda de las necesidades del cliente  ¿La empresa demuestra una comprensión significativa y sistemática de las necesidades del cliente en sus esfuerzos de diseño?Integración de clientes y proveedores en la innovación  ¿La colaboración con clientes y proveedores se traduce en resultados tangibles de innovación en productos y procesos?"
+    },
+    {
+        "id": 43,
+        "seccion": "Gestión de la cadena de valor extendida",
+        "Benchmark": "Se hace un uso rutinario de herramientas de reducción de tiempo y verificación de calidad, como el despliegue de la función de calidad (QFD), el diseño para la fabricación y el ensamblaje (DFMA), la reducción de la variedad, el uso de piezas comunes, la modularidad, la evaluación comparativa, los equipos de diseño multifuncionales/ubicados en el mismo lugar, etc., cuando sea apropiado para ayudar a minimizar el costo total del producto y reducir el tiempo de comercialización.",
+        "Tema": "Herramientas de diseño",
+        "preguntas guia": "Uso rutinario de herramientas de calidad y tiempo  ¿La organización aplica de manera sistemática herramientas como QFD, DFMA, reducción de variedad, modularidad, etc., cuando son apropiadas?Aplicación de piezas comunes y modularidad  ¿Se utilizan piezas comunes y diseños modulares para simplificar procesos y reducir costos?Evaluación comparativa y aprendizaje externo  ¿La empresa realiza benchmarking de manera regular para identificar mejores prácticas y aplicarlas en sus procesos de diseño?Colaboración multifuncional en diseño  ¿Los equipos de diseño multifuncionales y co-localizados trabajan de manera integrada para acelerar el desarrollo y mejorar la calidad?Impacto en costo y tiempo de comercialización  ¿El uso de estas herramientas contribuye de manera tangible a minimizar el costo total del producto y reducir el tiempo de salida al mercado?"
+    },
+    {
+        "id": 44,
+        "seccion": "Gestión de la cadena de valor extendida",
+        "Benchmark": "Las decisiones de suministro se toman en función del coste total para el cliente y existen pruebas de una colaboración sólida y constante con los proveedores, en la que participan todas las funciones de la organización.",
+        "Tema": "Proveedores",
+        "preguntas guia": "Criterios de decisiones de suministro  ¿Las decisiones de suministro se toman considerando el coste total para el cliente y no solo el precio inmediato?Colaboración con proveedores  ¿Existe evidencia de una colaboración sólida y constante con los proveedores en las decisiones de suministro?Participación multifuncional interna  ¿Todas las funciones de la organización participan activamente en el proceso de colaboración con los proveedores?Orientación al valor para el cliente  ¿La empresa asegura que las decisiones de suministro generen beneficios tangibles en costo total y valor para el cliente?Sostenibilidad de la relación con proveedores  ¿La colaboración con los proveedores se mantiene de manera continua y estratégica, más allá de acuerdos puntuales?"
+    },
+    {
+        "id": 45,
+        "seccion": "Gestión de la cadena de valor extendida",
+        "Benchmark": "Se realizan esfuerzos para ayudar a los proveedores a mejorar sus procesos, y son habituales las iniciativas conjuntas de resolución de problemas o los equipos de mejora. Se utilizan métricas de proveedores como indicadores de rendimiento y los resultados se emplean para impulsar iniciativas de mejora compartidas. Se revisa periódicamente la evidencia del impacto positivo de dichas iniciativas.",
+        "Tema": "Mejora de proveedores",
+        "preguntas guia": "Apoyo a la mejora de proveedores  ¿La organización realiza esfuerzos sistemáticos para ayudar a los proveedores a mejorar sus procesos internos?Iniciativas conjuntas de mejora  ¿Son habituales los equipos de mejora o las iniciativas conjuntas de resolución de problemas con proveedores?Uso de métricas de proveedores  ¿Se emplean indicadores de rendimiento de los proveedores como parte del Sistema de Gestión y mejora?Impulso de mejoras compartidas  ¿Los resultados de las métricas de proveedores se utilizan para generar iniciativas de mejora compartidas y sostenibles?Revisión del impacto positivo  ¿La empresa revisa periódicamente la evidencia del impacto positivo de las iniciativas con proveedores?"
+    },
+    {
+        "id": 46,
+        "seccion": "Gestión de la cadena de valor extendida",
+        "Benchmark": "Los sistemas basados ​​en la demanda se han extendido a los proveedores y existen pruebas de que se trabaja con ellos para optimizar el flujo de materiales e información entre la organización y sus proveedores. La información sobre la demanda de los clientes se comparte directamente con los proveedores y existe una cadena de suministro integrada desde el cliente hasta el proveedor.",
+        "Tema": "Sistemas basados en la demanda",
+        "preguntas guia": "Extensión de sistemas basados en la demanda  ¿Los sistemas de gestión basados en la demanda se han extendido de manera efectiva a los proveedores?Optimización conjunta del flujo de materiales e información  ¿La organización trabaja activamente con los proveedores para optimizar el flujo de materiales e información?Compartición de información de la demanda del cliente  ¿La información sobre la demanda de los clientes se comparte directamente y de forma transparente con los proveedores?Integración de la cadena de suministro  ¿Existe evidencia de una cadena de suministro integrada que conecta al cliente con los proveedores sin interrupciones?Impacto en la eficiencia y alineación  ¿La colaboración con proveedores mediante sistemas basados en la demanda ha generado mejoras tangibles en eficiencia, tiempos de respuesta y alineación con las necesidades del cliente?"
+    },
+    {
+        "id": 47,
+        "seccion": "Resultados de planta",
+        "Benchmark": "Los rendimientos internos a la primera pasada son muy buenos y los niveles de desperdicio son mínimos (bajos). Ambas medidas muestran una mejora significativa año tras año.",
+        "Tema": "Desperdicio",
+        "preguntas guia": "Rendimiento interno a la primera pasada  ¿Los procesos internos logran altos niveles de calidad en la primera pasada, sin necesidad de retrabajos?Niveles de desperdicio  ¿Los niveles de desperdicio en los procesos son mínimos y se mantienen bajo control?Mejora continua en rendimiento  ¿Los indicadores de rendimiento interno muestran mejoras significativas año tras año?Mejora continua en reducción de desperdicio  ¿Los niveles de desperdicio se reducen de manera sostenida con evidencia de mejora año tras año?Impacto global en eficiencia operativa  ¿La combinación de altos rendimientos y bajos desperdicios contribuye de manera tangible a la eficiencia y competitividad de la organización?"
+    },
+    {
+        "id": 48,
+        "seccion": "Resultados de planta",
+        "Benchmark": "Se realiza un esfuerzo proactivo para comprender las necesidades de los clientes y esta información se comunica ampliamente a los empleados. Se utilizan activamente métricas de fidelización de clientes, como el Net Promoter Score u otros indicadores relevantes, para identificar y abordar problemas. La fidelización de los clientes es muy alta y aumenta año tras año.",
+        "Tema": "Fidelización del cliente",
+        "preguntas guia": "Esfuerzo proactivo de comprensión del cliente  ¿La organización realiza esfuerzos sistemáticos y proactivos para comprender las necesidades de los clientes?Comunicación interna de la información del cliente  ¿La información sobre las necesidades de los clientes se comunica de manera amplia y efectiva a todos los empleados?Uso activo de métricas de fidelización  ¿Se utilizan de forma activa métricas de fidelización de clientes (como Net Promoter Score u otros) para identificar y abordar problemas?Acciones derivadas de las métricas  ¿Los resultados de las métricas de fidelización se emplean para implementar mejoras concretas en productos, servicios o procesos?Evolución de la fidelización de clientes  ¿La fidelización de los clientes es consistentemente alta y muestra una tendencia de crecimiento año tras año?"
+    },
+    {
+        "id": 49,
+        "seccion": "Resultados de planta",
+        "Benchmark": "Se han implementado procesos para descubrir las causas fundamentales de los problemas de calidad. Las acciones correctivas casi siempre resuelven los problemas de manera oportuna. La calidad alcanza o supera los niveles de desempeño de Six Sigma.",
+        "Tema": "Resultados de calidad",
+        "preguntas guia": "Identificación de causas raíz  ¿La organización implementa procesos sistemáticos y efectivos para descubrir las causas fundamentales de los problemas de calidad?Eficacia de las acciones correctivas  ¿Las acciones correctivas aplicadas resuelven los problemas de manera oportuna y sostenible?Consistencia en la resolución de problemas  ¿Los problemas de calidad se solucionan casi siempre en el primer intento, evitando recurrencia?Nivel de desempeño alcanzado  ¿La calidad de los procesos y productos alcanza o supera consistentemente los niveles de desempeño de Six Sigma?Mejora continua basada en resultados  ¿La empresa revisa y ajusta periódicamente sus procesos de calidad para mantener o superar estándares de clase mundial?"
+    },
+    {
+        "id": 50    ,
+        "seccion": "Resultados de planta",
+        "Benchmark": "Los rechazos de clientes son prácticamente inexistentes. Son muy bajos y han ido disminuyendo año tras año, salvo que ya sean cero.",
+        "Tema": "Garantía",
+        "preguntas guia": "Nivel de rechazos de clientes  ¿Los rechazos de clientes son prácticamente inexistentes o se mantienen en niveles muy bajos?Tendencia histórica de rechazos  ¿Los rechazos de clientes han disminuido de manera sostenida año tras año?Consistencia en la calidad entregada  ¿La empresa asegura que la calidad de los productos o servicios evita sistemáticamente devoluciones o reclamaciones de clientes?Acciones preventivas para evitar rechazos  ¿Existen procesos proactivos que previenen la aparición de rechazos antes de que lleguen al cliente?Impacto en la satisfacción y confianza del cliente  ¿La reducción de rechazos ha contribuido de manera tangible a la satisfacción y fidelización de los clientes?"
+    },
+    {
+        "id": 51,
+        "seccion": "Resultados de planta",
+        "Benchmark": "El valor añadido por empleado es muy alto y muestra una mejora interanual.",
+        "Tema": "Valor agregado\/Empleados",
+        "preguntas guia": "Medición del valor añadido por empleado  ¿La organización mide de forma sistemática el valor añadido generado por cada empleado?Nivel de valor añadido por empleado  ¿El valor añadido por empleado se encuentra en un nivel alto en comparación con estándares internos o externos?Tendencia de mejora interanual  ¿Se observa una mejora consistente del valor añadido por empleado año tras año?Uso de resultados para la gestión  ¿Los datos de valor añadido por empleado se utilizan para orientar decisiones estratégicas y operativas?Impacto en la competitividad  ¿El alto valor añadido por empleado contribuye de manera clara a la competitividad y sostenibilidad de la empresa?"
+    },
+    {
+        "id": 52,
+        "seccion": "Resultados de planta",
+        "Benchmark": "El número de días de inventario disponible es muy bajo y la rotación de inventario se encuentra entre las mejores del sector.",
+        "Tema": "Rotación de inventario",
+        "preguntas guia": "Nivel de días de inventario disponible  ¿El número de días de inventario disponible se mantiene consistentemente en niveles bajos y controlados?Rotación de inventario  ¿La rotación de inventario se encuentra entre las mejores del sector y se mide de forma sistemática?Comparación con referentes del sector  ¿La empresa compara regularmente sus indicadores de inventario con los líderes del sector para asegurar competitividad?Impacto en eficiencia operativa  ¿El bajo nivel de inventario y la alta rotación contribuyen directamente a la eficiencia operativa y reducción de costos?Sostenibilidad de resultados  ¿La organización demuestra que estos indicadores de inventario se sostienen en el tiempo y no son coyunturales?"
+    },
+    {
+        "id": 53,
+        "seccion": "Resultados de planta",
+        "Benchmark": "La mejora continua se suele considerar antes de añadir nuevas instalaciones o equipos. La capacidad se añade gradualmente.",
+        "Tema": "Gestión de capacidad",
+        "preguntas guia": "Consideración de la mejora continua antes de invertir  ¿La organización analiza sistemáticamente oportunidades de mejora continua antes de añadir nuevas instalaciones o equipos?Gradualidad en la expansión de capacidad  ¿La capacidad se añade de manera progresiva y controlada, evitando incrementos bruscos o desproporcionados?Evaluación de alternativas a la inversión  ¿Se comparan regularmente las mejoras de procesos con la opción de nuevas inversiones para asegurar la mejor decisión?Impacto en eficiencia y costos  ¿La estrategia de mejora continua y expansión gradual contribuye a optimizar la eficiencia y reducir costos operativos?Sostenibilidad de la estrategia de capacidad"
+    },
+    {
+        "id": 54,
+        "seccion": "Resultados de planta",
+        "Benchmark": "El índice de entregas a tiempo (OTD) es muy alto y ha mostrado una mejora interanual, llegando incluso al 100%. Las métricas de puntualidad se basan en las fechas de solicitud del cliente.",
+        "Tema": "Entrega puntual y completa",
+        "preguntas guia": "Nivel de entregas a tiempo (OTD)  ¿El índice de entregas a tiempo se mantiene en niveles muy altos y consistentes, incluso alcanzando el 100%?Mejora interanual en puntualidad  ¿Se observa una mejora sostenida en el OTD año tras año?Base de medición de puntualidad  ¿Las métricas de puntualidad se calculan tomando como referencia las fechas solicitadas por el cliente?Confiabilidad del sistema de entregas  ¿La organización demuestra que su sistema de entregas es confiable y capaz de cumplir con las expectativas del cliente de manera continua?Impacto en satisfacción y competitividad  ¿El alto nivel de OTD contribuye directamente a la satisfacción del cliente y a la posición competitiva de la empresa en el mercado?"
+    },
+    {
+        "id": 55,
+        "seccion": "Resultados de planta",
+        "Benchmark": "Existen indicios de que los plazos de entrega de los pedidos han ido disminuyendo año tras año.",
+        "Tema": "Plazo de entrega",
+        "preguntas guia": "Tendencia de reducción de plazos de entrega  ¿Se observa de manera consistente una disminución de los plazos de entrega año tras año?Medición sistemática de plazos  ¿La organización mide y registra de forma estructurada los plazos de entrega de los pedidos?Comparación con estándares del sector  ¿Los plazos de entrega actuales son competitivos en relación con los referentes del sector?Impacto en satisfacción del cliente  ¿La reducción de plazos de entrega ha generado mejoras evidentes en la satisfacción de los clientes?Sostenibilidad de la mejora  ¿La empresa demuestra que la reducción de plazos de entrega es sostenible y no depende de circunstancias excepcionales?"
+    },
+    {
+        "id": 56,
+        "seccion": "Resultados de planta",
+        "Benchmark": "Los costes del transporte de mercancías de alta gama, tanto de entrada como de salida, son bajos y han ido disminuyendo año tras año, salvo en casos excepcionales, llegando a ser cero.",
+        "Tema": "Transporte premium",
+        "preguntas guia": "Nivel de costes de transporte  ¿Los costes de transporte de mercancías de alta gama, tanto de entrada como de salida, se mantienen bajos en comparación con estándares internos y externos?Tendencia de reducción interanual  ¿Se observa una disminución sostenida de los costes de transporte año tras año?Gestión de excepciones  ¿Los casos excepcionales de incremento en costes son mínimos, controlados y explicados adecuadamente?Optimización logística  ¿La empresa aplica prácticas de gestión logística que permiten reducir los costes de transporte de manera estructural y no solo coyuntural?Resultados extraordinarios (costo cero)  ¿Existen evidencias de que en ciertos periodos los costes de transporte han llegado a ser prácticamente nulos, reflejando una gestión altamente eficiente?"
+    },
+    {
+        "id": 57,
+        "seccion": "Resultados de planta",
+        "Benchmark": "La escasez de piezas o la falta de existencias son poco frecuentes o inexistentes, y las medidas relacionadas muestran una mejora interanual, salvo que sean cero.",
+        "Tema": "Escasez de piezas",
+        "preguntas guia": "Frecuencia de escasez de piezas o existencias  ¿La escasez de piezas o la falta de existencias es poco frecuente o inexistente en la operación?Tendencia de mejora interanual  ¿Las métricas relacionadas con la disponibilidad de piezas y existencias muestran una mejora sostenida año tras año?Gestión preventiva de inventarios  ¿La organización aplica prácticas preventivas para evitar la escasez de piezas o la falta de existencias?Impacto en la continuidad operativa  ¿La baja frecuencia de escasez contribuye a mantener la continuidad de las operaciones sin interrupciones?Resultados extraordinarios (cero escasez)  ¿Existen evidencias de que en ciertos periodos la escasez de piezas o existencias ha sido nula, reflejando una gestión altamente eficiente?"
+    },
+    {
+        "id": 58,
+        "seccion": "Resultados de planta",
+        "Benchmark": "El EBIT está aumentando año tras año y se sitúa en un nivel que supera la media del sector.",
+        "Tema": "EBIT",
+        "preguntas guia": "Crecimiento del EBIT ¿El EBIT muestra un crecimiento sostenido año tras año, sin retrocesos significativos?Comparación con la media del sector  ¿El nivel de EBIT de la empresa supera de manera consistente la media del sector?Gestión de rentabilidad  ¿La organización aplica prácticas de gestión que aseguran la mejora continua de la rentabilidad operativa?Sostenibilidad del desempeño financiero  ¿El aumento del EBIT se mantiene estable en el tiempo y no depende de factores coyunturales?Impacto estratégico del EBIT  ¿El alto nivel de EBIT contribuye directamente a fortalecer la posición competitiva y la capacidad de inversión de la empresa?"
+    },
+    {
+        "id": 59,
+        "seccion": "Resultados de planta",
+        "Benchmark": "Los ingresos de explotación de los activos de fabricación son muy elevados y muestran una tendencia al alza año tras año.",
+        "Tema": "Ingresos operativos",
+        "preguntas guia": "Nivel de ingresos de explotación  ¿Los ingresos de explotación generados por los activos de fabricación son elevados en comparación con estándares internos y del sector?Tendencia de crecimiento interanual  ¿Se observa una tendencia clara y sostenida de incremento en los ingresos de explotación año tras año?Eficiencia en el uso de activos  ¿La empresa demuestra que los activos de fabricación se utilizan de manera eficiente para maximizar ingresos?Gestión estratégica de activos  ¿Existen prácticas de gestión que aseguren que los activos de fabricación contribuyen de forma continua al crecimiento financiero?Sostenibilidad y competitividad  ¿El nivel y la tendencia de ingresos de explotación fortalecen la competitividad y la sostenibilidad de la empresa en el mercado?"
+    },
+    {
+        "id": 60,
+        "seccion": "Resultados de planta",
+        "Benchmark": "En general, la cuota de mercado está creciendo y las ventas están aumentando.",
+        "Tema": "Participación de mercado",
+        "preguntas guia": "Crecimiento de la cuota de mercado ¿La cuota de mercado de la empresa muestra un crecimiento sostenido y verificable en los últimos años?Incremento en las ventas  ¿Las ventas de la empresa han aumentado de manera consistente y significativa año tras año?Relación entre cuota de mercado y ventas  ¿El crecimiento de la cuota de mercado se refleja directamente en el aumento de las ventas?Comparación con competidores  ¿La empresa supera a sus competidores en crecimiento de cuota de mercado y ventas dentro del mismo sector?Sostenibilidad del crecimiento  ¿El aumento de cuota de mercado y ventas se mantiene estable en el tiempo y no depende de factores coyunturales?"
+    }
+]

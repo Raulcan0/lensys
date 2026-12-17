@@ -1,0 +1,10 @@
+class TableNames {
+  static const String usuarios                 = 'usuarios';
+  static const String empresas                 = 'empresas';
+  static const String asociados                = 'asociados';
+  static const String evaluaciones             = 'evaluaciones';
+  static const String detallesEvaluacion       = 'detalles_evaluacion';
+  static const String calificaciones           = 'calificaciones';
+  static const String mensajes                 = 'mensajes';
+ 
+}

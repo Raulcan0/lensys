@@ -1,0 +1,883 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:lensys/evaluacion/models/empresa.dart';
+import 'package:lensys/evaluacion/screens/dashboard_screen.dart';
+import 'package:lensys/evaluacion/screens/detalles_evaluacion.dart';
+import 'package:lensys/evaluacion/services/evaluacion_cache_service.dart';
+import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+final ScrollController _verticalController = ScrollController();
+final ScrollController _horizontalController = ScrollController();
+
+extension CapitalizeExtension on String {
+  String capitalize() {
+    if (isEmpty) return this;
+    return this[0].toUpperCase() + substring(1).toLowerCase();
+  }
+
+  String titleCase() {
+    if (isEmpty) return this;
+    return split(RegExp(r"\s+"))
+        .map(
+          (w) =>
+              w.isEmpty
+                  ? w
+                  : (w[0].toUpperCase() + w.substring(1).toLowerCase()),
+        )
+        .join(' ');
+  }
+}
+
+/// Servicio singleton para mantener sincronización automática de calificaciones
+class EvaluacionAutoSyncService {
+  static final EvaluacionAutoSyncService _instancia =
+      EvaluacionAutoSyncService._interna();
+  factory EvaluacionAutoSyncService() => _instancia;
+  EvaluacionAutoSyncService._interna();
+
+  StreamSubscription<dynamic>? _suscripcion;
+  String? _empresaId;
+
+  /// Inicia escucha continua a los cambios de calificaciones
+  Future<void> iniciarEscucha(String empresaId) async {
+    if (_empresaId == empresaId && _suscripcion != null) return;
+    _empresaId = empresaId;
+    _suscripcion?.cancel();
+
+    final supabase = Supabase.instance.client;
+    try {
+      // Algunas tablas no tienen columna `updated_at` en la BD; evitar lanzar
+      // PostgrestException por ordenar por una columna inexistente.
+      _suscripcion = supabase
+          .from('calificaciones')
+          .stream(primaryKey: ['id'])
+          .eq('id_empresa', empresaId)
+          .listen((eventos) async {
+            debugPrint(
+              '🔄 Cambios detectados en calificaciones (${eventos.length})',
+            );
+            await EvaluacionCacheService().syncEvaluacionPorEmpresa(empresaId);
+          });
+    } catch (e, st) {
+      debugPrint('⚠️ Error iniciando la suscripción realtime: $e');
+      debugPrint(st.toString());
+      // Fallback: intentar sincronizar una vez en caso de error (no await aquí)
+      EvaluacionCacheService().syncEvaluacionPorEmpresa(empresaId).catchError((
+        err,
+      ) {
+        debugPrint('Error en syncEvaluacionPorEmpresa fallback: $err');
+      });
+    }
+  }
+
+  void detenerEscucha() {
+    _suscripcion?.cancel();
+    _suscripcion = null;
+  }
+
+  bool get estaEscuchando => _suscripcion != null;
+}
+
+class TablasDimensionScreen extends StatefulWidget {
+  static Map<String, Map<String, List<Map<String, dynamic>>>> tablaDatos = {
+    'Dimensión 1': {},
+    'Dimensión 2': {},
+    'Dimensión 3': {},
+  };
+
+  static final ValueNotifier<bool> dataChanged = ValueNotifier<bool>(false);
+
+  final Empresa empresa;
+  final String evaluacionId;
+  final String asociadoId;
+  final String empresaId;
+  final String dimension;
+
+  const TablasDimensionScreen({
+    super.key,
+    required this.empresa,
+    required this.evaluacionId,
+    required this.asociadoId,
+    required this.empresaId,
+    required this.dimension,
+  });
+
+  static Future<void> actualizarDato(
+    String evaluacionId, {
+    required String dimension,
+    required String principio,
+    required String comportamiento,
+    required String cargo,
+    required int valor,
+    required List<String> sistemas,
+    required String dimensionId,
+    required String asociadoId,
+    required String observaciones,
+  }) async {
+    final tablaDim = tablaDatos.putIfAbsent(dimension, () => {});
+    final lista = tablaDim.putIfAbsent(evaluacionId, () => []);
+
+    // Helper: normalizar texto para comparación tolerante
+    // ignore: no_leading_underscores_for_local_identifiers
+    String _norm(String s) =>
+        s
+            .toString()
+            .toLowerCase()
+            .replaceAll(RegExp(r"[^a-z0-9\s]", unicode: true), '')
+            .replaceAll(RegExp(r"\s+"), ' ')
+            .trim();
+
+    // Helper: extraer número de dimensión ("d1","1","dim2" -> '1')
+    String dimNum(String s) {
+      final m = RegExp(r"(\d+)").firstMatch(s);
+      return m?.group(0) ?? '';
+    }
+
+    // Normalizar valores entrantes
+    final nPrincipio = _norm(principio);
+    final nComportamiento = _norm(comportamiento);
+    final nCargo = _norm(cargo);
+    final nDimensionId = dimNum(dimensionId);
+
+    // Buscar índice por comparación tolerante (evita duplicados por mayúsculas/variantes)
+    final idx = lista.indexWhere((item) {
+      try {
+        final itemPrincipio = _norm(item['principio']?.toString() ?? '');
+        final itemComp = _norm(item['comportamiento']?.toString() ?? '');
+        final itemCargoRaw = _norm(item['cargo_raw']?.toString() ?? '');
+        final itemDim = dimNum(item['dimension_id']?.toString() ?? '');
+        final itemAsociado = item['asociado_id']?.toString() ?? '';
+
+        // Comparar asociado exacto
+        if (itemAsociado != asociadoId) return false;
+
+        // Comparar dimensión por número (si existe)
+        if (nDimensionId.isNotEmpty && itemDim.isNotEmpty) {
+          if (nDimensionId != itemDim) return false;
+        }
+
+        // Comparar principio y comportamiento normalizados
+        if (itemPrincipio != nPrincipio) return false;
+        if (itemComp != nComportamiento) return false;
+
+        // Para cargo, aceptar coincidencia si las palabras clave (miembro/gerente/ejecutivo)
+        // coinciden o si la normalización completa coincide.
+        bool cargoMatch = false;
+        if (itemCargoRaw.contains('miembro') && nCargo.contains('miembro')) {
+          cargoMatch = true;
+        }
+        if (itemCargoRaw.contains('gerente') && nCargo.contains('gerente')) {
+          cargoMatch = true;
+        }
+        if (itemCargoRaw.contains('ejecutivo') &&
+            nCargo.contains('ejecutivo')) {
+          cargoMatch = true;
+        }
+        if (itemCargoRaw == nCargo) cargoMatch = true;
+
+        return cargoMatch;
+      } catch (_) {
+        return false;
+      }
+    });
+
+    final row = {
+      'principio': principio,
+      'comportamiento': comportamiento,
+      // 'cargo' es la versión legible, 'cargo_raw' preserva el original
+      'cargo': cargo,
+      'cargo_raw': cargo,
+      'valor': valor,
+      'sistemas': sistemas,
+      'dimension_id': dimensionId,
+      'asociado_id': asociadoId,
+      'observaciones': observaciones,
+      'updatedAt': DateTime.now().toIso8601String(),
+    };
+
+    if (idx >= 0) {
+      // Actualizar: mantén campos existentes que no queremos perder
+      final existing = Map<String, dynamic>.from(lista[idx]);
+      // Si no se proporcionan nuevos sistemas, conservar los previos
+      if ((sistemas.isEmpty) && existing['sistemas'] != null) {
+        row['sistemas'] = _parseSistemas(existing['sistemas']);
+      }
+      // Si no se proporcionan observaciones nuevas, conservar las previas
+      if ((observaciones.toString().trim().isEmpty) &&
+          existing['observaciones'] is String) {
+        row['observaciones'] = existing['observaciones'];
+      }
+      existing.addAll(row);
+      lista[idx] = existing;
+    } else {
+      // Agregar nuevo
+      lista.add(row);
+    }
+
+    await EvaluacionCacheService().guardarTablas(tablaDatos);
+    dataChanged.value = !dataChanged.value;
+  }
+
+  // Parser tolerante para el campo 'sistemas' que puede venir como List,
+  // JSON string "[\"A\",\"B\"]" o CSV "A, B"
+  static List<String> _parseSistemas(dynamic raw) {
+    if (raw == null) return <String>[];
+    if (raw is List) {
+      return raw
+          .map((s) => s.toString().trim())
+          .where((s) => s.isNotEmpty)
+          .toList();
+    }
+    if (raw is String) {
+      final str = raw.trim();
+      if (str.isEmpty) return <String>[];
+      // intentar JSON
+      try {
+        final decoded = json.decode(str);
+        if (decoded is List) {
+          return decoded
+              .map((s) => s.toString().trim())
+              .where((s) => s.isNotEmpty)
+              .toList();
+        }
+      } catch (_) {}
+      // fallback CSV
+      return str
+          .split(',')
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty)
+          .toList();
+    }
+    // otros tipos
+    return [raw.toString().trim()].where((s) => s.isNotEmpty).toList();
+  }
+
+  static Future<void> limpiarDatos() async {
+    tablaDatos = {'Dimensión 1': {}, 'Dimensión 2': {}, 'Dimensión 3': {}};
+    await EvaluacionCacheService().guardarTablas(tablaDatos);
+    dataChanged.value = !dataChanged.value;
+  }
+
+  @override
+  State<TablasDimensionScreen> createState() => _TablasDimensionScreenState();
+}
+
+class _TablasDimensionScreenState extends State<TablasDimensionScreen>
+    with TickerProviderStateMixin {
+  final Map<String, String> dimensionInterna = const {
+    'IMPULSORES CULTURALES': 'Dimensión 1',
+    'MEJORA CONTINUA': 'Dimensión 2',
+    'ALINEAMIENTO EMPRESARIAL': 'Dimensión 3',
+  };
+
+  late List<String> dimensiones;
+
+  @override
+  void initState() {
+    super.initState();
+    dimensiones = dimensionInterna.keys.toList();
+    TablasDimensionScreen.dataChanged.addListener(_onDataChanged);
+    _cargarDesdeCache();
+    EvaluacionAutoSyncService().iniciarEscucha(widget.empresaId);
+  }
+
+  @override
+  void dispose() {
+    // Eliminar listeners seguros
+    TablasDimensionScreen.dataChanged.removeListener(_onDataChanged);
+
+    // Cerrar controladores solo si siguen activos
+    try {
+      if (_verticalController.hasClients) {
+        _verticalController.dispose();
+      }
+    } catch (_) {}
+
+    try {
+      if (_horizontalController.hasClients) {
+        _horizontalController.dispose();
+      }
+    } catch (_) {}
+
+    super.dispose();
+  }
+
+  void _onDataChanged() {
+    if (!mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      setState(() {});
+    });
+  }
+
+  Future<void> _cargarDesdeCache() async {
+    final data = await EvaluacionCacheService().cargarTablas();
+    if (data.values.any((m) => m.isNotEmpty)) {
+      setState(() => TablasDimensionScreen.tablaDatos = data);
+    }
+  }
+
+  String _normalizeNivel(String raw) {
+    final lower = raw.toLowerCase();
+    if (lower.contains('miembro')) return 'Miembro';
+    if (lower.contains('gerente')) return 'Gerente';
+    return 'Ejecutivo';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: dimensiones.length,
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF003056),
+          title: const Center(
+            child: Text(
+              'Resultados en tiempo real',
+              style: TextStyle(color: Colors.white),
+            ),
+          ),
+          iconTheme: const IconThemeData(color: Colors.white),
+          actions: [
+            // 🔄 BOTÓN DE SINCRONIZACIÓN
+            IconButton(
+              icon: const Icon(Icons.sync, color: Colors.white),
+              tooltip: 'Sincronizar datos',
+              onPressed: () async {
+                final cache = EvaluacionCacheService();
+                await cache.syncEvaluacionPorEmpresa(widget.empresaId);
+                if (mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Datos sincronizados con éxito'),
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+                  setState(() {}); // refresca la UI
+                  TablasDimensionScreen.dataChanged.value =
+                      !TablasDimensionScreen.dataChanged.value;
+                }
+              },
+            ),
+
+            IconButton(
+              icon: const Icon(Icons.assessment, color: Colors.white),
+              tooltip: 'Ver Dashboard',
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder:
+                        (_) => DashboardScreen(
+                          evaluacionId: widget.evaluacionId,
+                          empresa: widget.empresa,
+                        ),
+                  ),
+                );
+              },
+            ),
+            Builder(
+              builder:
+                  (context) => IconButton(
+                    icon: const Icon(Icons.menu),
+                    onPressed: () => Scaffold.of(context).openEndDrawer(),
+                  ),
+            ),
+          ],
+
+          bottom: TabBar(
+            indicatorColor: Colors.grey.shade300,
+            labelColor: Colors.white,
+            unselectedLabelColor: Colors.grey.shade300,
+            tabs:
+                dimensiones
+                    .map((d) => Tab(child: Text(d.titleCase())))
+                    .toList(),
+          ),
+        ),
+        endDrawer: const DrawerLensys(),
+        body: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Center(
+                child: Builder(
+                  builder:
+                      (innerContext) => ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF003056),
+                          foregroundColor: Colors.white,
+                        ),
+                        onPressed: () => _irADetalles(innerContext),
+                        child: const Text('Ver detalles y avance'),
+                      ),
+                ),
+              ),
+            ),
+            Expanded(
+              child: TabBarView(
+                children:
+                    dimensiones.map((dimension) {
+                      final keyInterna = dimensionInterna[dimension]!;
+                      final evalMap =
+                          TablasDimensionScreen.tablaDatos[keyInterna];
+                      final filas =
+                          evalMap != null
+                              ? evalMap.values.expand((l) => l).toList()
+                              : <Map<String, dynamic>>[];
+                      if (filas.isEmpty) {
+                        return const Center(
+                          child: Text('No hay datos para mostrar'),
+                        );
+                      }
+                      return _buildDataTable(filas);
+                    }).toList(),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDataTable(List<Map<String, dynamic>> filas) {
+    return ScrollConfiguration(
+      behavior: const ScrollBehavior().copyWith(
+        scrollbars: true,
+        dragDevices: {
+          PointerDeviceKind.touch,
+          PointerDeviceKind.mouse,
+          PointerDeviceKind.stylus,
+          PointerDeviceKind.unknown,
+        },
+      ),
+      child: Scrollbar(
+        thumbVisibility: true,
+        controller: _verticalController,
+        child: SingleChildScrollView(
+          controller: _verticalController,
+          scrollDirection: Axis.vertical,
+          child: Scrollbar(
+            thumbVisibility: true,
+            controller: _horizontalController,
+            notificationPredicate: (_) => true,
+            child: SingleChildScrollView(
+              controller: _horizontalController,
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.all(8),
+              child: DataTable(
+                columnSpacing: 36,
+                headingRowColor: WidgetStateProperty.resolveWith(
+                  (_) => const Color(0xFF003056),
+                ),
+                dataRowColor: WidgetStateProperty.all(Colors.grey.shade200),
+                border: TableBorder.all(color: const Color(0xFF003056)),
+                columns: const [
+                  DataColumn(
+                    label: Text(
+                      'Principio',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                  DataColumn(
+                    label: Text(
+                      'Comportamiento',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                  DataColumn(
+                    label: Text(
+                      'Ejecutivo',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                  DataColumn(
+                    label: Text(
+                      'Gerente',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                  DataColumn(
+                    label: Text(
+                      'Miembro',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                  DataColumn(
+                    label: Text(
+                      'Ejecutivo Sistemas',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                  DataColumn(
+                    label: Text(
+                      'Gerente Sistemas',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                  DataColumn(
+                    label: Text(
+                      'Miembro Sistemas',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                  DataColumn(
+                    label: Text(
+                      'Ejecutivo observaciones',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                  DataColumn(
+                    label: Text(
+                      'Gerente observaciones',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                  DataColumn(
+                    label: Text(
+                      'Miembro observaciones',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                ],
+                rows: _buildRowsPrincipioPromedio(filas),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _irADetalles(BuildContext context) {
+    final currentIndex = DefaultTabController.of(context).index;
+    final dimensionActual = dimensiones[currentIndex];
+
+    final promediosPorDimension = <String, Map<String, double>>{};
+    for (final dim in dimensiones) {
+      final keyInterna = dimensionInterna[dim] ?? dim;
+      final evalMap = TablasDimensionScreen.tablaDatos[keyInterna];
+      final filas =
+          evalMap != null
+              ? evalMap.values.expand((l) => l).toList()
+              : <Map<String, dynamic>>[];
+
+      final sumasNivel = {'Ejecutivo': 0.0, 'Gerente': 0.0, 'Miembro': 0.0};
+      final conteosNivel = {'Ejecutivo': 0, 'Gerente': 0, 'Miembro': 0};
+      final sistemasPromedio = SistemasPromedio();
+
+      for (var f in filas) {
+        final nivel = _normalizeNivel(f['cargo_raw'] ?? '');
+        final valor = (f['valor'] ?? 0).toDouble();
+        final sistemas = TablasDimensionScreen._parseSistemas(f['sistemas']);
+        sumasNivel[nivel] = sumasNivel[nivel]! + valor;
+        conteosNivel[nivel] = conteosNivel[nivel]! + 1;
+        sistemasPromedio.agregar(nivel, sistemas);
+      }
+
+      final promediosNivel = <String, double>{};
+      double totalProm = 0;
+      sumasNivel.forEach((nivel, suma) {
+        final cnt = conteosNivel[nivel]!;
+        final prom = cnt > 0 ? suma / cnt : 0;
+        promediosNivel[nivel] = double.parse(prom.toStringAsFixed(2));
+        totalProm += prom;
+      });
+      promediosNivel['General'] = double.parse(
+        (totalProm / sumasNivel.length).toStringAsFixed(2),
+      );
+      promediosNivel['Sistemas'] = double.parse(
+        sistemasPromedio.promedio().toStringAsFixed(2),
+      );
+      promediosPorDimension[dim] = promediosNivel;
+    }
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder:
+            (_) => DetallesEvaluacionScreen(
+              dimensionesPromedios: promediosPorDimension,
+              empresa: widget.empresa,
+              evaluacionId: widget.evaluacionId,
+              promedios: promediosPorDimension[dimensionActual],
+              dimension: dimensionActual,
+              initialTabIndex: currentIndex,
+            ),
+      ),
+    );
+  }
+
+  List<DataRow> _buildRowsPrincipioPromedio(List<Map<String, dynamic>> filas) {
+    final sumas = <String, Map<String, Map<String, int>>>{};
+    final conteos = <String, Map<String, Map<String, int>>>{};
+    final sistemasPorNivel = <String, Map<String, Map<String, Set<String>>>>{};
+    final observacionesPorNivel =
+        <String, Map<String, Map<String, List<String>>>>{};
+
+    for (var f in filas) {
+      final principio = f['principio'] ?? '';
+      final comportamiento = f['comportamiento'] ?? '';
+      final nivel = _normalizeNivel(f['cargo'] ?? '');
+      final int valor = ((f['valor'] ?? 0) as num).toInt();
+      final sistemas = TablasDimensionScreen._parseSistemas(f['sistemas']);
+      final observacion = f['observaciones'] ?? '';
+
+      sumas.putIfAbsent(principio, () => {});
+      sumas[principio]!.putIfAbsent(
+        comportamiento,
+        () => {'Ejecutivo': 0, 'Gerente': 0, 'Miembro': 0},
+      );
+      conteos.putIfAbsent(principio, () => {});
+      conteos[principio]!.putIfAbsent(
+        comportamiento,
+        () => {'Ejecutivo': 0, 'Gerente': 0, 'Miembro': 0},
+      );
+      sistemasPorNivel.putIfAbsent(principio, () => {});
+      sistemasPorNivel[principio]!.putIfAbsent(
+        comportamiento,
+        () => {
+          'Ejecutivo': <String>{},
+          'Gerente': <String>{},
+          'Miembro': <String>{},
+        },
+      );
+      observacionesPorNivel.putIfAbsent(principio, () => {});
+      observacionesPorNivel[principio]!.putIfAbsent(
+        comportamiento,
+        () => {
+          'Ejecutivo': <String>[],
+          'Gerente': <String>[],
+          'Miembro': <String>[],
+        },
+      );
+
+      sumas[principio]![comportamiento]![nivel] =
+          sumas[principio]![comportamiento]![nivel]! + valor;
+      conteos[principio]![comportamiento]![nivel] =
+          conteos[principio]![comportamiento]![nivel]! + 1;
+      for (var s in sistemas) {
+        sistemasPorNivel[principio]![comportamiento]![nivel]!.add(s);
+      }
+      if (observacion.isNotEmpty) {
+        observacionesPorNivel[principio]![comportamiento]![nivel]!.add(
+          observacion,
+        );
+      }
+    }
+
+    final niveles = ['Ejecutivo', 'Gerente', 'Miembro'];
+    final rows = <DataRow>[];
+
+    for (final e in sumas.entries) {
+      final p = e.key;
+      for (final cEntry in e.value.entries) {
+        final c = cEntry.key;
+        rows.add(
+          DataRow(
+            cells: [
+              DataCell(
+                Text(p, style: const TextStyle(color: Color(0xFF003056))),
+              ),
+              DataCell(
+                Text(c, style: const TextStyle(color: Color(0xFF003056))),
+              ),
+              ...niveles.map((n) {
+                final suma = e.value[c]![n] ?? 0;
+                final count = conteos[p]![c]![n]!;
+                final txt = count > 0 ? (suma / count).toStringAsFixed(2) : '-';
+                return DataCell(
+                  Text(txt, style: const TextStyle(color: Color(0xFF003056))),
+                );
+              }),
+              ...niveles.map((n) {
+                final sistemas = sistemasPorNivel[p]![c]![n]!;
+                final txt = sistemas.isEmpty ? '-' : sistemas.join(', ');
+                return DataCell(
+                  Text(txt, style: const TextStyle(color: Color(0xFF003056))),
+                );
+              }),
+              ...niveles.map((n) {
+                final obs = observacionesPorNivel[p]![c]![n]!;
+                final txt = obs.isNotEmpty ? obs.join(' | ') : '-';
+                return DataCell(
+                  Text(txt, style: const TextStyle(color: Color(0xFF003056))),
+                );
+              }),
+            ],
+          ),
+        );
+      }
+    }
+
+    return rows;
+  }
+}
+
+/// Utilidad para promedio de “sistemas” por nivel (visual en detalles)
+class SistemasPromedio {
+  final Map<String, Set<String>> _sistemasPorNivel = {
+    'Ejecutivo': <String>{},
+    'Gerente': <String>{},
+    'Miembro': <String>{},
+  };
+
+  void agregar(String nivel, List<String> sistemas) {
+    final key = nivel.capitalize();
+    if (_sistemasPorNivel.containsKey(key)) {
+      _sistemasPorNivel[key]!.addAll(sistemas);
+    }
+  }
+
+  double promedio() {
+    final totalSistemas = _sistemasPorNivel.values.fold<int>(
+      0,
+      (sum, set) => sum + set.length,
+    );
+    final nivelesConSistemas =
+        _sistemasPorNivel.values.where((set) => set.isNotEmpty).length;
+    return nivelesConSistemas == 0
+        ? 0.0
+        : totalSistemas / _sistemasPorNivel.length;
+  }
+}
+
+/// Servicio auxiliar de agregación para otros widgets
+class AuxTablaService {
+  static const Map<String, String> dimensionInterna = {
+    'IMPULSORES CULTURALES': 'Dimensión 1',
+    'MEJORA CONTINUA': 'Dimensión 2',
+    'ALINEAMIENTO EMPRESARIAL': 'Dimensión 3',
+  };
+
+  static const Map<String, String> dimensionId = {
+    'Dimensión 1': '1',
+    'Dimensión 2': '2',
+    'Dimensión 3': '3',
+  };
+
+  static String _normalizarNivel(String raw) {
+    final lower = raw.toLowerCase();
+    if (lower.contains('miembro')) return 'Miembro';
+    if (lower.contains('gerente')) return 'Gerente';
+    return 'Ejecutivo';
+  }
+
+  static Map<String, Map<String, double>> obtenerPromediosPorDimensionYCargo() {
+    final Map<String, Map<String, double>> resultado = {};
+
+    for (final entry in dimensionInterna.entries) {
+      final keyInterna = entry.value;
+      final id = dimensionId[keyInterna]!;
+
+      final evalMap = TablasDimensionScreen.tablaDatos[keyInterna];
+      final filas =
+          evalMap != null
+              ? evalMap.values.expand((l) => l).toList()
+              : <Map<String, dynamic>>[];
+
+      final suma = {'Ejecutivo': 0.0, 'Gerente': 0.0, 'Miembro': 0.0};
+      final conteo = {'Ejecutivo': 0, 'Gerente': 0, 'Miembro': 0};
+
+      for (final fila in filas) {
+        final cargo = _normalizarNivel(fila['cargo_raw'] ?? '');
+        final valor = (fila['valor'] ?? 0).toDouble();
+        if (suma.containsKey(cargo)) {
+          suma[cargo] = suma[cargo]! + valor;
+          conteo[cargo] = conteo[cargo]! + 1;
+        }
+      }
+
+      resultado[id] = {
+        'EJECUTIVOS':
+            conteo['Ejecutivo']! > 0
+                ? suma['Ejecutivo']! / conteo['Ejecutivo']!
+                : 0.0,
+        'GERENTES':
+            conteo['Gerente']! > 0
+                ? suma['Gerente']! / conteo['Gerente']!
+                : 0.0,
+        'MIEMBROS DE EQUIPO':
+            conteo['Miembro']! > 0
+                ? suma['Miembro']! / conteo['Miembro']!
+                : 0.0,
+      };
+    }
+
+    return resultado;
+  }
+
+  static Map<String, Map<String, double>> obtenerPromediosParaDetalles() {
+    final Map<String, Map<String, double>> resultado = {};
+
+    for (final entry in dimensionInterna.entries) {
+      final dimension = entry.value;
+      final evalMap = TablasDimensionScreen.tablaDatos[dimension];
+      final filas =
+          evalMap != null
+              ? evalMap.values.expand((l) => l).toList()
+              : <Map<String, dynamic>>[];
+
+      final suma = {'Ejecutivo': 0.0, 'Gerente': 0.0, 'Miembro': 0.0};
+      final conteo = {'Ejecutivo': 0, 'Gerente': 0, 'Miembro': 0};
+
+      for (final fila in filas) {
+        final cargo = _normalizarNivel(fila['cargo_raw'] ?? '');
+        final valor = (fila['valor'] ?? 0).toDouble();
+        if (suma.containsKey(cargo)) {
+          suma[cargo] = suma[cargo]! + valor;
+          conteo[cargo] = conteo[cargo]! + 1;
+        }
+      }
+
+      resultado[dimension] = {
+        'Ejecutivo':
+            conteo['Ejecutivo']! > 0
+                ? double.parse(
+                  (suma['Ejecutivo']! / conteo['Ejecutivo']!).toStringAsFixed(
+                    2,
+                  ),
+                )
+                : 0.0,
+        'Gerente':
+            conteo['Gerente']! > 0
+                ? double.parse(
+                  (suma['Gerente']! / conteo['Gerente']!).toStringAsFixed(2),
+                )
+                : 0.0,
+        'Miembro':
+            conteo['Miembro']! > 0
+                ? double.parse(
+                  (suma['Miembro']! / conteo['Miembro']!).toStringAsFixed(2),
+                )
+                : 0.0,
+      };
+    }
+
+    return resultado;
+  }
+
+  /// Puntos globales (máximo 800) con tus pesos por dimensión/cargo
+  static double obtenerTotalPuntosGlobal() {
+    final promedios = obtenerPromediosPorDimensionYCargo();
+    final config = {
+      '1': {'EJECUTIVOS': 125.0, 'GERENTES': 75.0, 'MIEMBROS DE EQUIPO': 50.0},
+      '2': {'EJECUTIVOS': 70.0, 'GERENTES': 105.0, 'MIEMBROS DE EQUIPO': 175.0},
+      '3': {'EJECUTIVOS': 110.0, 'GERENTES': 60.0, 'MIEMBROS DE EQUIPO': 30.0},
+    };
+
+    double total = 0;
+    for (final id in promedios.keys) {
+      final cargos = promedios[id]!;
+      final pesos = config[id]!;
+      cargos.forEach((cargo, prom) {
+        total += (prom / 5.0) * pesos[cargo]!;
+      });
+    }
+    return total;
+  }
+}
