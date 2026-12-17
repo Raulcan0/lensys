@@ -2,15 +2,15 @@ import 'dart:async';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/screens/dashboard_screen.dart';
 import 'package:lensys/evaluacion/screens/detalles_evaluacion.dart';
+import 'package:lensys/evaluacion/data/calificacion_repository.dart';
 import 'package:lensys/evaluacion/domain/nivel.dart';
 import 'package:lensys/evaluacion/domain/scoring_service.dart';
 import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/domain/texto.dart';
-import 'package:lensys/evaluacion/services/evaluacion_cache_service.dart';
+import 'package:lensys/evaluacion/data/evaluacion_cache_repository.dart';
 import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 final ScrollController _verticalController = ScrollController();
 final ScrollController _horizontalController = ScrollController();
@@ -31,14 +31,11 @@ class EvaluacionAutoSyncService {
     _empresaId = empresaId;
     _suscripcion?.cancel();
 
-    final supabase = Supabase.instance.client;
     try {
       // Algunas tablas no tienen columna `updated_at` en la BD; evitar lanzar
       // PostgrestException por ordenar por una columna inexistente.
-      _suscripcion = supabase
-          .from('calificaciones')
-          .stream(primaryKey: ['id'])
-          .eq('id_empresa', empresaId)
+      _suscripcion = CalificacionRepository()
+          .streamPorEmpresa(empresaId)
           .listen((eventos) async {
             debugPrint(
               '🔄 Cambios detectados en calificaciones (${eventos.length})',

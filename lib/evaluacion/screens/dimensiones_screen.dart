@@ -10,8 +10,8 @@ import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/screens/tablas_screen.dart';
 import 'package:lensys/evaluacion/screens/shingo_result.dart' as shingo_screen;
 import 'package:lensys/evaluacion/screens/tabla_resumen_global.dart';
-import 'package:lensys/evaluacion/services/evaluacion_cache_service.dart';
-import 'package:lensys/evaluacion/services/supabase_service.dart';
+import 'package:lensys/evaluacion/data/evaluacion_cache_repository.dart';
+import 'package:lensys/evaluacion/data/evaluacion_repository.dart';
 import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
 import 'package:lensys/evaluacion/widgets/chat_screen.dart';
 
@@ -79,7 +79,7 @@ class _DimensionesScreenState extends State<DimensionesScreen> {
   }
 
   Future<void> _guardarProgreso() async {
-    await SupabaseService().guardarEvaluacionDraft(widget.evaluacionId);
+    await EvaluacionRepository().guardarEvaluacionDraft(widget.evaluacionId);
     await EvaluacionCacheService().guardarPendiente(widget.evaluacionId);
     await EvaluacionCacheService().guardarTablas(TablasDimensionScreen.tablaDatos);
     ScaffoldMessenger.of(context).showSnackBar(
@@ -131,7 +131,6 @@ class _DimensionesScreenState extends State<DimensionesScreen> {
       } catch (_) {}
 
       try {
-        DimensionesSyncService.dimensionesNotifier.value = ShingoCatalogo.tablaVacia();
       } catch (_) {}
 
       if (mounted) {
@@ -205,7 +204,7 @@ class _DimensionesScreenState extends State<DimensionesScreen> {
                     title: dimension['nombre'],
                     child: index < 3
                         ? FutureBuilder<double>(
-                            future: SupabaseService().obtenerProgresoDimension(
+                            future: EvaluacionRepository().obtenerProgresoDimension(
                               widget.empresa.id,
                               dimension['id'],
                             ),

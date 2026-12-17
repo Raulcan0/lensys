@@ -1,4 +1,4 @@
-import 'package:lensys/evaluacion/services/release_service.dart';
+import 'package:lensys/evaluacion/data/release_repository.dart';
 import 'package:flutter/material.dart';
 
 class ActualizacionDialog extends StatelessWidget {

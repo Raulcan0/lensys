@@ -5,7 +5,7 @@ import 'package:lensys/evaluacion/services/excel.dart';
 
 import 'package:path_provider/path_provider.dart';
 import 'package:open_filex/open_filex.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:lensys/evaluacion/data/storage_repository.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ReporteService {
@@ -68,13 +68,10 @@ class ReporteService {
 
       // 📤 Subir archivo a Supabase
       try {
-        final supabase = Supabase.instance.client;
-
-        await supabase.storage.from('reportes').remove([fileName]);
-        await supabase.storage.from('reportes').upload(fileName, file);
-
-        final publicUrl =
-            supabase.storage.from('reportes').getPublicUrl(fileName);
+        final publicUrl = await StorageRepository().reemplazarReporte(
+          fileName,
+          file,
+        );
 
         onStatus('✅ Reporte generado y subido: $publicUrl');
 

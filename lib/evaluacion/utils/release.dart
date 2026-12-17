@@ -1,4 +1,4 @@
-import 'package:lensys/evaluacion/services/release_service.dart';
+import 'package:lensys/evaluacion/data/release_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final releasesServiceProvider = Provider<ReleasesService>((ref) {

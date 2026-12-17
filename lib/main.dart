@@ -10,12 +10,11 @@ import 'package:lensys/auth/recovery.dart';
 import 'package:lensys/auth/register.dart';
 import 'package:lensys/evaluacion/providers/text_size_provider.dart';
 import 'package:lensys/evaluacion/providers/theme_provider.dart';
-import 'package:lensys/evaluacion/services/evaluacion_cache_service.dart';
+import 'package:lensys/evaluacion/data/evaluacion_cache_repository.dart';
 import 'package:lensys/evaluacion/utils/release.dart';
 import 'package:lensys/evaluacion/widgets/actualizaciones.dart';
 import 'package:lensys/home.dart';
 import 'package:lensys/custom/configurations.dart';
-import 'package:lensys/custom/service_locator.dart';
 
 const String kAppId = 'lensys';
 const int kCurrentBuild = 47;
@@ -33,9 +32,7 @@ Future<void> _initializeServices() async {
     anonKey: Configurations.mSupabaseKey,
   );
 
-  setupLocator();
-
-  await locator<EvaluacionCacheService>().init();
+  await EvaluacionCacheService().init();
 }
 
 class MyApp extends ConsumerStatefulWidget {

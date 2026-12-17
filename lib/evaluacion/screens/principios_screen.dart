@@ -7,11 +7,9 @@ import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/screens/tablas_screen.dart'
     as tablas_screen;
 import 'package:lensys/evaluacion/services/json_service.dart';
-import 'package:lensys/evaluacion/services/supabase_service.dart';
+import 'package:lensys/evaluacion/data/calificacion_repository.dart';
 import 'package:flutter/material.dart';
 
-import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:uuid/uuid.dart';
 import 'package:lensys/evaluacion/screens/comportamiento_evaluacion_screen.dart';
 
 class PrincipiosScreen extends StatefulWidget {
@@ -38,7 +36,7 @@ class _PrincipiosScreenState extends State<PrincipiosScreen> {
   Map<String, Calificacion> calificacionesExistentes = {};
   bool cargando = true;
 
-  final SupabaseService _supabaseService = SupabaseService();
+  final CalificacionRepository _calificaciones = CalificacionRepository();
 
   @override
   void initState() {
@@ -76,7 +74,7 @@ class _PrincipiosScreenState extends State<PrincipiosScreen> {
       }
 
       // Cargar calificaciones existentes
-      final todasLasCalificacionesDelAsociado = await _supabaseService
+      final todasLasCalificacionesDelAsociado = await _calificaciones
           .getCalificacionesPorAsociado(widget.asociado.id);
 
       final tempComportamientosEvaluados = <String>[];
@@ -353,43 +351,5 @@ class _PrincipiosScreenState extends State<PrincipiosScreen> {
                 ),
               ),
     );
-  }
-}
-
-class ProgresoAsociado {
-  static final Map<String, Set<String>> _map = {};
-  static void marcarComoEvaluado(String id, String comp) {
-    _map.putIfAbsent(id, () => {}).add(comp);
-  }
-
-  static bool estaEvaluado(String id, String comp) =>
-      _map[id]?.contains(comp) ?? false;
-}
-
-extension ProgresoSupabase on SupabaseService {
-  Future<void> registrarComportamientoEvaluado({
-    required String empresaId,
-    required String asociadoId,
-    required String dimensionId,
-    required String comportamiento,
-  }) async {
-    final response = await Supabase.instance.client
-        .from('calificaciones')
-        .select('id')
-        .eq('id_asociado', asociadoId)
-        .eq('id_empresa', empresaId)
-        .eq('id_dimension', int.tryParse(dimensionId) ?? 0)
-        .eq('comportamiento', comportamiento);
-
-    if (response.isEmpty) {
-      await Supabase.instance.client.from('calificaciones').insert({
-        'id': const Uuid().v4(),
-        'id_asociado': asociadoId,
-        'id_empresa': empresaId,
-        'id_dimension': int.tryParse(dimensionId),
-        'comportamiento': comportamiento,
-        'puntaje': 0,
-      });
-    }
   }
 }

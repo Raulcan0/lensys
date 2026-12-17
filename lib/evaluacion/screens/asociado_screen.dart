@@ -1,7 +1,6 @@
-import 'package:lensys/evaluacion/services/supabase_service.dart';
+import 'package:lensys/evaluacion/data/asociado_repository.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 import 'package:lensys/evaluacion/domain/models/asociado.dart';
 import 'package:lensys/evaluacion/domain/nivel.dart';
@@ -31,8 +30,7 @@ class AsociadoScreen extends StatefulWidget {
 
 class _AsociadoScreenState extends State<AsociadoScreen>
     with SingleTickerProviderStateMixin {
-  final supabase = Supabase.instance.client;
-  final SupabaseService _supabaseService = SupabaseService();
+  final AsociadoRepository _asociados = AsociadoRepository();
   final Map<String, double> progresoAsociado = {};
   final GlobalKey<ScaffoldState> _scaffoldKeyAsociado =
       GlobalKey<ScaffoldState>();
@@ -52,7 +50,7 @@ class _AsociadoScreenState extends State<AsociadoScreen>
 
   Future<void> _cargarAsociados() async {
     try {
-      final asociadosCargados = await _supabaseService.getAsociadosPorEmpresa(
+      final asociadosCargados = await _asociados.getAsociadosPorEmpresa(
         widget.empresa.id,
       );
 
@@ -60,7 +58,7 @@ class _AsociadoScreenState extends State<AsociadoScreen>
       final futures =
           asociadosCargados
               .map(
-                (asociado) => _supabaseService.obtenerProgresoAsociado(
+                (asociado) => _asociados.obtenerProgresoAsociado(
                   evaluacionId: widget.empresa.id,
                   asociadoId: asociado.id,
                   dimensionId: widget.dimensionId,
@@ -214,15 +212,15 @@ class _AsociadoScreenState extends State<AsociadoScreen>
                   );
 
                   try {
-                    await supabase.from('asociados').insert({
-                      'id': nuevoId,
-                      'nombre': nombre,
-                      'puesto': puesto,
-                      'cargo': cargoUpper, // 🔹 mayúsculas
-                      'empresa_id': widget.empresa.id,
-                      'dimension_id': widget.dimensionId,
-                      'antiguedad': antiguedad,
-                    });
+                    await _asociados.crearAsociado(
+                      id: nuevoId,
+                      nombre: nombre,
+                      puesto: puesto,
+                      cargo: cargoUpper, // 🔹 mayúsculas
+                      empresaId: widget.empresa.id,
+                      dimensionId: widget.dimensionId,
+                      antiguedad: antiguedad,
+                    );
 
                     if (!mounted) return;
                     setState(() {

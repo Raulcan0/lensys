@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:lensys/evaluacion/services/supabase_service.dart';
+import 'package:lensys/evaluacion/data/usuario_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:file_selector/file_selector.dart';
@@ -15,7 +15,7 @@ class PerfilScreen extends StatefulWidget {
 
 class _PerfilScreenState extends State<PerfilScreen> {
   final SupabaseClient _supabase = Supabase.instance.client;
-  final SupabaseService supabaseService = SupabaseService();
+  final UsuarioRepository supabaseService = UsuarioRepository();
   final TextEditingController _nombreController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _telefonoController = TextEditingController();

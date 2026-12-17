@@ -2,7 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:lensys/evaluacion/data/usuario_repository.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/domain/scoring_service.dart';
 import 'package:lensys/evaluacion/providers/text_size_provider.dart';
@@ -11,9 +11,7 @@ import 'package:lensys/evaluacion/screens/detalles_evaluacion.dart';
 import 'package:lensys/evaluacion/screens/empresas_screen.dart';
 import 'package:lensys/evaluacion/screens/historial_screen.dart';
 import 'package:lensys/evaluacion/screens/tablas_screen.dart';
-import 'package:lensys/evaluacion/services/evaluacion_cache_service.dart';
 import 'package:lensys/auth/loader.dart';
-import 'package:lensys/custom/appcolors.dart';
 
 /// 🌐 Contexto global de evaluación (empresa, asociado, dimensión actual)
 class EvaluacionContext {
@@ -26,27 +24,12 @@ class EvaluacionContext {
 class DrawerLensys extends ConsumerWidget {
   const DrawerLensys({super.key});
 
-  Future<Map<String, dynamic>> _getUserData() async {
-    final user = Supabase.instance.client.auth.currentUser;
-    if (user == null) return {'nombre': 'Usuario', 'foto_url': null};
-
-    final data =
-        await Supabase.instance.client
-            .from('usuarios')
-            .select('nombre, foto_url')
-            .eq('id', user.id)
-            .maybeSingle();
-
-    return {
-      'nombre': data?['nombre'] ?? 'Usuario',
-      'foto_url': data?['foto_url'],
-    };
-  }
+  Future<Map<String, dynamic>> _getUserData() =>
+      UsuarioRepository().obtenerNombreYFoto();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = Supabase.instance.client.auth.currentUser;
-    final userEmail = user?.email ?? 'usuario@ejemplo.com';
+    final userEmail = UsuarioRepository().email ?? 'usuario@ejemplo.com';
     final textSize = ref.watch(textSizeProvider);
     final scale = textSize / 14.0;
     final empresa = EvaluacionContext.empresaActual;
@@ -194,7 +177,7 @@ class DrawerLensys extends ConsumerWidget {
               iconColor: Colors.red,
               scale: scale,
               onTap: () async {
-                await Supabase.instance.client.auth.signOut();
+                await UsuarioRepository().cerrarSesion();
                 _goTo(context, const LoaderScreen(), reset: true);
               },
             ),
@@ -245,61 +228,6 @@ class DrawerLensys extends ConsumerWidget {
         style: TextStyle(fontSize: 14 * scale, color: Colors.black87),
       ),
       onTap: onTap,
-    );
-  }
-}
-
-/// 🔄 FAB global para sincronizar todo el módulo actual
-class GlobalFloatingMenu extends StatelessWidget {
-  const GlobalFloatingMenu({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Positioned(
-      bottom: 20,
-      left: 20,
-      child: FloatingActionButton(
-        heroTag: 'sync',
-        backgroundColor: AppColors.d3,
-        child: const Icon(Icons.sync, color: Colors.white),
-        onPressed: () async {
-          final empresa = EvaluacionContext.empresaActual;
-
-          if (empresa == null || empresa.id.isEmpty) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('⚠️ No hay empresa activa para sincronizar'),
-              ),
-            );
-            return;
-          }
-
-          try {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('🔄 Sincronizando todo el módulo...'),
-              ),
-            );
-
-            final cache = EvaluacionCacheService();
-            await cache.syncEvaluacionPorEmpresa(empresa.id);
-            await DimensionesSyncService.syncTodasDimensiones(empresa.id);
-
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('✅ Sincronización completada: ${empresa.nombre}'),
-              ),
-            );
-          } catch (e) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('⚠️ Error al sincronizar: $e'),
-                backgroundColor: Colors.red,
-              ),
-            );
-          }
-        },
-      ),
     );
   }
 }

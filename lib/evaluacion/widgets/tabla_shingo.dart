@@ -4,7 +4,6 @@ import 'package:lensys/custom/appcolors.dart';
 import 'package:flutter/material.dart';
 import 'package:lensys/evaluacion/domain/shingo_resumen.dart';
 export 'package:lensys/evaluacion/domain/shingo_resumen.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:lensys/evaluacion/screens/shingo_result.dart';
 
 
@@ -153,54 +152,6 @@ class _TablaResultadosShingoState extends State<TablaResultadosShingo> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Calificación actualizada a $result')),
       );
-    }
-  }
-}
-
-class ShingoSyncService {
-  static final ShingoSyncService _instance = ShingoSyncService._internal();
-  factory ShingoSyncService() => _instance;
-  ShingoSyncService._internal();
-
-  RealtimeChannel? _channel;
-
-  /// Escucha cambios en la tabla `shingo_hojas` y actualiza automáticamente
-  Future<void> iniciarEscucha(String empresaId, String evaluacionId) async {
-    detener();
-    final client = Supabase.instance.client;
-
-    _channel = client.channel('public:shingo_hojas_${empresaId}_$evaluacionId');
-
-    _channel!.onPostgresChanges(
-      event: PostgresChangeEvent.all,
-      schema: 'public',
-      table: 'shingo_hojas',
-      filter: PostgresChangeFilter(
-        type: PostgresChangeFilterType.eq,
-        column: 'empresa_id',
-        value: empresaId,
-      ),
-      callback: (payload) async {
-        try {
-          await ShingoCategorias.loadTablaShingoFromSupabase(
-            empresaId: empresaId,
-            evaluacionId: evaluacionId,
-          );
-          debugPrint('✅ Shingo actualizado automáticamente desde Supabase');
-        } catch (e) {
-          debugPrint('⚠️ Error al actualizar tabla Shingo: $e');
-        }
-      },
-    );
-
-    _channel!.subscribe();
-  }
-
-  /// Detiene la escucha en tiempo real
-  void detener() {
-    if (_channel != null) {
-      _channel!.unsubscribe();
-      _channel = null;
     }
   }
 }

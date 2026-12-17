@@ -1,17 +1,17 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:lensys/evaluacion/screens/historial_screen.dart';
-import 'package:lensys/evaluacion/services/empresa_service.dart';
+import 'package:lensys/evaluacion/data/empresa_repository.dart';
+import 'package:lensys/evaluacion/data/usuario_repository.dart';
 import 'package:lensys/evaluacion/widgets/chat_screen.dart';
 import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/screens/dimensiones_screen.dart';
 
 // Servicio para empresas
-final empresaService = EmpresaService();
+final empresaService = EmpresaRepository();
 
 class EmpresasScreen extends StatefulWidget {
   const EmpresasScreen({super.key});
@@ -36,13 +36,7 @@ class _EmpresasScreenState extends State<EmpresasScreen> {
   }
 
   Future<void> _verificarNuevoUsuario() async {
-    final user = Supabase.instance.client.auth.currentUser;
-    if (user == null) return;
-    await Supabase.instance.client
-        .from('usuarios')
-        .select()
-        .eq('id', user.id)
-        .maybeSingle();
+    await UsuarioRepository().obtenerPerfil();
   }
 
   Future<void> _cargarEmpresas() async {
@@ -64,9 +58,9 @@ class _EmpresasScreenState extends State<EmpresasScreen> {
   }
 
   Future<void> _obtenerCorreoUsuario() async {
-    final session = Supabase.instance.client.auth.currentUser;
+    final email = UsuarioRepository().email;
     setState(() {
-      correoUsuario = session?.email ?? 'Usuario';
+      correoUsuario = email ?? 'Usuario';
     });
   }
 

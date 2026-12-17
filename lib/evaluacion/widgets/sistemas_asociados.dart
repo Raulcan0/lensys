@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:lensys/evaluacion/data/sistemas_asociados_repository.dart';
 
 class SistemasScreen extends StatefulWidget {
   final void Function(List<Map<String, dynamic>> sistemas) onSeleccionar;
@@ -13,7 +13,7 @@ class SistemasScreen extends StatefulWidget {
 class _SistemasScreenState extends State<SistemasScreen> {
   final TextEditingController nuevoController = TextEditingController();
   final TextEditingController busquedaController = TextEditingController();
-  final supabase = Supabase.instance.client;
+  final _repo = SistemasAsociadosRepository();
 
   List<Map<String, dynamic>> sistemas = [];
   List<Map<String, dynamic>> sistemasFiltrados = [];
@@ -48,8 +48,7 @@ class _SistemasScreenState extends State<SistemasScreen> {
     if (!mounted) return;
     setState(() => isLoading = true);
     try {
-      final response = await supabase.from('sistemas_asociados').select();
-      final lista = List<Map<String, dynamic>>.from(response);
+      final lista = await _repo.listar();
       lista.sort((a, b) => a['nombre'].toString().compareTo(b['nombre'].toString()));
 
       if (!mounted) return;
@@ -70,11 +69,7 @@ class _SistemasScreenState extends State<SistemasScreen> {
     if (!mounted) return;
     setState(() => isLoading = true);
     try {
-      final nuevo = await supabase
-          .from('sistemas_asociados')
-          .insert({'nombre': nombre})
-          .select()
-          .single();
+      final nuevo = await _repo.agregar(nombre);
       if (!mounted) return;
       setState(() {
         sistemas.add(nuevo);
@@ -94,7 +89,7 @@ class _SistemasScreenState extends State<SistemasScreen> {
     if (!mounted) return;
     setState(() => isLoading = true);
     try {
-      await supabase.from('sistemas_asociados').delete().eq('id', id);
+      await _repo.eliminar(id);
       if (!mounted) return;
       setState(() {
         sistemas.removeWhere((s) => s['id'] == id);
@@ -114,12 +109,7 @@ class _SistemasScreenState extends State<SistemasScreen> {
     if (!mounted) return;
     setState(() => isLoading = true);
     try {
-      final actualizado = await supabase
-          .from('sistemas_asociados')
-          .update({'nombre': nuevoNombre})
-          .eq('id', id)
-          .select()
-          .single();
+      final actualizado = await _repo.editar(id, nuevoNombre);
       final idx = sistemas.indexWhere((s) => s['id'] == id);
       if (!mounted) return;
       setState(() {

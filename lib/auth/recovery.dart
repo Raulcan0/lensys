@@ -1,4 +1,4 @@
-import 'package:lensys/evaluacion/services/auth_service.dart';
+import 'package:lensys/evaluacion/data/auth_repository.dart';
 import 'package:flutter/material.dart';
 import '../custom/appcolors.dart';
 

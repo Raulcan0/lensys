@@ -14,13 +14,12 @@ import 'package:lensys/evaluacion/widgets/chat_screen.dart';
 import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/domain/models/dimension.dart';
-import 'package:lensys/evaluacion/services/evaluacion_cache_service.dart';
+import 'package:lensys/evaluacion/data/evaluacion_cache_repository.dart';
 import 'package:lensys/evaluacion/screens/tablas_screen.dart';
 import 'package:lensys/evaluacion/charts/scatter_bubble_chart.dart';
 import 'package:lensys/evaluacion/charts/grouped_bar_chart.dart';
 import 'package:lensys/evaluacion/charts/horizontal_bar_systems_chart.dart';
-import 'package:lensys/custom/table_names.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:lensys/evaluacion/data/dashboard_repository.dart';
 
 class DashboardScreen extends StatefulWidget {
   final String evaluacionId;
@@ -108,13 +107,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
     // Si no hay datos en caché, consultamos Supabase
     if (_dimensionesRaw.isEmpty) {
       try {
-        final supabase = Supabase.instance.client;
-        final data = await supabase
-            .from(TableNames.detallesEvaluacion)
-            .select()
-            .eq('evaluacion_id', widget.evaluacionId);
-        _dimensionesRaw =
-            List<Map<String, dynamic>>.from(data as List<dynamic>);
+        _dimensionesRaw = await DashboardRepository().detallesEvaluacion(
+          widget.evaluacionId,
+        );
       } catch (e) {
         debugPrint('Error cargando datos de Supabase: $e');
         _dimensionesRaw = [];

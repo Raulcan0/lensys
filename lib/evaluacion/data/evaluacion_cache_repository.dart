@@ -1,114 +1,9 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
+import 'package:lensys/evaluacion/data/calificacion_repository.dart';
 import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/domain/texto.dart';
 import 'package:lensys/evaluacion/screens/tablas_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-
-/// Servicio para sincronizar y escuchar las tres dimensiones en todos los dispositivos
-class DimensionesSyncService {
-  static final ValueNotifier<
-    Map<String, Map<String, List<Map<String, dynamic>>>>
-  >
-  dimensionesNotifier =
-      ValueNotifier<Map<String, Map<String, List<Map<String, dynamic>>>>>(
-        ShingoCatalogo.tablaVacia(),
-      );
-
-  /// Sincroniza las tres dimensiones desde la base remota y actualiza el notifier
-  static Future<void> syncTodasDimensiones(String empresaId) async {
-    final supabase = Supabase.instance.client;
-    final response = await supabase
-        .from('calificaciones')
-        .select()
-        .eq('id_empresa', empresaId);
-
-    final List<Map<String, dynamic>> calificaciones =
-        List<Map<String, dynamic>>.from(response);
-
-    final TablaDatos tabla = ShingoCatalogo.tablaVacia();
-
-    for (final cal in calificaciones) {
-      final dimensionId = cal['id_dimension']?.toString() ?? '1';
-      final asociadoId = cal['id_asociado'] ?? '';
-      final comportamiento = cal['comportamiento'] ?? '';
-      final principio = cal['principio'] ?? 'Principio Desconocido';
-      final cargo = cal['cargo'] ?? 'Desconocido';
-      final observaciones = cal['observaciones'] ?? '';
-    final sistemasRaw = cal['sistemas'] ?? [];
-    final puntaje = (cal['puntaje'] ?? 0) as int;
-
-    // Usar parser tolerante (soporta List, JSON-string, CSV)
-    final List<String> sistemas = parseSistemas(sistemasRaw)
-      .map((s) => s.titleCase())
-      .toList();
-
-      final String dimensionNombre =
-          ShingoCatalogo.claveInternaDeIdDimension(dimensionId);
-
-      String capitalizar(String s) {
-        if (s.isEmpty) return s;
-        return s[0].toUpperCase() + s.substring(1).toLowerCase();
-      }
-
-      final fila = {
-        'principio': principio,
-        'comportamiento': comportamiento,
-        'cargo': cargo.trim().isNotEmpty ? capitalizar(cargo.trim()) : cargo,
-        'cargo_raw': cargo,
-        'valor': puntaje,
-        'sistemas': sistemas,
-        'dimension_id': dimensionId,
-        'asociado_id': asociadoId,
-        'observaciones': observaciones,
-        'updatedAt': DateTime.now().toIso8601String(),
-      };
-
-      final lista = tabla[dimensionNombre]!.putIfAbsent(asociadoId, () => []);
-      final idx = lista.indexWhere((f) =>
-        (f['principio']?.toString().toLowerCase().trim() == principio.toLowerCase().trim()) &&
-        (f['comportamiento']?.toString().toLowerCase().trim() == comportamiento.toLowerCase().trim()) &&
-        (f['cargo_raw']?.toString().toLowerCase().trim() == cargo.toLowerCase().trim())
-      );
-
-      if (idx >= 0) {
-        final existente = lista[idx];
-        if ((sistemas.isEmpty) && existente['sistemas'] is List) {
-          fila['sistemas'] = List<String>.from(existente['sistemas'] ?? []);
-        }
-        if ((observaciones.toString().trim().isEmpty) && existente['observaciones'] is String) {
-          fila['observaciones'] = existente['observaciones'];
-        }
-        lista[idx] = fila;
-      } else {
-        lista.add(fila);
-      }
-    }
-
-    dimensionesNotifier.value = tabla;
-  }
-
-  /// Escucha los cambios en las dimensiones (útil para widgets)
-  static void addListener(VoidCallback listener) {
-    dimensionesNotifier.addListener(listener);
-  }
-
-  static void removeListener(VoidCallback listener) {
-    dimensionesNotifier.removeListener(listener);
-  }
-
-  /// Obtiene los datos actuales de todas las dimensiones
-  static Map<String, Map<String, List<Map<String, dynamic>>>> obtenerDatos() {
-    return dimensionesNotifier.value;
-  }
-
-  /// Actualiza una dimensión específica y sincroniza el notifier (realmente actualiza todas)
-  static Future<void> actualizarDimension(String empresaId) async {
-    await syncTodasDimensiones(empresaId);
-  }
-}
-
 
 class EvaluacionCacheService {
   static const _keyEvaluacionPendiente = 'evaluacion_pendiente';
@@ -230,15 +125,8 @@ class EvaluacionCacheService {
 
   Future<void> syncEvaluacionPorEmpresa(String empresaId) async {
     await init();
-    final supabase = Supabase.instance.client;
-
-    final response = await supabase
-        .from('calificaciones')
-        .select()
-        .eq('id_empresa', empresaId);
-
     final List<Map<String, dynamic>> calificaciones =
-        List<Map<String, dynamic>>.from(response);
+        await CalificacionRepository().obtenerFilasPorEmpresa(empresaId);
 
     final TablaDatos tabla = ShingoCatalogo.tablaVacia();
 

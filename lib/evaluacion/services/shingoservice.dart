@@ -2,7 +2,8 @@ import 'dart:typed_data';
 import 'package:lensys/evaluacion/screens/shingo_result.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:lensys/evaluacion/data/shingo_repository.dart';
+import 'package:lensys/evaluacion/data/storage_repository.dart';
 
 // Servicio completamente corregido para generar y registrar reportes Shingo
 // Guarda datos en la tabla 'shingo_resultados', imágenes en 'shingo_report', y el PDF en 'reportes'
@@ -16,82 +17,14 @@ class ReporteShingoService {
   }) async {
     final pdfData = await _generarPdfShingoCompleto(tabla, empresaNombre);
 
-    for (final entry in tabla.entries) {
-      final tituloCategoria = entry.key;
-      final dataCategoria = entry.value;
-
-      String? imagenUrl;
-      if (dataCategoria.imagen != null) {
-        final bytes = await dataCategoria.imagen!.readAsBytes();
-        final fileName = '${empresaId}_${evaluacionId}_${tituloCategoria}_${DateTime.now().millisecondsSinceEpoch}.png';
-        // Subir la imagen al bucket de evidencias Shingo (si existe)
-        try {
-          await Supabase.instance.client.storage
-              .from('evidencias_shingo')
-              .uploadBinary(fileName, bytes, fileOptions: const FileOptions(upsert: true));
-          imagenUrl = Supabase.instance.client.storage.from('evidencias_shingo').getPublicUrl(fileName);
-        } catch (_) {
-          // fallback: intentar subir a un bucket genérico
-          try {
-            await Supabase.instance.client.storage
-                .from('shingo_report')
-                .uploadBinary(fileName, bytes, fileOptions: const FileOptions(upsert: true));
-            imagenUrl = Supabase.instance.client.storage.from('shingo_report').getPublicUrl(fileName);
-          } catch (_) {}
-        }
-      }
-
-      await Supabase.instance.client.from('shingo_hojas').insert({
-        'empresa_id': empresaId,
-        'evaluacion_id': evaluacionId,
-        'categoria': tituloCategoria,
-        'subcategoria': null,
-        'calificacion': dataCategoria.calificacion,
-        'campos': dataCategoria.campos,
-        'imagen_url': imagenUrl,
-        'created_at': DateTime.now().toIso8601String(),
-      });
-
-      for (final subEntry in dataCategoria.subcategorias.entries) {
-        final subTitulo = subEntry.key;
-        final subData = subEntry.value;
-        String? subImgUrl;
-
-        if (subData.imagen != null) {
-          final bytes = await subData.imagen!.readAsBytes();
-          final subFileName = '${empresaId}_${evaluacionId}_sub_${subTitulo}_${DateTime.now().millisecondsSinceEpoch}.png';
-          try {
-            await Supabase.instance.client.storage
-                .from('evidencias_shingo')
-                .uploadBinary(subFileName, bytes, fileOptions: const FileOptions(upsert: true));
-            subImgUrl = Supabase.instance.client.storage.from('evidencias_shingo').getPublicUrl(subFileName);
-          } catch (_) {
-            try {
-              await Supabase.instance.client.storage
-                  .from('shingo_report')
-                  .uploadBinary(subFileName, bytes, fileOptions: const FileOptions(upsert: true));
-              subImgUrl = Supabase.instance.client.storage.from('shingo_report').getPublicUrl(subFileName);
-            } catch (_) {}
-          }
-        }
-
-        await Supabase.instance.client.from('shingo_hojas').insert({
-          'empresa_id': empresaId,
-          'evaluacion_id': evaluacionId,
-          'categoria': tituloCategoria,
-          'subcategoria': subTitulo,
-          'calificacion': subData.calificacion,
-          'campos': subData.campos,
-          'imagen_url': subImgUrl,
-          'created_at': DateTime.now().toIso8601String(),
-        });
-      }
-    }
+    await ShingoRepository().registrarHojasDeReporte(
+      tabla: tabla,
+      evaluacionId: evaluacionId,
+      empresaId: empresaId,
+    );
 
     final nombreArchivo = '${empresaNombre.replaceAll(' ', '_')}-reporte_shingo.pdf';
-    await Supabase.instance.client.storage
-        .from('reportes')
-        .uploadBinary(nombreArchivo, pdfData, fileOptions: const FileOptions(upsert: true));
+    await StorageRepository().subirReporteBinario(nombreArchivo, pdfData);
   }
 
   static Future<Uint8List> _generarPdfShingoCompleto(Map<String, ShingoResultData> tabla, String empresaNombre) async {

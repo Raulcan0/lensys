@@ -4,8 +4,8 @@ import 'dart:typed_data';
 import 'package:lensys/evaluacion/domain/models/calificacion.dart';
 import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/domain/texto.dart';
-import 'package:lensys/evaluacion/services/calificacion_service.dart';
-import 'package:lensys/evaluacion/services/storage_service.dart';
+import 'package:lensys/evaluacion/data/calificacion_repository.dart';
+import 'package:lensys/evaluacion/data/storage_repository.dart';
 import 'package:lensys/evaluacion/widgets/sistemas_asociados.dart';
 import 'package:lensys/evaluacion/screens/tablas_screen.dart';
 import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
@@ -45,8 +45,8 @@ class ComportamientoEvaluacionScreen extends ConsumerStatefulWidget {
 
 class _ComportamientoEvaluacionScreenState
     extends ConsumerState<ComportamientoEvaluacionScreen> {
-  final storageService = StorageService();
-  final calificacionService = CalificacionService();
+  final storageService = StorageRepository();
+  final calificacionService = CalificacionRepository();
   final _picker = ImagePicker();
   final _scaffoldKey = GlobalKey<ScaffoldState>();
 

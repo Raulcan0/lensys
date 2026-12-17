@@ -1,9 +1,12 @@
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Servicio para gestión de empresas
-class EmpresaService {
-  final SupabaseClient _client = Supabase.instance.client;
+/// Acceso a la tabla `empresas`.
+class EmpresaRepository {
+  EmpresaRepository([SupabaseClient? client])
+    : _client = client ?? Supabase.instance.client;
+
+  final SupabaseClient _client;
 
   Future<List<Empresa>> getEmpresas() async {
     final res = await _client.from('empresas').select();

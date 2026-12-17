@@ -1,9 +1,9 @@
 // ignore_for_file: use_build_context_synchronously
 
-import 'package:lensys/evaluacion/services/empresa_service.dart';
+import 'package:lensys/evaluacion/data/empresa_repository.dart';
+import 'package:lensys/evaluacion/data/storage_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:open_filex/open_filex.dart';
 
@@ -15,8 +15,8 @@ class HistorialScreen extends StatefulWidget {
 }
 
 class _HistorialScreenState extends State<HistorialScreen> {
-  final _supabase = Supabase.instance.client;
-  final EmpresaService _empresaService = EmpresaService();
+  final _storage = StorageRepository();
+  final EmpresaRepository _empresaService = EmpresaRepository();
 
   List<dynamic> _empresas = [];
   bool _isLoadingEmpresas = true;
@@ -124,15 +124,7 @@ class _HistorialScreenState extends State<HistorialScreen> {
 
   Future<List<Map<String, dynamic>>> _fetchArchivos(dynamic empresa) async {
     final prefix = 'Reporte_${empresa.nombre.replaceAll(' ', '_')}';
-    final response = await _supabase
-        .storage
-        .from('reportes')
-        .list(path: '', searchOptions: SearchOptions(search: prefix));
-
-    return response.map((f) {
-      final url = _supabase.storage.from('reportes').getPublicUrl(f.name);
-      return {'name': f.name, 'url': url};
-    }).toList();
+    return _storage.listarReportes(prefix);
   }
 
   Future<void> _openUrl(String url) async {

@@ -1,10 +1,9 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'dart:async';
-import 'package:lensys/evaluacion/services/chat_service.dart';
+import 'package:lensys/evaluacion/data/chat_repository.dart';
 import 'package:lensys/evaluacion/services/notification_service.dart';
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:lensys/evaluacion/domain/models/message.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
@@ -18,7 +17,7 @@ class ChatWidgetDrawer extends StatefulWidget {
 }
 
 class _ChatWidgetDrawerState extends State<ChatWidgetDrawer> {
-  final _chatService = ChatService();
+  final _chatService = ChatRepository();
   final _textController = TextEditingController();
   final _scrollController = ScrollController();
   late final String _myUserId;
@@ -31,7 +30,7 @@ class _ChatWidgetDrawerState extends State<ChatWidgetDrawer> {
   @override
   void initState() {
     super.initState();
-    _myUserId = Supabase.instance.client.auth.currentUser!.id;
+    _myUserId = _chatService.userId!;
     // Escuchar cambios en el stream y hacer scroll solo cuando hay nuevos mensajes
     _msgSub = _chatService.messageStream().listen((messages) {
       if (mounted && messages.isNotEmpty) {
@@ -52,14 +51,10 @@ class _ChatWidgetDrawerState extends State<ChatWidgetDrawer> {
         barrierDismissible: false,
         builder: (context) => const Center(child: CircularProgressIndicator()),
       );
-      final res = await Supabase.instance.client.storage
-          .from('chats')
-          .upload(fileName, file);
+      final res = await _chatService.subirFoto(fileName, file);
       Navigator.of(context).pop(); // Cerrar el dialogo de carga
       if (res.isNotEmpty) {
-        final url = Supabase.instance.client.storage
-            .from('chats')
-            .getPublicUrl(fileName);
+        final url = _chatService.urlPublicaFoto(fileName);
         await _chatService.sendMessage(_myUserId, url);
       } else {
         if (!mounted) return;
