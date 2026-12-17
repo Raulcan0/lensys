@@ -1,6 +1,8 @@
+import 'package:lensys/evaluacion/application/repositorios.dart';
 import 'package:lensys/evaluacion/data/asociado_repository.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 import 'package:lensys/evaluacion/domain/models/asociado.dart';
 import 'package:lensys/evaluacion/domain/nivel.dart';
@@ -10,7 +12,7 @@ import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
 import 'package:lensys/evaluacion/widgets/chat_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class AsociadoScreen extends StatefulWidget {
+class AsociadoScreen extends ConsumerStatefulWidget {
   final Empresa empresa;
   final String dimensionId;
   final String nombreDimension;
@@ -25,12 +27,12 @@ class AsociadoScreen extends StatefulWidget {
   });
 
   @override
-  State<AsociadoScreen> createState() => _AsociadoScreenState();
+  ConsumerState<AsociadoScreen> createState() => _AsociadoScreenState();
 }
 
-class _AsociadoScreenState extends State<AsociadoScreen>
+class _AsociadoScreenState extends ConsumerState<AsociadoScreen>
     with SingleTickerProviderStateMixin {
-  final AsociadoRepository _asociados = AsociadoRepository();
+  late final AsociadoRepository _asociados = ref.read(asociadoRepositoryProvider);
   final Map<String, double> progresoAsociado = {};
   final GlobalKey<ScaffoldState> _scaffoldKeyAsociado =
       GlobalKey<ScaffoldState>();

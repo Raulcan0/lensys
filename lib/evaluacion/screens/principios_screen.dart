@@ -7,12 +7,14 @@ import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/screens/tablas_screen.dart'
     as tablas_screen;
 import 'package:lensys/evaluacion/services/json_service.dart';
+import 'package:lensys/evaluacion/application/repositorios.dart';
 import 'package:lensys/evaluacion/data/calificacion_repository.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:lensys/evaluacion/screens/comportamiento_evaluacion_screen.dart';
 
-class PrincipiosScreen extends StatefulWidget {
+class PrincipiosScreen extends ConsumerStatefulWidget {
   final Empresa empresa;
   final Asociado asociado;
   final String dimensionId;
@@ -27,16 +29,17 @@ class PrincipiosScreen extends StatefulWidget {
   });
 
   @override
-  State<PrincipiosScreen> createState() => _PrincipiosScreenState();
+  ConsumerState<PrincipiosScreen> createState() => _PrincipiosScreenState();
 }
 
-class _PrincipiosScreenState extends State<PrincipiosScreen> {
+class _PrincipiosScreenState extends ConsumerState<PrincipiosScreen> {
   Map<String, List<PrincipioJson>> principiosUnicos = {};
   List<String> comportamientosEvaluados = [];
   Map<String, Calificacion> calificacionesExistentes = {};
   bool cargando = true;
 
-  final CalificacionRepository _calificaciones = CalificacionRepository();
+  late final CalificacionRepository _calificaciones =
+      ref.read(calificacionRepositoryProvider);
 
   @override
   void initState() {

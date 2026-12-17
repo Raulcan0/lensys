@@ -1,26 +1,26 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:lensys/evaluacion/screens/historial_screen.dart';
-import 'package:lensys/evaluacion/data/empresa_repository.dart';
-import 'package:lensys/evaluacion/data/usuario_repository.dart';
+import 'package:lensys/evaluacion/application/evaluacion_context.dart';
+import 'package:lensys/evaluacion/application/repositorios.dart';
 import 'package:lensys/evaluacion/widgets/chat_screen.dart';
 import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/screens/dimensiones_screen.dart';
 
 // Servicio para empresas
-final empresaService = EmpresaRepository();
 
-class EmpresasScreen extends StatefulWidget {
+class EmpresasScreen extends ConsumerStatefulWidget {
   const EmpresasScreen({super.key});
 
   @override
-  State<EmpresasScreen> createState() => _EmpresasScreenState();
+  ConsumerState<EmpresasScreen> createState() => _EmpresasScreenState();
 }
 
-class _EmpresasScreenState extends State<EmpresasScreen> {
+class _EmpresasScreenState extends ConsumerState<EmpresasScreen> {
   final List<Empresa> empresas = [];
   bool isLoading = true;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -36,13 +36,13 @@ class _EmpresasScreenState extends State<EmpresasScreen> {
   }
 
   Future<void> _verificarNuevoUsuario() async {
-    await UsuarioRepository().obtenerPerfil();
+    await ref.read(usuarioRepositoryProvider).obtenerPerfil();
   }
 
   Future<void> _cargarEmpresas() async {
     setState(() => isLoading = true);
     try {
-      final loadedEmpresas = await empresaService.getEmpresas();
+      final loadedEmpresas = await ref.read(empresaRepositoryProvider).getEmpresas();
       setState(() {
         empresas.clear();
         empresas.addAll(loadedEmpresas);
@@ -58,7 +58,7 @@ class _EmpresasScreenState extends State<EmpresasScreen> {
   }
 
   Future<void> _obtenerCorreoUsuario() async {
-    final email = UsuarioRepository().email;
+    final email = ref.read(usuarioRepositoryProvider).email;
     setState(() {
       correoUsuario = email ?? 'Usuario';
     });
@@ -144,7 +144,7 @@ class _EmpresasScreenState extends State<EmpresasScreen> {
     final String nuevaEvaluacionId = const Uuid().v4();
 
     // ✅ Guardar empresa activa globalmente para sincronización y Drawer
-    EvaluacionContext.empresaActual = empresaCreada;
+    ref.read(evaluacionContextProvider.notifier).seleccionarEmpresa(empresaCreada);
 
     // 🔔 Confirmación visual (opcional)
     ScaffoldMessenger.of(context).showSnackBar(
@@ -334,7 +334,7 @@ _buildButton(
                     );
 
                     try {
-                      await empresaService.addEmpresa(nuevaEmpresa);
+                      await ref.read(empresaRepositoryProvider).addEmpresa(nuevaEmpresa);
                       if (!mounted) return;
                       setState(() => empresas.add(nuevaEmpresa));
                       Navigator.pop(context);

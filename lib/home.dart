@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../custom/appcolors.dart';
-import 'package:lensys/evaluacion/providers/text_size_provider.dart';
+import 'package:lensys/evaluacion/application/text_size_provider.dart';
 import 'package:lensys/evaluacion/screens/empresas_screen.dart';
 import 'package:lensys/custom/perfil_screen.dart';
 import 'package:http/http.dart' as http;

@@ -1,23 +1,25 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'dart:async';
+import 'package:lensys/evaluacion/application/repositorios.dart';
 import 'package:lensys/evaluacion/data/chat_repository.dart';
 import 'package:lensys/evaluacion/services/notification_service.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lensys/evaluacion/domain/models/message.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
 import 'package:intl/intl.dart';
 
-class ChatWidgetDrawer extends StatefulWidget {
+class ChatWidgetDrawer extends ConsumerStatefulWidget {
   const ChatWidgetDrawer({super.key});
 
   @override
-  State<ChatWidgetDrawer> createState() => _ChatWidgetDrawerState();
+  ConsumerState<ChatWidgetDrawer> createState() => _ChatWidgetDrawerState();
 }
 
-class _ChatWidgetDrawerState extends State<ChatWidgetDrawer> {
-  final _chatService = ChatRepository();
+class _ChatWidgetDrawerState extends ConsumerState<ChatWidgetDrawer> {
+  late final ChatRepository _chatService = ref.read(chatRepositoryProvider);
   final _textController = TextEditingController();
   final _scrollController = ScrollController();
   late final String _myUserId;

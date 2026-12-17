@@ -2,43 +2,27 @@ import 'dart:async';
 
 import 'package:lensys/custom/appcolors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lensys/evaluacion/domain/shingo_resumen.dart';
 export 'package:lensys/evaluacion/domain/shingo_resumen.dart';
-import 'package:lensys/evaluacion/screens/shingo_result.dart';
+import 'package:lensys/evaluacion/application/shingo_resultados.dart';
+import 'package:lensys/evaluacion/domain/models/shingo_result_data.dart';
 
 
-class TablaResultadosShingo extends StatefulWidget {
+class TablaResultadosShingo extends ConsumerStatefulWidget {
   final Map<String, ShingoResultData> resultados;
 
   const TablaResultadosShingo({super.key, required this.resultados});
 
   @override
-  State<TablaResultadosShingo> createState() => _TablaResultadosShingoState();
+  ConsumerState<TablaResultadosShingo> createState() => _TablaResultadosShingoState();
 }
 
-class _TablaResultadosShingoState extends State<TablaResultadosShingo> {
-  @override
-  void initState() {
-    super.initState();
-    // Escuchar cambios globales en la tabla Shingo para refrescar la tabla si se modifica desde otra pantalla
-    try {
-      ShingoCategorias.shingoVersion.addListener(_onShingoUpdated);
-    } catch (_) {}
-  }
-
-  void _onShingoUpdated() {
-    if (mounted) setState(() {});
-  }
-
-  @override
-  void dispose() {
-    try {
-      ShingoCategorias.shingoVersion.removeListener(_onShingoUpdated);
-    } catch (_) {}
-    super.dispose();
-  }
+class _TablaResultadosShingoState extends ConsumerState<TablaResultadosShingo> {
   @override
   Widget build(BuildContext context) {
+    // Se redibuja cada vez que cambian las hojas Shingo en otra pantalla.
+    ref.watch(shingoProvider.select((s) => s.version));
     final resumen = ShingoResumenService.generarResumen(widget.resultados);
 
     return SingleChildScrollView(

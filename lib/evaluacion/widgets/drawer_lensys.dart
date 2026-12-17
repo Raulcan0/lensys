@@ -2,10 +2,12 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lensys/evaluacion/data/usuario_repository.dart';
+import 'package:lensys/evaluacion/application/evaluacion_context.dart';
+import 'package:lensys/evaluacion/application/repositorios.dart';
+import 'package:lensys/evaluacion/application/tabla_datos.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/domain/scoring_service.dart';
-import 'package:lensys/evaluacion/providers/text_size_provider.dart';
+import 'package:lensys/evaluacion/application/text_size_provider.dart';
 import 'package:lensys/evaluacion/screens/dashboard_screen.dart';
 import 'package:lensys/evaluacion/screens/detalles_evaluacion.dart';
 import 'package:lensys/evaluacion/screens/empresas_screen.dart';
@@ -13,26 +15,18 @@ import 'package:lensys/evaluacion/screens/historial_screen.dart';
 import 'package:lensys/evaluacion/screens/tablas_screen.dart';
 import 'package:lensys/auth/loader.dart';
 
-/// 🌐 Contexto global de evaluación (empresa, asociado, dimensión actual)
-class EvaluacionContext {
-  static Empresa? empresaActual;
-  static String asociadoId = '';
-  static String dimension = '';
-}
-
 /// 🧭 Drawer lateral Lensys
 class DrawerLensys extends ConsumerWidget {
   const DrawerLensys({super.key});
 
-  Future<Map<String, dynamic>> _getUserData() =>
-      UsuarioRepository().obtenerNombreYFoto();
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final userEmail = UsuarioRepository().email ?? 'usuario@ejemplo.com';
+    final usuarios = ref.read(usuarioRepositoryProvider);
+    final userEmail = usuarios.email ?? 'usuario@ejemplo.com';
     final textSize = ref.watch(textSizeProvider);
     final scale = textSize / 14.0;
-    final empresa = EvaluacionContext.empresaActual;
+    final contexto = ref.watch(evaluacionContextProvider);
+    final empresa = contexto.empresaActual;
 
     return Drawer(
       child: Container(
@@ -41,7 +35,7 @@ class DrawerLensys extends ConsumerWidget {
           padding: EdgeInsets.zero,
           children: [
             FutureBuilder<Map<String, dynamic>>(
-              future: _getUserData(),
+              future: usuarios.obtenerNombreYFoto(),
               builder: (context, snapshot) {
                 final nombre = snapshot.data?['nombre'] ?? 'Usuario';
                 final fotoUrl = snapshot.data?['foto_url'];
@@ -98,8 +92,8 @@ class DrawerLensys extends ConsumerWidget {
                     empresa: empresa!,
                     evaluacionId: empresa.id,
                     empresaId: empresa.id,
-                    dimension: EvaluacionContext.dimension,
-                    asociadoId: EvaluacionContext.asociadoId,
+                    dimension: contexto.dimension,
+                    asociadoId: contexto.asociadoId,
                   ),
                 );
               },
@@ -113,7 +107,7 @@ class DrawerLensys extends ConsumerWidget {
                 if (_noEmpresa(context, empresa)) return;
                 final promediosPorDimension =
                     ScoringService.promediosParaDetalles(
-                  TablasDimensionScreen.tablaDatos,
+                  ref.read(tablaDatosProvider).tabla,
                 );
                 final dimensiones = promediosPorDimension.keys.toList();
                 if (dimensiones.isEmpty) {
@@ -128,9 +122,9 @@ class DrawerLensys extends ConsumerWidget {
                 }
 
                 final dimensionActual =
-                    EvaluacionContext.dimension.isNotEmpty &&
-                            dimensiones.contains(EvaluacionContext.dimension)
-                        ? EvaluacionContext.dimension
+                    contexto.dimension.isNotEmpty &&
+                            dimensiones.contains(contexto.dimension)
+                        ? contexto.dimension
                         : dimensiones.first;
                 final initialTabIndex = dimensiones.indexOf(dimensionActual);
 
@@ -177,7 +171,7 @@ class DrawerLensys extends ConsumerWidget {
               iconColor: Colors.red,
               scale: scale,
               onTap: () async {
-                await UsuarioRepository().cerrarSesion();
+                await usuarios.cerrarSesion();
                 _goTo(context, const LoaderScreen(), reset: true);
               },
             ),

@@ -1,22 +1,25 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'package:lensys/evaluacion/application/repositorios.dart';
 import 'package:lensys/evaluacion/data/empresa_repository.dart';
 import 'package:lensys/evaluacion/data/storage_repository.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:open_filex/open_filex.dart';
 
-class HistorialScreen extends StatefulWidget {
+class HistorialScreen extends ConsumerStatefulWidget {
   const HistorialScreen({super.key});
 
   @override
-  State<HistorialScreen> createState() => _HistorialScreenState();
+  ConsumerState<HistorialScreen> createState() => _HistorialScreenState();
 }
 
-class _HistorialScreenState extends State<HistorialScreen> {
-  final _storage = StorageRepository();
-  final EmpresaRepository _empresaService = EmpresaRepository();
+class _HistorialScreenState extends ConsumerState<HistorialScreen> {
+  late final StorageRepository _storage = ref.read(storageRepositoryProvider);
+  late final EmpresaRepository _empresaService =
+      ref.read(empresaRepositoryProvider);
 
   List<dynamic> _empresas = [];
   bool _isLoadingEmpresas = true;

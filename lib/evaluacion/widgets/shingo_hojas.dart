@@ -1,10 +1,12 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:lensys/evaluacion/screens/shingo_result.dart';
+import 'package:lensys/evaluacion/application/shingo_resultados.dart';
+import 'package:lensys/evaluacion/domain/models/shingo_result_data.dart';
 import 'package:lensys/evaluacion/widgets/menu_reportes.dart';
 
-class HojaShingoWidget extends StatefulWidget {
+class HojaShingoWidget extends ConsumerStatefulWidget {
   final String titulo;
   final ShingoResultData data;
   final String? empresaId;
@@ -21,10 +23,10 @@ class HojaShingoWidget extends StatefulWidget {
   });
 
   @override
-  State<HojaShingoWidget> createState() => _HojaShingoWidgetState();
+  ConsumerState<HojaShingoWidget> createState() => _HojaShingoWidgetState();
 }
 
-class _HojaShingoWidgetState extends State<HojaShingoWidget> {
+class _HojaShingoWidgetState extends ConsumerState<HojaShingoWidget> {
   late Map<String, String> campos;
   File? imagen;
   int calificacion = 0;
@@ -138,12 +140,13 @@ class _HojaShingoWidgetState extends State<HojaShingoWidget> {
               widget.data.calificacion = calificacion;
 
               // Guardar localmente
-              await ShingoCategorias.guardarTablaShingo();
+              final shingo = ref.read(shingoProvider.notifier);
+              await shingo.guardar();
 
               // Si contamos con empresa/evaluacion, sincronizar a Supabase (no bloqueante UI por mucho tiempo)
               if (widget.empresaId != null && widget.evaluacionId != null) {
                 try {
-                  await ShingoCategorias.syncTablaShingoToSupabase(
+                  await shingo.sincronizarRemoto(
                       empresaId: widget.empresaId!, evaluacionId: widget.evaluacionId!);
                 } catch (_) {}
               }

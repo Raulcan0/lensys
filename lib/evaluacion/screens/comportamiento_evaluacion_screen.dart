@@ -4,12 +4,11 @@ import 'dart:typed_data';
 import 'package:lensys/evaluacion/domain/models/calificacion.dart';
 import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/domain/texto.dart';
-import 'package:lensys/evaluacion/data/calificacion_repository.dart';
-import 'package:lensys/evaluacion/data/storage_repository.dart';
+import 'package:lensys/evaluacion/application/repositorios.dart';
+import 'package:lensys/evaluacion/application/tabla_datos.dart';
 import 'package:lensys/evaluacion/widgets/sistemas_asociados.dart';
-import 'package:lensys/evaluacion/screens/tablas_screen.dart';
 import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
-import 'package:lensys/evaluacion/providers/text_size_provider.dart';
+import 'package:lensys/evaluacion/application/text_size_provider.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
@@ -45,8 +44,8 @@ class ComportamientoEvaluacionScreen extends ConsumerStatefulWidget {
 
 class _ComportamientoEvaluacionScreenState
     extends ConsumerState<ComportamientoEvaluacionScreen> {
-  final storageService = StorageRepository();
-  final calificacionService = CalificacionRepository();
+  late final storageService = ref.read(storageRepositoryProvider);
+  late final calificacionService = ref.read(calificacionRepositoryProvider);
   final _picker = ImagePicker();
   final _scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -117,6 +116,7 @@ class _ComportamientoEvaluacionScreenState
   }
 
   Future<void> _guardarEvaluacion() async {
+    final tablaDatos = ref.read(tablaDatosProvider.notifier);
     final obs = observacionController.text.trim();
     if (obs.isEmpty) {
       _showAlert('Validación', 'Debes escribir una observación.');
@@ -198,7 +198,7 @@ class _ComportamientoEvaluacionScreenState
       }
 
       // Actualiza tabla en memoria y cache (esto ya togglea dataChanged)
-      await TablasDimensionScreen.actualizarDato(
+      await tablaDatos.actualizarDato(
         widget.evaluacionId,
         dimension: ShingoCatalogo.claveInternaDesde(widget.dimensionId),
         comportamiento: nombreComp,

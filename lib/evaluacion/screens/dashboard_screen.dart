@@ -10,18 +10,18 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:lensys/evaluacion/charts/multiring.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lensys/evaluacion/widgets/chat_screen.dart';
 import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/domain/models/dimension.dart';
-import 'package:lensys/evaluacion/data/evaluacion_cache_repository.dart';
-import 'package:lensys/evaluacion/screens/tablas_screen.dart';
+import 'package:lensys/evaluacion/application/repositorios.dart';
+import 'package:lensys/evaluacion/application/tabla_datos.dart';
 import 'package:lensys/evaluacion/charts/scatter_bubble_chart.dart';
 import 'package:lensys/evaluacion/charts/grouped_bar_chart.dart';
 import 'package:lensys/evaluacion/charts/horizontal_bar_systems_chart.dart';
-import 'package:lensys/evaluacion/data/dashboard_repository.dart';
 
-class DashboardScreen extends StatefulWidget {
+class DashboardScreen extends ConsumerStatefulWidget {
   final String evaluacionId;
   final Empresa empresa;
 
@@ -32,10 +32,10 @@ class DashboardScreen extends StatefulWidget {
   });
 
   @override
-  State<DashboardScreen> createState() => _DashboardScreenState();
+  ConsumerState<DashboardScreen> createState() => _DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> {
+class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   // Datos crudos extraídos del cache o Supabase:
@@ -54,9 +54,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
     super.initState();
     _loadCachedOrRemoteData();
     // Escuchar cambios globales de tablas (cuando se actualizan calificaciones/sistemas)
-    try {
-      TablasDimensionScreen.dataChanged.addListener(_onTablasDataChanged);
-    } catch (_) {}
+    ref.listenManual(
+      tablaDatosProvider.select((s) => s.version),
+      (_, _) => _onTablasDataChanged(),
+    );
   }
 
   void _onTablasDataChanged() {
@@ -72,7 +73,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   Future<void> _loadCachedOrRemoteData() async {
-    final cacheService = EvaluacionCacheService();
+    final cacheService = ref.read(evaluacionCacheProvider);
     await cacheService.init();
 
     dynamic rawTables = await cacheService.cargarTablas();
@@ -107,7 +108,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     // Si no hay datos en caché, consultamos Supabase
     if (_dimensionesRaw.isEmpty) {
       try {
-        _dimensionesRaw = await DashboardRepository().detallesEvaluacion(
+        _dimensionesRaw = await ref.read(dashboardRepositoryProvider).detallesEvaluacion(
           widget.evaluacionId,
         );
       } catch (e) {
@@ -523,10 +524,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   void dispose() {
-    // Quitar listener de TablasDimensionScreen y cancelar timer de debounce
-    try {
-      TablasDimensionScreen.dataChanged.removeListener(_onTablasDataChanged);
-    } catch (_) {}
     _reloadTimer?.cancel();
     super.dispose();
   }

@@ -1,72 +1,20 @@
-import 'dart:async';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/screens/dashboard_screen.dart';
 import 'package:lensys/evaluacion/screens/detalles_evaluacion.dart';
-import 'package:lensys/evaluacion/data/calificacion_repository.dart';
+import 'package:lensys/evaluacion/application/tabla_datos.dart';
 import 'package:lensys/evaluacion/domain/nivel.dart';
 import 'package:lensys/evaluacion/domain/scoring_service.dart';
 import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/domain/texto.dart';
-import 'package:lensys/evaluacion/data/evaluacion_cache_repository.dart';
 import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/gestures.dart';
 
 final ScrollController _verticalController = ScrollController();
 final ScrollController _horizontalController = ScrollController();
 
-/// Servicio singleton para mantener sincronización automática de calificaciones
-class EvaluacionAutoSyncService {
-  static final EvaluacionAutoSyncService _instancia =
-      EvaluacionAutoSyncService._interna();
-  factory EvaluacionAutoSyncService() => _instancia;
-  EvaluacionAutoSyncService._interna();
-
-  StreamSubscription<dynamic>? _suscripcion;
-  String? _empresaId;
-
-  /// Inicia escucha continua a los cambios de calificaciones
-  Future<void> iniciarEscucha(String empresaId) async {
-    if (_empresaId == empresaId && _suscripcion != null) return;
-    _empresaId = empresaId;
-    _suscripcion?.cancel();
-
-    try {
-      // Algunas tablas no tienen columna `updated_at` en la BD; evitar lanzar
-      // PostgrestException por ordenar por una columna inexistente.
-      _suscripcion = CalificacionRepository()
-          .streamPorEmpresa(empresaId)
-          .listen((eventos) async {
-            debugPrint(
-              '🔄 Cambios detectados en calificaciones (${eventos.length})',
-            );
-            await EvaluacionCacheService().syncEvaluacionPorEmpresa(empresaId);
-          });
-    } catch (e, st) {
-      debugPrint('⚠️ Error iniciando la suscripción realtime: $e');
-      debugPrint(st.toString());
-      // Fallback: intentar sincronizar una vez en caso de error (no await aquí)
-      EvaluacionCacheService().syncEvaluacionPorEmpresa(empresaId).catchError((
-        err,
-      ) {
-        debugPrint('Error en syncEvaluacionPorEmpresa fallback: $err');
-      });
-    }
-  }
-
-  void detenerEscucha() {
-    _suscripcion?.cancel();
-    _suscripcion = null;
-  }
-
-  bool get estaEscuchando => _suscripcion != null;
-}
-
-class TablasDimensionScreen extends StatefulWidget {
-  static TablaDatos tablaDatos = ShingoCatalogo.tablaVacia();
-
-  static final ValueNotifier<bool> dataChanged = ValueNotifier<bool>(false);
-
+class TablasDimensionScreen extends ConsumerStatefulWidget {
   final Empresa empresa;
   final String evaluacionId;
   final String asociadoId;
@@ -82,125 +30,11 @@ class TablasDimensionScreen extends StatefulWidget {
     required this.dimension,
   });
 
-  static Future<void> actualizarDato(
-    String evaluacionId, {
-    required String dimension,
-    required String principio,
-    required String comportamiento,
-    required String cargo,
-    required int valor,
-    required List<String> sistemas,
-    required String dimensionId,
-    required String asociadoId,
-    required String observaciones,
-  }) async {
-    final tablaDim = tablaDatos.putIfAbsent(dimension, () => {});
-    final lista = tablaDim.putIfAbsent(evaluacionId, () => []);
-
-    // Normalizar valores entrantes
-    final nPrincipio = normalizarClaveTabla(principio);
-    final nComportamiento = normalizarClaveTabla(comportamiento);
-    final nCargo = normalizarClaveTabla(cargo);
-    final nDimensionId = numeroDeDimension(dimensionId);
-
-    // Buscar índice por comparación tolerante (evita duplicados por mayúsculas/variantes)
-    final idx = lista.indexWhere((item) {
-      try {
-        final itemPrincipio = normalizarClaveTabla(
-          item['principio']?.toString() ?? '',
-        );
-        final itemComp = normalizarClaveTabla(
-          item['comportamiento']?.toString() ?? '',
-        );
-        final itemCargoRaw = normalizarClaveTabla(
-          item['cargo_raw']?.toString() ?? '',
-        );
-        final itemDim = numeroDeDimension(
-          item['dimension_id']?.toString() ?? '',
-        );
-        final itemAsociado = item['asociado_id']?.toString() ?? '';
-
-        // Comparar asociado exacto
-        if (itemAsociado != asociadoId) return false;
-
-        // Comparar dimensión por número (si existe)
-        if (nDimensionId.isNotEmpty && itemDim.isNotEmpty) {
-          if (nDimensionId != itemDim) return false;
-        }
-
-        // Comparar principio y comportamiento normalizados
-        if (itemPrincipio != nPrincipio) return false;
-        if (itemComp != nComportamiento) return false;
-
-        // Para cargo, aceptar coincidencia si las palabras clave (miembro/gerente/ejecutivo)
-        // coinciden o si la normalización completa coincide.
-        bool cargoMatch = false;
-        if (itemCargoRaw.contains('miembro') && nCargo.contains('miembro')) {
-          cargoMatch = true;
-        }
-        if (itemCargoRaw.contains('gerente') && nCargo.contains('gerente')) {
-          cargoMatch = true;
-        }
-        if (itemCargoRaw.contains('ejecutivo') &&
-            nCargo.contains('ejecutivo')) {
-          cargoMatch = true;
-        }
-        if (itemCargoRaw == nCargo) cargoMatch = true;
-
-        return cargoMatch;
-      } catch (_) {
-        return false;
-      }
-    });
-
-    final row = {
-      'principio': principio,
-      'comportamiento': comportamiento,
-      // 'cargo' es la versión legible, 'cargo_raw' preserva el original
-      'cargo': cargo,
-      'cargo_raw': cargo,
-      'valor': valor,
-      'sistemas': sistemas,
-      'dimension_id': dimensionId,
-      'asociado_id': asociadoId,
-      'observaciones': observaciones,
-      'updatedAt': DateTime.now().toIso8601String(),
-    };
-
-    if (idx >= 0) {
-      // Actualizar: mantén campos existentes que no queremos perder
-      final existing = Map<String, dynamic>.from(lista[idx]);
-      // Si no se proporcionan nuevos sistemas, conservar los previos
-      if ((sistemas.isEmpty) && existing['sistemas'] != null) {
-        row['sistemas'] = parseSistemas(existing['sistemas']);
-      }
-      // Si no se proporcionan observaciones nuevas, conservar las previas
-      if ((observaciones.toString().trim().isEmpty) &&
-          existing['observaciones'] is String) {
-        row['observaciones'] = existing['observaciones'];
-      }
-      existing.addAll(row);
-      lista[idx] = existing;
-    } else {
-      // Agregar nuevo
-      lista.add(row);
-    }
-
-    await EvaluacionCacheService().guardarTablas(tablaDatos);
-    dataChanged.value = !dataChanged.value;
-  }
-
-  static Future<void> limpiarDatos() async {
-    tablaDatos = ShingoCatalogo.tablaVacia();
-    await EvaluacionCacheService().guardarTablas(tablaDatos);
-    dataChanged.value = !dataChanged.value;
-  }
-
   @override
-  State<TablasDimensionScreen> createState() => _TablasDimensionScreenState();
+  ConsumerState<TablasDimensionScreen> createState() => _TablasDimensionScreenState();
 }
 
-class _TablasDimensionScreenState extends State<TablasDimensionScreen>
+class _TablasDimensionScreenState extends ConsumerState<TablasDimensionScreen>
     with TickerProviderStateMixin {
   final Map<String, String> dimensionInterna = {
     for (final d in ShingoCatalogo.dimensiones) d.nombre: d.claveInterna,
@@ -212,16 +46,12 @@ class _TablasDimensionScreenState extends State<TablasDimensionScreen>
   void initState() {
     super.initState();
     dimensiones = dimensionInterna.keys.toList();
-    TablasDimensionScreen.dataChanged.addListener(_onDataChanged);
-    _cargarDesdeCache();
-    EvaluacionAutoSyncService().iniciarEscucha(widget.empresaId);
+    ref.read(tablaDatosProvider.notifier).cargarDesdeCache();
+    ref.read(evaluacionAutoSyncProvider).iniciarEscucha(widget.empresaId);
   }
 
   @override
   void dispose() {
-    // Eliminar listeners seguros
-    TablasDimensionScreen.dataChanged.removeListener(_onDataChanged);
-
     // Cerrar controladores solo si siguen activos
     try {
       if (_verticalController.hasClients) {
@@ -238,23 +68,9 @@ class _TablasDimensionScreenState extends State<TablasDimensionScreen>
     super.dispose();
   }
 
-  void _onDataChanged() {
-    if (!mounted) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      setState(() {});
-    });
-  }
-
-  Future<void> _cargarDesdeCache() async {
-    final data = await EvaluacionCacheService().cargarTablas();
-    if (data.values.any((m) => m.isNotEmpty)) {
-      setState(() => TablasDimensionScreen.tablaDatos = data);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
+    final tablaDatos = ref.watch(tablaDatosProvider).tabla;
     return DefaultTabController(
       length: dimensiones.length,
       child: Scaffold(
@@ -273,8 +89,9 @@ class _TablasDimensionScreenState extends State<TablasDimensionScreen>
               icon: const Icon(Icons.sync, color: Colors.white),
               tooltip: 'Sincronizar datos',
               onPressed: () async {
-                final cache = EvaluacionCacheService();
-                await cache.syncEvaluacionPorEmpresa(widget.empresaId);
+                await ref
+                    .read(tablaDatosProvider.notifier)
+                    .sincronizarEmpresa(widget.empresaId);
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
@@ -282,9 +99,6 @@ class _TablasDimensionScreenState extends State<TablasDimensionScreen>
                       duration: Duration(seconds: 2),
                     ),
                   );
-                  setState(() {}); // refresca la UI
-                  TablasDimensionScreen.dataChanged.value =
-                      !TablasDimensionScreen.dataChanged.value;
                 }
               },
             ),
@@ -348,7 +162,7 @@ class _TablasDimensionScreenState extends State<TablasDimensionScreen>
                 children:
                     dimensiones.map((dimension) {
                       final filas = ScoringService.filasDeDimension(
-                        TablasDimensionScreen.tablaDatos,
+                        tablaDatos,
                         dimensionInterna[dimension]!,
                       );
                       if (filas.isEmpty) {
@@ -480,7 +294,7 @@ class _TablasDimensionScreenState extends State<TablasDimensionScreen>
     final dimensionActual = dimensiones[currentIndex];
 
     final promediosPorDimension = ScoringService.promediosDetallePorDimension(
-      TablasDimensionScreen.tablaDatos,
+      ref.read(tablaDatosProvider).tabla,
       dimensiones,
       dimensionInterna,
     );

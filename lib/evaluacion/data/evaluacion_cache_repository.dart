@@ -2,10 +2,15 @@ import 'dart:convert';
 import 'package:lensys/evaluacion/data/calificacion_repository.dart';
 import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/domain/texto.dart';
-import 'package:lensys/evaluacion/screens/tablas_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// Cache local (SharedPreferences) de la evaluación en curso.
 class EvaluacionCacheService {
+  EvaluacionCacheService([CalificacionRepository? calificaciones])
+    : _calificaciones = calificaciones;
+
+  final CalificacionRepository? _calificaciones;
+
   static const _keyEvaluacionPendiente = 'evaluacion_pendiente';
   static const _keyTablaDatos = 'tabla_datos';
   static const _keyEvaluacionAsociados = 'evaluacion_asociados';
@@ -123,10 +128,13 @@ class EvaluacionCacheService {
     }
   }
 
-  Future<void> syncEvaluacionPorEmpresa(String empresaId) async {
+  /// Descarga las calificaciones de la empresa, arma la tabla de resultados
+  /// y la guarda en la cache. Devuelve la tabla.
+  Future<TablaDatos> syncEvaluacionPorEmpresa(String empresaId) async {
     await init();
     final List<Map<String, dynamic>> calificaciones =
-        await CalificacionRepository().obtenerFilasPorEmpresa(empresaId);
+        await (_calificaciones ?? CalificacionRepository())
+            .obtenerFilasPorEmpresa(empresaId);
 
     final TablaDatos tabla = ShingoCatalogo.tablaVacia();
 
@@ -170,11 +178,7 @@ class EvaluacionCacheService {
     }
 
     await guardarTablas(tabla);
-
-    // actualiza el global de pantalla
-    TablasDimensionScreen.tablaDatos = tabla;
-    TablasDimensionScreen.dataChanged.value =
-        !TablasDimensionScreen.dataChanged.value;
+    return tabla;
   }
 
   Future<void> limpiarCacheTablaDatos() async {

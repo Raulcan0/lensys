@@ -1,21 +1,21 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/screens/asociado_screen.dart';
 import 'package:lensys/evaluacion/screens/empresas_screen.dart';
 import 'package:lensys/evaluacion/domain/scoring_service.dart';
-import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
-import 'package:lensys/evaluacion/screens/tablas_screen.dart';
 import 'package:lensys/evaluacion/screens/shingo_result.dart' as shingo_screen;
 import 'package:lensys/evaluacion/screens/tabla_resumen_global.dart';
-import 'package:lensys/evaluacion/data/evaluacion_cache_repository.dart';
-import 'package:lensys/evaluacion/data/evaluacion_repository.dart';
+import 'package:lensys/evaluacion/application/repositorios.dart';
+import 'package:lensys/evaluacion/application/shingo_resultados.dart';
+import 'package:lensys/evaluacion/application/tabla_datos.dart';
 import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
 import 'package:lensys/evaluacion/widgets/chat_screen.dart';
 
-class DimensionesScreen extends StatefulWidget {
+class DimensionesScreen extends ConsumerStatefulWidget {
   final Empresa empresa;
   final String evaluacionId;
 
@@ -26,10 +26,10 @@ class DimensionesScreen extends StatefulWidget {
   });
 
   @override
-  State<DimensionesScreen> createState() => _DimensionesScreenState();
+  ConsumerState<DimensionesScreen> createState() => _DimensionesScreenState();
 }
 
-class _DimensionesScreenState extends State<DimensionesScreen> {
+class _DimensionesScreenState extends ConsumerState<DimensionesScreen> {
   final List<Map<String, dynamic>> dimensiones = const [
     {
       'id': '1',
@@ -79,9 +79,11 @@ class _DimensionesScreenState extends State<DimensionesScreen> {
   }
 
   Future<void> _guardarProgreso() async {
-    await EvaluacionRepository().guardarEvaluacionDraft(widget.evaluacionId);
-    await EvaluacionCacheService().guardarPendiente(widget.evaluacionId);
-    await EvaluacionCacheService().guardarTablas(TablasDimensionScreen.tablaDatos);
+    final cache = ref.read(evaluacionCacheProvider);
+    final tabla = ref.read(tablaDatosProvider).tabla;
+    await ref.read(evaluacionRepositoryProvider).guardarEvaluacionDraft(widget.evaluacionId);
+    await cache.guardarPendiente(widget.evaluacionId);
+    await cache.guardarTablas(tabla);
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Progreso guardado localmente')),
     );
@@ -89,7 +91,10 @@ class _DimensionesScreenState extends State<DimensionesScreen> {
 
   Future<void> _finalizarEvaluacion() async {
     try {
-      final cache = EvaluacionCacheService();
+      final cache = ref.read(evaluacionCacheProvider);
+      final tablaDatos = ref.read(tablaDatosProvider.notifier);
+      final shingo = ref.read(shingoProvider.notifier);
+      final autoSync = ref.read(evaluacionAutoSyncProvider);
       final prefs = await SharedPreferences.getInstance();
 
       // NO tocar Supabase: sólo limpiar estado local/UI para iniciar de 0.
@@ -107,9 +112,7 @@ class _DimensionesScreenState extends State<DimensionesScreen> {
       await cache.limpiarEvaluacionCompleta();
 
       // Reiniciar tablas en memoria y persistir estado vacío
-      TablasDimensionScreen.tablaDatos = ShingoCatalogo.tablaVacia();
-      await cache.guardarTablas(TablasDimensionScreen.tablaDatos);
-      TablasDimensionScreen.dataChanged.value = !TablasDimensionScreen.dataChanged.value;
+      await tablaDatos.vaciar();
 
       // Limpiar observaciones/hojas Shingo almacenadas localmente (no tocar DB remota)
       try {
@@ -118,19 +121,13 @@ class _DimensionesScreenState extends State<DimensionesScreen> {
 
       // Reset en memoria de las hojas Shingo y persistir vacío
       try {
-        shingo_screen.ShingoCategorias.tablaShingo = {
-          for (var cat in ShingoCatalogo.categoriasResultados)
-            cat: shingo_screen.ShingoResultData()
-        };
-        await shingo_screen.ShingoCategorias.guardarTablaShingo();
+        shingo.reiniciar();
+        await shingo.guardar();
       } catch (_) {}
 
       // Detener suscripciones locales (si existieran) y resetear notifiers en memoria
       try {
-        EvaluacionAutoSyncService().detenerEscucha();
-      } catch (_) {}
-
-      try {
+        autoSync.detenerEscucha();
       } catch (_) {}
 
       if (mounted) {
@@ -204,7 +201,7 @@ class _DimensionesScreenState extends State<DimensionesScreen> {
                     title: dimension['nombre'],
                     child: index < 3
                         ? FutureBuilder<double>(
-                            future: EvaluacionRepository().obtenerProgresoDimension(
+                            future: ref.read(evaluacionRepositoryProvider).obtenerProgresoDimension(
                               widget.empresa.id,
                               dimension['id'],
                             ),
@@ -258,7 +255,7 @@ class _DimensionesScreenState extends State<DimensionesScreen> {
                                 );
                               if (mounted) setState(() {});
                             } else if (index == 4) {
-                              final promediosPorDimension = ScoringService.promediosPorDimensionYCargo(TablasDimensionScreen.tablaDatos);
+                              final promediosPorDimension = ScoringService.promediosPorDimensionYCargo(ref.read(tablaDatosProvider).tabla);
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(

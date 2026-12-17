@@ -1,92 +1,30 @@
 // ignore_for_file: use_build_context_synchronously
 
-import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/domain/models/shingo_result_data.dart';
 import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 export 'package:lensys/evaluacion/domain/models/shingo_result_data.dart';
-import 'package:lensys/evaluacion/data/evaluacion_cache_repository.dart';
+import 'package:lensys/evaluacion/application/shingo_resultados.dart';
 import 'package:lensys/evaluacion/widgets/shingo_hojas.dart';
 import 'package:lensys/evaluacion/services/shingoservice.dart';
-import 'package:lensys/evaluacion/data/shingo_repository.dart';
  
-class ShingoCategorias extends StatefulWidget {
+class ShingoCategorias extends ConsumerStatefulWidget {
   final Empresa? empresa;
   final String? evaluacionId;
 
   const ShingoCategorias({super.key, this.empresa, this.evaluacionId});
 
-  static Map<String, ShingoResultData> tablaShingo = {
-    for (var cat in ShingoCatalogo.categoriasResultados)
-      cat: ShingoResultData()
-  };
-  // Notificador para que otras pantallas puedan suscribirse y refrescarse
-  static final ValueNotifier<int> shingoVersion = ValueNotifier<int>(0);
-
-  static Future<void> guardarTablaShingo() async {
-    final Map<String, String> data = {};
-    for (final e in tablaShingo.entries) {
-      data[e.key] = jsonEncode(e.value.toJson());
-    }
-    await EvaluacionCacheService().guardarObservaciones(data);
-    // Incrementar versión para avisar a listeners que hubo un cambio
-    try {
-      shingoVersion.value++;
-    } catch (_) {}
-  }
-
-  static Future<void> cargarTablaShingo() async {
-    final data = await EvaluacionCacheService().cargarObservaciones();
-    final Map<String, ShingoResultData> loaded = {};
-    for (final e in data.entries) {
-      try {
-        final decoded = jsonDecode(e.value) as Map<String, dynamic>;
-        loaded[e.key] = ShingoResultData.fromJson(decoded);
-      } catch (_) {}
-    }
-    for (var cat in ShingoCatalogo.categoriasResultados) {
-      loaded.putIfAbsent(cat, () => ShingoResultData());
-    }
-    tablaShingo = loaded;
-    // Notificar carga completa
-    try {
-      shingoVersion.value++;
-    } catch (_) {}
-  }
-
-  /// Sincroniza (reemplaza) la tabla Shingo en Supabase y sube imágenes al bucket `evidencias_shingo`.
-  static Future<void> syncTablaShingoToSupabase({
-    required String empresaId,
-    required String evaluacionId,
-  }) async {
-    await ShingoRepository().reemplazarHojas(
-      empresaId: empresaId,
-      evaluacionId: evaluacionId,
-      tabla: tablaShingo,
-    );
-  }
-
-  /// Carga las hojas Shingo desde Supabase y las guarda en cache local.
-  static Future<void> loadTablaShingoFromSupabase({
-    required String empresaId,
-    required String evaluacionId,
-  }) async {
-    try {
-      tablaShingo = await ShingoRepository().cargarHojas(
-        empresaId: empresaId,
-        evaluacionId: evaluacionId,
-      );
-      await guardarTablaShingo();
-    } catch (_) {}
-  }
-
   @override
-  State<ShingoCategorias> createState() => _ShingoCategoriasState();
+  ConsumerState<ShingoCategorias> createState() => _ShingoCategoriasState();
 }
 
-class _ShingoCategoriasState extends State<ShingoCategorias> {
+class _ShingoCategoriasState extends ConsumerState<ShingoCategorias> {
   List<String> categorias = [...ShingoCatalogo.categoriasResultados];
+
+  Map<String, ShingoResultData> get _tabla => ref.read(shingoProvider).tabla;
+  ShingoNotifier get _shingo => ref.read(shingoProvider.notifier);
 
   @override
   void initState() {
@@ -95,12 +33,12 @@ class _ShingoCategoriasState extends State<ShingoCategorias> {
   }
 
   Future<void> _init() async {
-    await ShingoCategorias.cargarTablaShingo();
+    await _shingo.cargar();
     if (mounted) setState(() {});
   }
 
   void abrirHoja(String categoria, {String? subcategoria}) async {
-    final parent = ShingoCategorias.tablaShingo.putIfAbsent(categoria, () => ShingoResultData());
+    final parent = _tabla.putIfAbsent(categoria, () => ShingoResultData());
     final data = subcategoria == null
         ? parent
         : parent.subcategorias.putIfAbsent(subcategoria, () => ShingoResultData());
@@ -122,15 +60,15 @@ class _ShingoCategoriasState extends State<ShingoCategorias> {
     // Si la pantalla de edición devolvió una instancia actualizada, úsala.
     if (result is ShingoResultData) {
       if (subcategoria == null) {
-        ShingoCategorias.tablaShingo[categoria] = result;
+        _tabla[categoria] = result;
       } else {
-        ShingoCategorias.tablaShingo[categoria]!.subcategorias[subcategoria] = result;
+        _tabla[categoria]!.subcategorias[subcategoria] = result;
       }
     }
 
     // Guardar en cache (persistencia local) y recargar desde cache para asegurar consistencia
-    await ShingoCategorias.guardarTablaShingo();
-    await ShingoCategorias.cargarTablaShingo();
+    await _shingo.guardar();
+    await _shingo.cargar();
 
     if (!mounted) return;
     setState(() {});
@@ -156,18 +94,18 @@ class _ShingoCategoriasState extends State<ShingoCategorias> {
     if (nombre != null && nombre.trim().isNotEmpty) {
       setState(() {
         categorias.add(nombre.trim());
-        ShingoCategorias.tablaShingo.putIfAbsent(nombre.trim(), () => ShingoResultData());
+        _tabla.putIfAbsent(nombre.trim(), () => ShingoResultData());
       });
-      await ShingoCategorias.guardarTablaShingo();
+      await _shingo.guardar();
     }
   }
 
   void eliminarCategoria(String categoria) async {
     setState(() {
       categorias.remove(categoria);
-      ShingoCategorias.tablaShingo.remove(categoria);
+      _tabla.remove(categoria);
     });
-    await ShingoCategorias.guardarTablaShingo();
+    await _shingo.guardar();
   }
 
   void agregarSubcategoria(String categoria) async {
@@ -189,22 +127,23 @@ class _ShingoCategoriasState extends State<ShingoCategorias> {
     );
     if (nombre != null && nombre.trim().isNotEmpty) {
       setState(() {
-        final hoja = ShingoCategorias.tablaShingo.putIfAbsent(categoria, () => ShingoResultData());
+        final hoja = _tabla.putIfAbsent(categoria, () => ShingoResultData());
         hoja.subcategorias.putIfAbsent(nombre.trim(), () => ShingoResultData());
       });
-      await ShingoCategorias.guardarTablaShingo();
+      await _shingo.guardar();
     }
   }
 
   void eliminarSubcategoria(String categoria, String subcategoria) async {
     setState(() {
-      ShingoCategorias.tablaShingo[categoria]?.subcategorias.remove(subcategoria);
+      _tabla[categoria]?.subcategorias.remove(subcategoria);
     });
-    await ShingoCategorias.guardarTablaShingo();
+    await _shingo.guardar();
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(shingoProvider);
     final empresaNombre = widget.empresa?.nombre ?? '';
 
     return Scaffold(
@@ -229,7 +168,7 @@ class _ShingoCategoriasState extends State<ShingoCategorias> {
                 }
 
                 await ReporteShingoService.generarYRegistrarShingoPdf(
-                  tabla: ShingoCategorias.tablaShingo,
+                  tabla: _tabla,
                   evaluacionId: evalId ?? 'unknown',
                   empresaId: eid,
                   empresaNombre: empresaNombre.isNotEmpty ? empresaNombre : 'Empresa',
@@ -263,7 +202,7 @@ class _ShingoCategoriasState extends State<ShingoCategorias> {
                 itemCount: categorias.length,
                 itemBuilder: (context, index) {
                   final cat = categorias[index];
-                  final hoja = ShingoCategorias.tablaShingo.putIfAbsent(cat, () => ShingoResultData());
+                  final hoja = _tabla.putIfAbsent(cat, () => ShingoResultData());
                   return Card(
                     margin: const EdgeInsets.symmetric(vertical: 10),
                     child: Padding(

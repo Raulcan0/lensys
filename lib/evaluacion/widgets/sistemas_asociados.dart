@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lensys/evaluacion/application/repositorios.dart';
 import 'package:lensys/evaluacion/data/sistemas_asociados_repository.dart';
 
-class SistemasScreen extends StatefulWidget {
+class SistemasScreen extends ConsumerStatefulWidget {
   final void Function(List<Map<String, dynamic>> sistemas) onSeleccionar;
 
   const SistemasScreen({super.key, required this.onSeleccionar});
 
   @override
-  State<SistemasScreen> createState() => _SistemasScreenState();
+  ConsumerState<SistemasScreen> createState() => _SistemasScreenState();
 }
 
-class _SistemasScreenState extends State<SistemasScreen> {
+class _SistemasScreenState extends ConsumerState<SistemasScreen> {
   final TextEditingController nuevoController = TextEditingController();
   final TextEditingController busquedaController = TextEditingController();
-  final _repo = SistemasAsociadosRepository();
+  late final SistemasAsociadosRepository _repo =
+      ref.read(sistemasAsociadosRepositoryProvider);
 
   List<Map<String, dynamic>> sistemas = [];
   List<Map<String, dynamic>> sistemasFiltrados = [];
