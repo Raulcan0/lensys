@@ -3,36 +3,8 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
-
-class NivelEvaluacion {
-  final double valor;
-  final String interpretacion;
-  final String benchmarkPorCargo;
-  final String obs;
-  final List<String> sistemasSeleccionados;
-  final String? evidenciaUrl;
-
-  NivelEvaluacion({
-    required this.valor,
-    required this.interpretacion,
-    required this.benchmarkPorCargo,
-    required this.obs,
-    required this.sistemasSeleccionados,
-    this.evidenciaUrl,
-  });
-}
-
-class ReporteComportamiento {
-  final String nombre;
-  final String benchmarkGeneral;
-  final Map<String, NivelEvaluacion> niveles;
-
-  ReporteComportamiento({
-    required this.nombre,
-    required this.benchmarkGeneral,
-    required this.niveles,
-  });
-}
+import 'package:lensys/evaluacion/models/reporte_comportamiento.dart';
+export 'package:lensys/evaluacion/models/reporte_comportamiento.dart';
 
 class ReportePdfService {
   static Future<Uint8List> generarReportePdf(

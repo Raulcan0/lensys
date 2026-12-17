@@ -3,33 +3,8 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
-
-class NivelEvaluacion {
-  final double valor;
-  final String interpretacion, benchmarkPorCargo, obs;
-  final List<String> sistemasSeleccionados;
-  final String? evidenciaUrl;
-
-  NivelEvaluacion({
-    required this.valor,
-    required this.interpretacion,
-    required this.benchmarkPorCargo,
-    required this.obs,
-    required this.sistemasSeleccionados,
-    this.evidenciaUrl,
-  });
-}
-
-class ReporteComportamiento {
-  final String nombre, benchmarkGeneral;
-  final Map<String, NivelEvaluacion> niveles;
-
-  ReporteComportamiento({
-    required this.nombre,
-    required this.benchmarkGeneral,
-    required this.niveles,
-  });
-}
+import 'package:lensys/evaluacion/models/reporte_comportamiento.dart';
+export 'package:lensys/evaluacion/models/reporte_comportamiento.dart';
 
 class ReporteWordService {
   static Future<String> generarReporteWord(
