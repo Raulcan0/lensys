@@ -1,11 +1,11 @@
 import 'package:lensys/evaluacion/application/shingo_resultados.dart';
 import 'package:lensys/evaluacion/application/tabla_datos.dart';
-import 'package:lensys/evaluacion/widgets/tabla_puntuacion_global.dart';
+import 'package:lensys/evaluacion/presentation/widgets/tabla_puntuacion_global.dart';
 import 'package:flutter/material.dart';
 import 'package:lensys/evaluacion/domain/scoring_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lensys/evaluacion/widgets/tabla_shingo.dart';
-import 'package:lensys/evaluacion/widgets/termometro.dart';
+import 'package:lensys/evaluacion/presentation/widgets/shingo/tabla_resultados_shingo.dart';
+import 'package:lensys/evaluacion/presentation/widgets/termometro.dart';
 
 class TablaResumenGlobal extends ConsumerWidget {
   final Map<String, Map<String, double>> promediosPorDimension;

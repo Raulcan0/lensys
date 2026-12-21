@@ -4,16 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
-import 'package:lensys/evaluacion/screens/asociado_screen.dart';
-import 'package:lensys/evaluacion/screens/empresas_screen.dart';
+import 'package:lensys/evaluacion/presentation/screens/asociado_screen.dart';
+import 'package:lensys/evaluacion/presentation/screens/empresas_screen.dart';
 import 'package:lensys/evaluacion/domain/scoring_service.dart';
-import 'package:lensys/evaluacion/screens/shingo_result.dart' as shingo_screen;
-import 'package:lensys/evaluacion/screens/tabla_resumen_global.dart';
+import 'package:lensys/evaluacion/presentation/screens/shingo_result.dart' as shingo_screen;
+import 'package:lensys/evaluacion/presentation/screens/tabla_resumen_global.dart';
 import 'package:lensys/evaluacion/application/repositorios.dart';
 import 'package:lensys/evaluacion/application/shingo_resultados.dart';
 import 'package:lensys/evaluacion/application/tabla_datos.dart';
-import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
-import 'package:lensys/evaluacion/widgets/chat_screen.dart';
+import 'package:lensys/evaluacion/presentation/widgets/drawer_lensys.dart';
+import 'package:lensys/evaluacion/presentation/screens/chat_screen.dart';
 
 class DimensionesScreen extends ConsumerStatefulWidget {
   final Empresa empresa;
@@ -157,7 +157,7 @@ class _DimensionesScreenState extends ConsumerState<DimensionesScreen> {
 
     return Scaffold(
       key: scaffoldKey,
-      drawer: SizedBox(width: 300, child: const ChatWidgetDrawer()),
+      drawer: const SizedBox(width: 300, child: ChatWidgetDrawer()),
       appBar: AppBar(
         backgroundColor: const Color(0xFF003056),
         centerTitle: true,

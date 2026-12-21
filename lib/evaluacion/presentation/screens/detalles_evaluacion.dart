@@ -1,10 +1,10 @@
 // lib/screens/detalles_evaluacion.dart
 
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
-import 'package:lensys/evaluacion/screens/dashboard_screen.dart';
+import 'package:lensys/evaluacion/presentation/screens/dashboard_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
+import 'package:lensys/evaluacion/presentation/widgets/drawer_lensys.dart';
 // Nueva importación
 
 class DetallesEvaluacionScreen extends StatefulWidget {
@@ -85,7 +85,7 @@ class _DetallesEvaluacionScreenState extends State<DetallesEvaluacionScreen>
     return Scaffold(
       key: _scaffoldKey,
       // Left drawer con ancho fijo de 300
-      drawer: SizedBox(width: 300, child: const DrawerLensys()),
+      drawer: const SizedBox(width: 300, child: DrawerLensys()),
       // Right drawer (endDrawer) con ancho por defecto
       endDrawer: const DrawerLensys(),
       appBar: AppBar(
@@ -242,14 +242,14 @@ class _DetallesEvaluacionScreenState extends State<DetallesEvaluacionScreen>
                           getTitlesWidget: _bottomTitleWidget,
                         ),
                       ),
-                      topTitles: AxisTitles(
+                      topTitles: const AxisTitles(
                         sideTitles: SideTitles(showTitles: false),
                       ),
-                      rightTitles: AxisTitles(
+                      rightTitles: const AxisTitles(
                         sideTitles: SideTitles(showTitles: false),
                       ),
                     ),
-                    gridData: FlGridData(show: true, horizontalInterval: 1),
+                    gridData: const FlGridData(show: true, horizontalInterval: 1),
                     borderData: FlBorderData(show: false),
                   ),
                 ),

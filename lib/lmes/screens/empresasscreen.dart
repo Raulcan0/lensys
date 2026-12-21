@@ -149,8 +149,8 @@ class _EmpresasScreenState extends State<EmpresasScreen> {
             _cargando
                 ?  ListView(
                   children: [
-                    SizedBox(height: 220),
-                    Center(child: CircularProgressIndicator()),
+                    const SizedBox(height: 220),
+                    const Center(child: CircularProgressIndicator()),
                   ],
                 )
                 : _error != null
@@ -180,8 +180,8 @@ class _EmpresasScreenState extends State<EmpresasScreen> {
                 : _empresas.isEmpty
                 ?  ListView(
                   children: [
-                    SizedBox(height: 220),
-                    Center(child: Text('Aun no hay empresas registradas.')),
+                    const SizedBox(height: 220),
+                    const Center(child: Text('Aun no hay empresas registradas.')),
                   ],
                 )
                 : ListView.separated(

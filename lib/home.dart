@@ -5,10 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../custom/appcolors.dart';
 import 'package:lensys/evaluacion/application/text_size_provider.dart';
-import 'package:lensys/evaluacion/screens/empresas_screen.dart';
+import 'package:lensys/evaluacion/presentation/screens/empresas_screen.dart';
 import 'package:lensys/custom/perfil_screen.dart';
 import 'package:http/http.dart' as http;
-import 'package:lensys/evaluacion/widgets/actualizaciones.dart';
+import 'package:lensys/evaluacion/presentation/widgets/actualizaciones.dart';
 import 'package:lensys/lmes/screens/empresasscreen.dart' as lmes;
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -309,7 +309,7 @@ class _DashboardCardsState extends State<_DashboardCards> {
             _DashboardCard(
               title: 'LMES',
               icon: Icons.upcoming,
-              bgColor: Color(0xFFE0E0E0),
+              bgColor: const Color(0xFFE0E0E0),
               onTap:
                   () => Navigator.push(
                     context,

@@ -1,15 +1,15 @@
 // ignore_for_file: use_build_context_synchronously
 
-import 'package:lensys/evaluacion/screens/historial_screen.dart';
+import 'package:lensys/evaluacion/presentation/screens/historial_screen.dart';
 import 'package:lensys/evaluacion/application/evaluacion_context.dart';
 import 'package:lensys/evaluacion/application/repositorios.dart';
-import 'package:lensys/evaluacion/widgets/chat_screen.dart';
-import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
+import 'package:lensys/evaluacion/presentation/screens/chat_screen.dart';
+import 'package:lensys/evaluacion/presentation/widgets/drawer_lensys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
-import 'package:lensys/evaluacion/screens/dimensiones_screen.dart';
+import 'package:lensys/evaluacion/presentation/screens/dimensiones_screen.dart';
 
 // Servicio para empresas
 
@@ -71,7 +71,7 @@ class _EmpresasScreenState extends ConsumerState<EmpresasScreen> {
 
     return Scaffold(
       key: _scaffoldKey,
-      drawer: SizedBox(width: 300, child: const ChatWidgetDrawer()),
+      drawer: const SizedBox(width: 300, child: ChatWidgetDrawer()),
       endDrawer: const DrawerLensys(),
       appBar: AppBar(
         backgroundColor: const Color(0xFF003056),

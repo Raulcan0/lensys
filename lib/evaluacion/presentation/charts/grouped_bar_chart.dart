@@ -26,7 +26,7 @@ class GroupedBarChart extends StatelessWidget {
         return '${words[0]}\n${words[1]}';
       } else {
         final lines = <String>[];
-        int perLine = (words.length / 3).ceil();
+        final int perLine = (words.length / 3).ceil();
         for (int i = 0; i < words.length; i += perLine) {
           lines.add(words.sublist(i, min(i + perLine, words.length)).join(' '));
         }
@@ -111,8 +111,8 @@ class GroupedBarChart extends StatelessWidget {
                           );
                         }),
                         titlesData: FlTitlesData(
-                          topTitles: AxisTitles(
-                            sideTitles: SideTitles(showTitles: false),
+                          topTitles: const AxisTitles(
+                            sideTitles:  SideTitles(showTitles: false),
                           ),
                           bottomTitles: AxisTitles(
                             sideTitles: SideTitles(
@@ -159,7 +159,7 @@ class GroupedBarChart extends StatelessWidget {
                               },
                             ),
                           ),
-                          rightTitles: AxisTitles(
+                          rightTitles: const AxisTitles(
                             sideTitles: SideTitles(showTitles: false),
                           ),
                         ),

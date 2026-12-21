@@ -1,25 +1,26 @@
 // ignore_for_file: use_build_context_synchronously, curly_braces_in_flow_control_structures
 
-import 'dart:convert';
 import 'package:lensys/evaluacion/domain/models/reporte_comportamiento.dart';
 import 'package:lensys/evaluacion/domain/nivel.dart';
 import 'package:lensys/evaluacion/domain/reporte_builder.dart';
 import 'package:lensys/evaluacion/domain/scoring_service.dart';
-import 'package:lensys/evaluacion/services/reporte_service.dart' as reporte_service;
+import 'package:lensys/evaluacion/reports/benchmark_loader.dart';
+import 'package:lensys/evaluacion/reports/reporte_service.dart';
+import 'package:lensys/evaluacion/presentation/widgets/dashboard/dashboard_chart_card.dart';
+import 'package:lensys/evaluacion/presentation/widgets/dashboard/dashboard_sidebar.dart';
 import 'dart:async';
-import 'package:flutter/services.dart';
-import 'package:lensys/evaluacion/charts/multiring.dart';
+import 'package:lensys/evaluacion/presentation/charts/multiring.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lensys/evaluacion/widgets/chat_screen.dart';
-import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
+import 'package:lensys/evaluacion/presentation/screens/chat_screen.dart';
+import 'package:lensys/evaluacion/presentation/widgets/drawer_lensys.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/domain/models/dimension.dart';
 import 'package:lensys/evaluacion/application/repositorios.dart';
 import 'package:lensys/evaluacion/application/tabla_datos.dart';
-import 'package:lensys/evaluacion/charts/scatter_bubble_chart.dart';
-import 'package:lensys/evaluacion/charts/grouped_bar_chart.dart';
-import 'package:lensys/evaluacion/charts/horizontal_bar_systems_chart.dart';
+import 'package:lensys/evaluacion/presentation/charts/scatter_bubble_chart.dart';
+import 'package:lensys/evaluacion/presentation/charts/grouped_bar_chart.dart';
+import 'package:lensys/evaluacion/presentation/charts/horizontal_bar_systems_chart.dart';
 
 class DashboardScreen extends ConsumerStatefulWidget {
   final String evaluacionId;
@@ -74,9 +75,10 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
 
   Future<void> _loadCachedOrRemoteData() async {
     final cacheService = ref.read(evaluacionCacheProvider);
+    final dashboardRepo = ref.read(dashboardRepositoryProvider);
     await cacheService.init();
 
-    dynamic rawTables = await cacheService.cargarTablas();
+    final dynamic rawTables = await cacheService.cargarTablas();
 
     if (rawTables != null) {
       // Si viene un Map<String, Map<String, List<Map<String, dynamic>>>>
@@ -108,7 +110,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     // Si no hay datos en caché, consultamos Supabase
     if (_dimensionesRaw.isEmpty) {
       try {
-        _dimensionesRaw = await ref.read(dashboardRepositoryProvider).detallesEvaluacion(
+        _dimensionesRaw = await dashboardRepo.detallesEvaluacion(
           widget.evaluacionId,
         );
       } catch (e) {
@@ -174,26 +176,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   Map<String, Map<String, double>> _buildHorizontalBarsData() =>
       ScoringService.datosBarrasSistemas(_dimensionesRaw);
 
-  /// Carga los datos de benchmark desde los archivos JSON
-  Future<List<Map<String, dynamic>>> _cargarDatosBenchmark() async {
-    final List<Map<String, dynamic>> allData = [];
-    
-    // Cargar los 3 archivos JSON
-    for (int i = 1; i <= 3; i++) {
-      try {
-        final jsonString = await rootBundle.loadString('assets/t$i.json');
-        final List<dynamic> data = json.decode(jsonString);
-        allData.addAll(data.cast<Map<String, dynamic>>());
-      } catch (e) {
-        debugPrint('Error cargando t$i.json: $e');
-      }
-    }
-    
-    return allData;
-  }
-
   Future<List<ReporteComportamiento>> _prepararDatosPdf() async {
-    final benchmarkData = await _cargarDatosBenchmark();
+    final benchmarkData = await cargarBenchmarkReportes();
     return ReporteBuilder.construir(
       raw: _dimensionesRaw,
       dimensiones: _dimensiones,
@@ -201,18 +185,25 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     );
   }
 
-  /// Callback al presionar "Generar Word"
-  Future<void> _onGenerarReporteWord(List<String> recomendaciones) async {
+  /// Genera y sube el reporte; [formato] es 'WORD', 'PDF' o 'EXCEL' y
+  /// [etiqueta] el nombre que se muestra ('Word', 'PDF', 'Excel').
+  Future<void> _generarReporte(
+    String formato,
+    String etiqueta,
+    List<String> recomendaciones,
+  ) async {
+    final storage = ref.read(storageRepositoryProvider);
     final datos = await _prepararDatosPdf();
     final nombreEmpresa = widget.empresa.nombre;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text('Generando reporte Word...')));
-  await reporte_service.ReporteService.generarYSubirReporte(
-      formato: 'WORD',
+    ).showSnackBar(SnackBar(content: Text('Generando reporte $etiqueta...')));
+    await ReporteService.generarYSubirReporte(
+      formato: formato,
       datos: datos,
       nombreEmpresa: nombreEmpresa,
       recomendaciones: recomendaciones,
+      storage: storage,
       onStatus: (msg) {
         ScaffoldMessenger.of(
           context,
@@ -221,44 +212,16 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     );
   }
 
-  /// Callback al presionar "Generar PDF"
-  Future<void> _onGenerarReportePdf(List<String> recomendaciones) async {
-    final datos = await _prepararDatosPdf();
-    final nombreEmpresa = widget.empresa.nombre;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('Generando reporte PDF...')));
-  await reporte_service.ReporteService.generarYSubirReporte(
-      formato: 'PDF',
-      datos: datos,
-      nombreEmpresa: nombreEmpresa,
-      recomendaciones: recomendaciones,
-      onStatus: (msg) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(msg)));
-      },
-    );
-  }
-
-  /// Callback al presionar "Generar Excel"
-  Future<void> _onGenerarReporteExcel(List<String> recomendaciones) async {
-    final datos = await _prepararDatosPdf();
-    final nombreEmpresa = widget.empresa.nombre;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('Generando reporte Excel...')));
-  await reporte_service.ReporteService.generarYSubirReporte(
-      formato: 'EXCEL',
-      datos: datos,
-      nombreEmpresa: nombreEmpresa,
-      recomendaciones: recomendaciones,
-      onStatus: (msg) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(msg)));
-      },
-    );
+  Future<void> _onReporteSeleccionado(String formato) async {
+    // Los reportes se generan sin recomendaciones.
+    final recomendaciones = <String>[];
+    if (formato == 'word') {
+      await _generarReporte('WORD', 'Word', recomendaciones);
+    } else if (formato == 'pdf') {
+      await _generarReporte('PDF', 'PDF', recomendaciones);
+    } else if (formato == 'excel') {
+      await _generarReporte('EXCEL', 'Excel', recomendaciones);
+    }
   }
 
   @override
@@ -274,7 +237,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       key: _scaffoldKey,
 
       // Drawer izquierdo para chat (80% del ancho)
-      drawer: SizedBox(child: const ChatWidgetDrawer()),
+      drawer: const SizedBox(child: ChatWidgetDrawer()),
 
       // EndDrawer derecho normal (sin envolver en SizedBox)
       endDrawer: const DrawerLensys(),
@@ -303,17 +266,18 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
               child: ListView(
                 padding: const EdgeInsets.symmetric(horizontal: 8.0),
                 children: [
-                  _buildChartContainer(
+                  DashboardChartCard(
+                    color: const Color.fromARGB(255, 218, 221, 221),
+                    title: 'PROGRESO DIMENSION',
                     child: MultiRingChart(
                       puntosObtenidos: _buildMultiringData(),
                       isDetail: false,
                     ),
-                    color: const Color.fromARGB(255, 218, 221, 221),
-                    title: 'PROGRESO DIMENSION',
                   ),
 
-                  _buildChartContainer(
+                  DashboardChartCard(
                     color: const Color.fromARGB(255, 225, 226, 226),
+                    title: 'EVALUACION-PRINCIPIO-ROL',
                     child: ScatterBubbleChart(
                       key: ValueKey(
                         'scatter_${DateTime.now().millisecondsSinceEpoch}',
@@ -321,10 +285,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       data: _buildScatterData(),
                       isDetail: false,
                     ),
-                    title: 'EVALUACION-PRINCIPIO-ROL',
                   ),
 
-                  _buildChartContainer(
+                  DashboardChartCard(
                     color: const Color.fromARGB(255, 225, 226, 226),
                     title: 'EVALUACION COMPORTAMIENTO-ROL',
                     child: GroupedBarChart(
@@ -334,7 +297,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     ),
                   ),
 
-                  _buildChartContainer(
+                  DashboardChartCard(
                     color: const Color.fromARGB(255, 225, 226, 226),
                     title: 'EVALUACION SISTEMAS-ROL',
                     child: HorizontalBarSystemsChart(
@@ -349,173 +312,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
               ),
             ),
           ),
-          Container(
-            width: 56, // ancho normal de sidebar
-            color: const Color.fromARGB(255, 3, 51, 90), // mismo color del AppBar
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const SizedBox(height: 18),
-                Tooltip(
-                  message: 'Ejecutivo',
-                  child: Column(
-                    children: [
-                      Icon(Icons.help_outline, color: Colors.orange, size: 32),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Ejecutivo',
-                        style: TextStyle(
-                          color: Colors.orange,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 11,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 18),
-                Tooltip(
-                  message: 'Gerente',
-                  child: Column(
-                    children: [
-                      Icon(Icons.help_outline, color: Colors.green, size: 32),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Gerente',
-                        style: TextStyle(
-                          color: Colors.green,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 11,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 18),
-                Tooltip(
-                  message: 'Miembro de equipo',
-                  child: Column(
-                    children: [
-                      Icon(Icons.help_outline, color: Colors.blue, size: 32),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Miembro de equipo',
-                        style: TextStyle(
-                          color: Colors.blue,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 11,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 26),
-                // Chat interno
-                IconButton(
-                  icon: const Icon(Icons.chat, color: Colors.white),
-                  onPressed: () => _scaffoldKey.currentState?.openDrawer(),
-                  tooltip: 'Chat Interno',
-                ),
-                // Menú de reportes (PDF, Excel)
-                PopupMenuButton<String>(
-                  icon: const Icon(Icons.file_present, color: Colors.amber),
-                  tooltip: 'Generar Reporte',
-                  itemBuilder:
-                      (context) => [
-                        PopupMenuItem(
-                          value: 'word',
-                          child: Row(
-                            children: [
-                              const Icon(Icons.description, color: Colors.blue),
-                              SizedBox(width: 8),
-                              Text('Reporte Word'),
-                            ],
-                          ),
-                        ),
-                        PopupMenuItem(
-                          value: 'pdf',
-                          child: Row(
-                            children: [
-                              const Icon(
-                                Icons.picture_as_pdf,
-                                color: Colors.red,
-                              ),
-                              SizedBox(width: 8),
-                              Text('Reporte PDF'),
-                            ],
-                          ),
-                        ),
-                        PopupMenuItem(
-                          value: 'excel',
-                          child: Row(
-                            children: [
-                              const Icon(
-                                Icons.table_chart,
-                                color: Colors.green,
-                              ),
-                              SizedBox(width: 8),
-                              Text('Reporte Excel'),
-                            ],
-                          ),
-                        ),
-                      ],
-                  onSelected: (formato) async {
-                    // Eliminado requerimiento de recomendaciones: generar reporte sin ellas
-                    final recomendaciones = <String>[];
-                    if (formato == 'word') {
-                      await _onGenerarReporteWord(recomendaciones);
-                    } else if (formato == 'pdf') {
-                      await _onGenerarReportePdf(recomendaciones);
-                    } else if (formato == 'excel') {
-                      await _onGenerarReporteExcel(recomendaciones);
-                    }
-                  },
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// Cada gráfico está dentro de un contenedor redondeado, con encabezado y margen.
-  Widget _buildChartContainer({
-    required Color color,
-    required String title,
-    required Widget child,
-  }) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: Column(
-        children: [
-          // Encabezado interno (subtítulo) con fondo blanco
-          Container(
-            width: double.infinity,
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-            ),
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-            color: Color(0xFF003056), // mismo color del AppBar
-              ),
-            ),
-          ),
-
-          // Espacio para el gráfico (alto fijo de 420px)
-          Padding(
-            padding: const EdgeInsets.all(12.0),
-            child: SizedBox(height: 440, child: child),
+          DashboardSidebar(
+            onAbrirChat: () => _scaffoldKey.currentState?.openDrawer(),
+            onGenerarReporte: _onReporteSeleccionado,
           ),
         ],
       ),

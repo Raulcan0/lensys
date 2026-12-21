@@ -6,9 +6,11 @@ import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/domain/models/shingo_result_data.dart';
 import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 export 'package:lensys/evaluacion/domain/models/shingo_result_data.dart';
+import 'package:lensys/evaluacion/application/repositorios.dart';
 import 'package:lensys/evaluacion/application/shingo_resultados.dart';
-import 'package:lensys/evaluacion/widgets/shingo_hojas.dart';
-import 'package:lensys/evaluacion/services/shingoservice.dart';
+import 'package:lensys/evaluacion/presentation/widgets/shingo/categoria_shingo_card.dart';
+import 'package:lensys/evaluacion/presentation/screens/hoja_shingo_screen.dart';
+import 'package:lensys/evaluacion/reports/shingo_pdf.dart';
  
 class ShingoCategorias extends ConsumerStatefulWidget {
   final Empresa? empresa;
@@ -168,6 +170,8 @@ class _ShingoCategoriasState extends ConsumerState<ShingoCategorias> {
                 }
 
                 await ReporteShingoService.generarYRegistrarShingoPdf(
+                  shingo: ref.read(shingoRepositoryProvider),
+                  storage: ref.read(storageRepositoryProvider),
                   tabla: _tabla,
                   evaluacionId: evalId ?? 'unknown',
                   empresaId: eid,
@@ -203,72 +207,13 @@ class _ShingoCategoriasState extends ConsumerState<ShingoCategorias> {
                 itemBuilder: (context, index) {
                   final cat = categorias[index];
                   final hoja = _tabla.putIfAbsent(cat, () => ShingoResultData());
-                  return Card(
-                    margin: const EdgeInsets.symmetric(vertical: 10),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Text(cat.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                              ),
-                              Text('Calificación: ${hoja.calificacion}', style: const TextStyle(fontSize: 14)),
-                              IconButton(
-                                icon: const Icon(Icons.edit, color: Colors.blue),
-                                tooltip: 'Editar categoría',
-                                onPressed: () => abrirHoja(cat),
-                              ),
-                            ],
-                          ),
-                          if (hoja.subcategorias.isNotEmpty) ...[
-                            const SizedBox(height: 6),
-                            ...hoja.subcategorias.entries.map((entry) => Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        const SizedBox(width: 24),
-                                        Expanded(
-                                          child: Text(entry.key, style: const TextStyle(fontSize: 15)),
-                                        ),
-                                        Text('Calificación: ${entry.value.calificacion}', style: const TextStyle(fontSize: 14)),
-                                        IconButton(
-                                          icon: const Icon(Icons.edit, color: Colors.blue),
-                                          tooltip: 'Editar subcategoría',
-                                          onPressed: () => abrirHoja(cat, subcategoria: entry.key),
-                                        ),
-                                        IconButton(
-                                          icon: const Icon(Icons.delete, color: Colors.red),
-                                          tooltip: 'Eliminar subcategoría',
-                                          onPressed: () => eliminarSubcategoria(cat, entry.key),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 4),
-                                  ],
-                                )),
-                          ],
-                          Row(
-                            children: [
-                              const Icon(Icons.add, color: Colors.green),
-                              TextButton(
-                                onPressed: () => agregarSubcategoria(cat),
-                                child: const Text('Agregar subcategoría'),
-                              ),
-                              const Spacer(),
-                              IconButton(
-                                icon: const Icon(Icons.delete, color: Colors.red),
-                                tooltip: 'Eliminar categoría',
-                                onPressed: () => eliminarCategoria(cat),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
+                  return CategoriaShingoCard(
+                    categoria: cat,
+                    hoja: hoja,
+                    onEditar: (sub) => abrirHoja(cat, subcategoria: sub),
+                    onAgregarSubcategoria: () => agregarSubcategoria(cat),
+                    onEliminarSubcategoria: (sub) => eliminarSubcategoria(cat, sub),
+                    onEliminarCategoria: () => eliminarCategoria(cat),
                   );
                 },
               ),

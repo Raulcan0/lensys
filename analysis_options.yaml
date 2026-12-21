@@ -1,6 +1,10 @@
+include: package:flutter_lints/flutter.yaml
+
 analyzer:
   errors:
-    use_build_context_synchronously: ignore
+    # Flutter 3.47 marca como obsoleto `package:flutter/material.dart` (se
+    # movió a material_ui) y eso aparece en cada import. El resto de APIs
+    # obsoletas ya se reemplazaron; al migrar a material_ui quitar esta línea.
     deprecated_member_use: ignore
   exclude:
     - build/**
@@ -10,9 +14,9 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
-include: package:flutter_lints/flutter.yaml
 
 linter:
-
   rules:
- 
+    - prefer_const_constructors
+    - prefer_final_locals
+    - avoid_print

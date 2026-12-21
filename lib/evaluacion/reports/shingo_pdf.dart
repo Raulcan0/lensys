@@ -1,5 +1,5 @@
 import 'dart:typed_data';
-import 'package:lensys/evaluacion/screens/shingo_result.dart';
+import 'package:lensys/evaluacion/presentation/screens/shingo_result.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:lensys/evaluacion/data/shingo_repository.dart';
@@ -14,17 +14,19 @@ class ReporteShingoService {
     required String evaluacionId,
     required String empresaId,
     required String empresaNombre,
+    required ShingoRepository shingo,
+    required StorageRepository storage,
   }) async {
     final pdfData = await _generarPdfShingoCompleto(tabla, empresaNombre);
 
-    await ShingoRepository().registrarHojasDeReporte(
+    await shingo.registrarHojasDeReporte(
       tabla: tabla,
       evaluacionId: evaluacionId,
       empresaId: empresaId,
     );
 
     final nombreArchivo = '${empresaNombre.replaceAll(' ', '_')}-reporte_shingo.pdf';
-    await StorageRepository().subirReporteBinario(nombreArchivo, pdfData);
+    await storage.subirReporteBinario(nombreArchivo, pdfData);
   }
 
   static Future<Uint8List> _generarPdfShingoCompleto(Map<String, ShingoResultData> tabla, String empresaNombre) async {
@@ -91,7 +93,7 @@ class ReporteShingoService {
     int totalPaginas, {
     Uint8List? imagenBytes,
   }) {
-    final txtStyle = pw.TextStyle(fontSize: 8.7);
+    final txtStyle = const pw.TextStyle(fontSize: 8.7);
     final headerStyle = pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold);
 
     return pw.Column(
@@ -102,7 +104,7 @@ class ReporteShingoService {
           children: [
             pw.Text('Calidad', style: headerStyle),
             pw.Text(empresaNombre, style: pw.TextStyle(fontSize: 9.5, fontWeight: pw.FontWeight.bold, color: PdfColors.blueGrey800)),
-            pw.Text('p. $pagina de $totalPaginas', style: pw.TextStyle(fontSize: 8.5)),
+            pw.Text('p. $pagina de $totalPaginas', style: const pw.TextStyle(fontSize: 8.5)),
           ],
         ),
         pw.SizedBox(height: 3),

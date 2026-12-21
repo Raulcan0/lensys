@@ -8,11 +8,11 @@ import 'package:lensys/evaluacion/application/tabla_datos.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/domain/scoring_service.dart';
 import 'package:lensys/evaluacion/application/text_size_provider.dart';
-import 'package:lensys/evaluacion/screens/dashboard_screen.dart';
-import 'package:lensys/evaluacion/screens/detalles_evaluacion.dart';
-import 'package:lensys/evaluacion/screens/empresas_screen.dart';
-import 'package:lensys/evaluacion/screens/historial_screen.dart';
-import 'package:lensys/evaluacion/screens/tablas_screen.dart';
+import 'package:lensys/evaluacion/presentation/screens/dashboard_screen.dart';
+import 'package:lensys/evaluacion/presentation/screens/detalles_evaluacion.dart';
+import 'package:lensys/evaluacion/presentation/screens/empresas_screen.dart';
+import 'package:lensys/evaluacion/presentation/screens/historial_screen.dart';
+import 'package:lensys/evaluacion/presentation/screens/tablas_screen.dart';
 import 'package:lensys/auth/loader.dart';
 
 /// 🧭 Drawer lateral Lensys

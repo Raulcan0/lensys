@@ -8,35 +8,35 @@ class IcoButtonMenuReportes extends StatelessWidget {
     @override
     Widget build(BuildContext context) {
         return PopupMenuButton<String>(
-            icon: Icon(Icons.insert_drive_file, size: 32),
+            icon: const Icon(Icons.insert_drive_file, size: 32),
             tooltip: 'SELECCIONA EL FORMATO DEL REPORTE',
             onSelected: onSelected,
             itemBuilder: (context) => [
-                PopupMenuItem(
+                const PopupMenuItem(
                     value: 'Reporte en formato WORD',
-                    child: Row(
+                    child:  Row(
                         children: [
-                            Icon(Icons.description, color: Colors.blue),
-                            SizedBox(width: 8),
-                            Text('Word'),
+                             Icon(Icons.description, color: Colors.blue),
+                             SizedBox(width: 8),
+                             Text('Word'),
                         ],
                     ),
                 ),
-                PopupMenuItem(
+                const PopupMenuItem(
                     value: 'Reporte en formato PDF',
-                    child: Row(
+                    child:  Row(
                         children: [
-                            Icon(Icons.picture_as_pdf, color: Colors.red),
-                            SizedBox(width: 8),
-                            Text('PDF'),
+                             Icon(Icons.picture_as_pdf, color: Colors.red),
+                             SizedBox(width: 8),
+                             Text('PDF'),
                         ],
                     ),
                 ),
-                PopupMenuItem(
+                const PopupMenuItem(
                     value: 'Reporte en formato EXCEL',
-                    child: Row(
+                    child:  Row(
                         children: [
-                            Icon(Icons.table_chart, color: Colors.green),
+                             Icon(Icons.table_chart, color: Colors.green),
                             SizedBox(width: 8),
                             Text('Excel'),
                         ],

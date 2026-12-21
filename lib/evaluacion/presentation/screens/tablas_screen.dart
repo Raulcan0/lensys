@@ -1,15 +1,14 @@
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
-import 'package:lensys/evaluacion/screens/dashboard_screen.dart';
-import 'package:lensys/evaluacion/screens/detalles_evaluacion.dart';
+import 'package:lensys/evaluacion/presentation/screens/dashboard_screen.dart';
+import 'package:lensys/evaluacion/presentation/screens/detalles_evaluacion.dart';
 import 'package:lensys/evaluacion/application/tabla_datos.dart';
-import 'package:lensys/evaluacion/domain/nivel.dart';
 import 'package:lensys/evaluacion/domain/scoring_service.dart';
 import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/domain/texto.dart';
-import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
+import 'package:lensys/evaluacion/presentation/widgets/drawer_lensys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter/gestures.dart';
+import 'package:lensys/evaluacion/presentation/widgets/tablas/tabla_resultados_dimension.dart';
 
 final ScrollController _verticalController = ScrollController();
 final ScrollController _horizontalController = ScrollController();
@@ -93,6 +92,7 @@ class _TablasDimensionScreenState extends ConsumerState<TablasDimensionScreen>
                     .read(tablaDatosProvider.notifier)
                     .sincronizarEmpresa(widget.empresaId);
                 if (mounted) {
+                  // ignore: use_build_context_synchronously
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content: Text('Datos sincronizados con éxito'),
@@ -170,120 +170,15 @@ class _TablasDimensionScreenState extends ConsumerState<TablasDimensionScreen>
                           child: Text('No hay datos para mostrar'),
                         );
                       }
-                      return _buildDataTable(filas);
+                      return TablaResultadosDimension(
+                        filas: filas,
+                        verticalController: _verticalController,
+                        horizontalController: _horizontalController,
+                      );
                     }).toList(),
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildDataTable(List<Map<String, dynamic>> filas) {
-    return ScrollConfiguration(
-      behavior: const ScrollBehavior().copyWith(
-        scrollbars: true,
-        dragDevices: {
-          PointerDeviceKind.touch,
-          PointerDeviceKind.mouse,
-          PointerDeviceKind.stylus,
-          PointerDeviceKind.unknown,
-        },
-      ),
-      child: Scrollbar(
-        thumbVisibility: true,
-        controller: _verticalController,
-        child: SingleChildScrollView(
-          controller: _verticalController,
-          scrollDirection: Axis.vertical,
-          child: Scrollbar(
-            thumbVisibility: true,
-            controller: _horizontalController,
-            notificationPredicate: (_) => true,
-            child: SingleChildScrollView(
-              controller: _horizontalController,
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.all(8),
-              child: DataTable(
-                columnSpacing: 36,
-                headingRowColor: WidgetStateProperty.resolveWith(
-                  (_) => const Color(0xFF003056),
-                ),
-                dataRowColor: WidgetStateProperty.all(Colors.grey.shade200),
-                border: TableBorder.all(color: const Color(0xFF003056)),
-                columns: const [
-                  DataColumn(
-                    label: Text(
-                      'Principio',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                  DataColumn(
-                    label: Text(
-                      'Comportamiento',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                  DataColumn(
-                    label: Text(
-                      'Ejecutivo',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                  DataColumn(
-                    label: Text(
-                      'Gerente',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                  DataColumn(
-                    label: Text(
-                      'Miembro',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                  DataColumn(
-                    label: Text(
-                      'Ejecutivo Sistemas',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                  DataColumn(
-                    label: Text(
-                      'Gerente Sistemas',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                  DataColumn(
-                    label: Text(
-                      'Miembro Sistemas',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                  DataColumn(
-                    label: Text(
-                      'Ejecutivo observaciones',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                  DataColumn(
-                    label: Text(
-                      'Gerente observaciones',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                  DataColumn(
-                    label: Text(
-                      'Miembro observaciones',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                ],
-                rows: _buildRowsPrincipioPromedio(filas),
-              ),
-            ),
-          ),
         ),
       ),
     );
@@ -313,28 +208,5 @@ class _TablasDimensionScreenState extends ConsumerState<TablasDimensionScreen>
             ),
       ),
     );
-  }
-
-  List<DataRow> _buildRowsPrincipioPromedio(List<Map<String, dynamic>> filas) {
-    final niveles = [for (final n in Nivel.values) n.etiqueta];
-    const estilo = TextStyle(color: Color(0xFF003056));
-    return [
-      for (final fila in ScoringService.resumenPorComportamiento(filas))
-        DataRow(
-          cells: [
-            DataCell(Text(fila.principio, style: estilo)),
-            DataCell(Text(fila.comportamiento, style: estilo)),
-            ...niveles.map(
-              (n) => DataCell(Text(fila.textoPromedio(n), style: estilo)),
-            ),
-            ...niveles.map(
-              (n) => DataCell(Text(fila.textoSistemas(n), style: estilo)),
-            ),
-            ...niveles.map(
-              (n) => DataCell(Text(fila.textoObservaciones(n), style: estilo)),
-            ),
-          ],
-        ),
-    ];
   }
 }

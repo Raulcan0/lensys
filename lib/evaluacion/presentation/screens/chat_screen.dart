@@ -3,7 +3,7 @@
 import 'dart:async';
 import 'package:lensys/evaluacion/application/repositorios.dart';
 import 'package:lensys/evaluacion/data/chat_repository.dart';
-import 'package:lensys/evaluacion/services/notification_service.dart';
+import 'package:lensys/evaluacion/data/notification_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lensys/evaluacion/domain/models/message.dart';

@@ -6,12 +6,14 @@ import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/domain/texto.dart';
 import 'package:lensys/evaluacion/application/repositorios.dart';
 import 'package:lensys/evaluacion/application/tabla_datos.dart';
-import 'package:lensys/evaluacion/widgets/sistemas_asociados.dart';
-import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
+import 'package:lensys/evaluacion/presentation/screens/sistemas_asociados_screen.dart';
+import 'package:lensys/evaluacion/presentation/widgets/drawer_lensys.dart';
 import 'package:lensys/evaluacion/application/text_size_provider.dart';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
+import 'package:lensys/evaluacion/presentation/widgets/comportamiento/boton_evaluacion.dart';
+import 'package:lensys/evaluacion/presentation/widgets/comportamiento/lentes_rol.dart';
+import 'package:lensys/evaluacion/presentation/widgets/comportamiento/sistemas_seleccionados.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:uuid/uuid.dart';
@@ -227,219 +229,6 @@ class _ComportamientoEvaluacionScreenState
   }
 
   // ---------- UI de lentes ----------
-  Semantics _buildLentesDataTable() {
-    final textSize = ref.watch(textSizeProvider);
-    final double scaleFactor = (textSize / 13.0).clamp(0.9, 1.0);
-
-    DataCell wrapText(String text) => DataCell(
-      ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: 280 * scaleFactor),
-        child: Text(
-          text,
-          softWrap: true,
-          maxLines: 7,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontSize: 13 * scaleFactor),
-        ),
-      ),
-    );
-
-    return Semantics(
-      label: 'Tabla de niveles de madurez por rol',
-      child: SingleChildScrollView(
-        scrollDirection: Axis.vertical,
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: DataTable(
-            columnSpacing: 10.0 * scaleFactor,
-            dataRowMinHeight: 05 * scaleFactor,
-            dataRowMaxHeight: 160 * scaleFactor,
-            headingRowHeight: 38 * scaleFactor,
-            headingTextStyle: TextStyle(
-              fontSize: 12 * scaleFactor,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF003056),
-            ),
-            dataTextStyle: TextStyle(
-              fontSize: 12 * scaleFactor,
-              color: Colors.black87,
-            ),
-            columns: const [
-              DataColumn(label: Text('Lentes / Rol')),
-              DataColumn(
-                label: Text('Nivel 1\n0–20%', textAlign: TextAlign.center),
-              ),
-              DataColumn(
-                label: Text('Nivel 2\n21–40%', textAlign: TextAlign.center),
-              ),
-              DataColumn(
-                label: Text('Nivel 3\n41–60%', textAlign: TextAlign.center),
-              ),
-              DataColumn(
-                label: Text('Nivel 4\n61–80%', textAlign: TextAlign.center),
-              ),
-              DataColumn(
-                label: Text('Nivel 5\n81–100%', textAlign: TextAlign.center),
-              ),
-            ],
-            rows: [
-              DataRow(
-                cells: [
-                  const DataCell(Text('Ejecutivos')),
-                  wrapText(
-                    'Los ejecutivos se centran principalmente en la lucha contra incendios y en gran parte están ausentes de los esfuerzos de mejora.',
-                  ),
-                  wrapText(
-                    'Los ejecutivos son conscientes de las iniciativas de otros para mejorar, pero en gran parte no están involucrados.',
-                  ),
-                  wrapText(
-                    'Los ejecutivos establecen la dirección para la mejora y respaldan los esfuerzos de los demás.',
-                  ),
-                  wrapText(
-                    'Los ejecutivos participan en los esfuerzos de mejora y respaldan el alineamiento de los principios de excelencia operacional con los sistemas.',
-                  ),
-                  wrapText(
-                    'Los ejecutivos se centran en garantizar que los principios de excelencia operativa se arraiguen profundamente en la cultura y se evalúen regularmente para mejorar.',
-                  ),
-                ],
-              ),
-              DataRow(
-                cells: [
-                  const DataCell(Text('Gerentes')),
-                  wrapText(
-                    'Los gerentes están orientados a obtener resultados "a toda costa".',
-                  ),
-                  wrapText(
-                    'Los gerentes generalmente buscan especialistas para crear mejoras a través de la orientación del proyecto.',
-                  ),
-                  wrapText(
-                    'Los gerentes participan en el desarrollo de sistemas y ayudan a otros a usar herramientas de manera efectiva.',
-                  ),
-                  wrapText(
-                    'Los gerentes se enfocan en conductas de manejo a través del diseño de sistemas.',
-                  ),
-                  wrapText(
-                    'Los gerentes están "principalmente enfocados" en la mejora continua de los sistemas para impulsar un comportamiento más alineado con los principios de excelencia operativa.',
-                  ),
-                ],
-              ),
-              DataRow(
-                cells: [
-                  const DataCell(Text('Miembros del equipo')),
-                  wrapText(
-                    'Los miembros del equipo se enfocan en hacer su trabajo y son tratados en gran medida como un gasto.',
-                  ),
-                  wrapText(
-                    'A veces se solicita a los asociados que participen en un equipo de mejora usualmente dirigido por alguien externo a su equipo de trabajo natural.',
-                  ),
-                  wrapText(
-                    'Están capacitados y participan en proyectos de mejora.',
-                  ),
-                  wrapText(
-                    'Están involucrados todos los días en el uso de herramientas para la mejora continua en sus propias áreas de responsabilidad.',
-                  ),
-                  wrapText(
-                    'Entienden los principios "el por qué" detrás de las herramientas y son líderes para mejorar sus propios sistemas y ayudar a otros.',
-                  ),
-                ],
-              ),
-              DataRow(
-                cells: [
-                  const DataCell(Text('Frecuencia')),
-                  wrapText('Infrecuente • Raro'),
-                  wrapText('Basado en eventos • Irregular'),
-                  wrapText('Frecuente • Común'),
-                  wrapText('Consistente • Predominante'),
-                  wrapText('Constante • Uniforme'),
-                ],
-              ),
-              DataRow(
-                cells: [
-                  const DataCell(Text('Duración')),
-                  wrapText('Iniciado • Subdesarrollado'),
-                  wrapText('Experimental • Formativo'),
-                  wrapText('Repetible • Previsible'),
-                  wrapText('Establecido • Estable'),
-                  wrapText('Culturalmente Arraigado • Maduro'),
-                ],
-              ),
-              DataRow(
-                cells: [
-                  const DataCell(Text('Intensidad')),
-                  wrapText('Apático • Indiferente'),
-                  wrapText('Aparente • Compromiso Individual'),
-                  wrapText('Moderado • Compromiso Local'),
-                  wrapText('Persistente • Amplio Compromiso'),
-                  wrapText('Tenaz • Compromiso Total'),
-                ],
-              ),
-              DataRow(
-                cells: [
-                  const DataCell(Text('Alcance')),
-                  wrapText('Aislado • Punto de Solución'),
-                  wrapText('Silos • Flujo de Valor Interno'),
-                  wrapText(
-                    'Predominantemente Operaciones • Flujo de Valor Funcional',
-                  ),
-                  wrapText(
-                    'Múltiples Procesos de Negocios • Flujo de Valor Integrado',
-                  ),
-                  wrapText('En Toda la Empresa • Flujo de Valor Extendido'),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _mostrarLentesRolDialog() {
-    showDialog<void>(
-      context: context,
-      barrierDismissible: true,
-      builder:
-          (_) => AlertDialog(
-            insetPadding: const EdgeInsets.symmetric(
-              horizontal: 150,
-              vertical: 130,
-            ),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-            backgroundColor: Colors.white,
-            content: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: MediaQuery.of(context).size.width * 0.90,
-                maxHeight: MediaQuery.of(context).size.height * 0.85,
-              ),
-              child: ScrollConfiguration(
-                behavior: MaterialScrollBehavior().copyWith(
-                  dragDevices: {
-                    PointerDeviceKind.touch,
-                    PointerDeviceKind.mouse,
-                    PointerDeviceKind.trackpad,
-                  },
-                ),
-                child: SingleChildScrollView(
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: _buildLentesDataTable(),
-                  ),
-                ),
-              ),
-            ),
-            actionsAlignment: MainAxisAlignment.end,
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: const Text('Cerrar'),
-              ),
-            ],
-          ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final textSize = ref.watch(textSizeProvider);
@@ -493,35 +282,20 @@ class _ComportamientoEvaluacionScreenState
             Row(
               children: [
                 Expanded(
-                  child: ElevatedButton.icon(
-                    icon: const Icon(Icons.help_outline),
-                    label: Text(
-                      'Guía',
-                      style: TextStyle(fontSize: 14 * scaleFactor),
-                    ),
+                  child: BotonEvaluacion(
+                    icono: Icons.help_outline,
+                    texto: 'Guía',
+                    scaleFactor: scaleFactor,
                     onPressed:
                         () => _showAlert('Guía', widget.principio.preguntas),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF003056),
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8.0),
-                      ),
-                      padding: EdgeInsets.symmetric(
-                        vertical: 12 * scaleFactor,
-                        horizontal: 16 * scaleFactor,
-                      ),
-                    ),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: ElevatedButton.icon(
-                    icon: const Icon(Icons.settings),
-                    label: Text(
-                      'Sistemas asociados',
-                      style: TextStyle(fontSize: 14 * scaleFactor),
-                    ),
+                  child: BotonEvaluacion(
+                    icono: Icons.settings,
+                    texto: 'Sistemas asociados',
+                    scaleFactor: scaleFactor,
                     onPressed:
                         isSaving
                             ? null
@@ -548,17 +322,6 @@ class _ComportamientoEvaluacionScreenState
                                 await _saveSelectedSystems(seleccion);
                               }
                             },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF003056),
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8.0),
-                      ),
-                      padding: EdgeInsets.symmetric(
-                        vertical: 12 * scaleFactor,
-                        horizontal: 16 * scaleFactor,
-                      ),
-                    ),
                   ),
                 ),
               ],
@@ -593,24 +356,11 @@ class _ComportamientoEvaluacionScreenState
             Text(desc, style: TextStyle(fontSize: 14 * scaleFactor)),
             const SizedBox(height: 16),
 
-            ElevatedButton.icon(
-              icon: const Icon(Icons.remove_red_eye),
-              label: Text(
-                'Ver lentes de madurez',
-                style: TextStyle(fontSize: 14 * scaleFactor),
-              ),
-              onPressed: _mostrarLentesRolDialog,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF003056),
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                padding: EdgeInsets.symmetric(
-                  vertical: 12 * scaleFactor,
-                  horizontal: 16 * scaleFactor,
-                ),
-              ),
+            BotonEvaluacion(
+              icono: Icons.remove_red_eye,
+              texto: 'Ver lentes de madurez',
+              scaleFactor: scaleFactor,
+              onPressed: () => mostrarLentesRolDialog(context),
             ),
 
             // Sugeridos por comportamiento
@@ -658,37 +408,15 @@ class _ComportamientoEvaluacionScreenState
               ],
             ),
 
-            if (sistemasSeleccionados.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              Text(
-                'Sistemas Asociados:',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14 * scaleFactor,
-                ),
+            if (sistemasSeleccionados.isNotEmpty)
+              SistemasSeleccionados(
+                sistemas: sistemasSeleccionados,
+                scaleFactor: scaleFactor,
+                onQuitar:
+                    (s) => _saveSelectedSystems(
+                      List<String>.from(sistemasSeleccionados)..remove(s),
+                    ),
               ),
-              const SizedBox(height: 4),
-              Wrap(
-                spacing: 8.0,
-                runSpacing: 4.0,
-                children:
-                    sistemasSeleccionados
-                        .map(
-                          (s) => Chip(
-                            label: Text(
-                              s,
-                              style: TextStyle(fontSize: 12 * scaleFactor),
-                            ),
-                            onDeleted:
-                                () => _saveSelectedSystems(
-                                  List<String>.from(sistemasSeleccionados)
-                                    ..remove(s),
-                                ),
-                          ),
-                        )
-                        .toList(),
-              ),
-            ],
 
             const SizedBox(height: 24),
             Center(

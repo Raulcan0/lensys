@@ -1,7 +1,7 @@
 import 'dart:io';
-import 'package:lensys/evaluacion/services/pdf.dart' as pdf;
-import 'package:lensys/evaluacion/services/word.dart' as word;
-import 'package:lensys/evaluacion/services/excel.dart';
+import 'package:lensys/evaluacion/reports/pdf.dart' as pdf;
+import 'package:lensys/evaluacion/reports/word.dart' as word;
+import 'package:lensys/evaluacion/reports/excel.dart';
 
 import 'package:path_provider/path_provider.dart';
 import 'package:open_filex/open_filex.dart';
@@ -15,6 +15,7 @@ class ReporteService {
     required String nombreEmpresa,
     List<String>? recomendaciones,
     required Function(String mensaje) onStatus,
+    required StorageRepository storage,
   }) async {
     final directory = await getApplicationDocumentsDirectory();
     final nombreEmpresaSan = nombreEmpresa.replaceAll(' ', '_');
@@ -68,7 +69,7 @@ class ReporteService {
 
       // 📤 Subir archivo a Supabase
       try {
-        final publicUrl = await StorageRepository().reemplazarReporte(
+        final publicUrl = await storage.reemplazarReporte(
           fileName,
           file,
         );

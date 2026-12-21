@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lensys/auth/login.dart';
 import 'package:lensys/auth/register.dart';
-import 'package:lensys/evaluacion/utils/release.dart';
-import 'package:lensys/evaluacion/widgets/actualizaciones.dart';
+import 'package:lensys/evaluacion/application/release.dart';
+import 'package:lensys/evaluacion/presentation/widgets/actualizaciones.dart';
 
 const String kAppId = 'lensys';
 const int kCurrentBuild = 47;

@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lensys/evaluacion/application/shingo_resultados.dart';
 import 'package:lensys/evaluacion/domain/models/shingo_result_data.dart';
-import 'package:lensys/evaluacion/widgets/menu_reportes.dart';
+import 'package:lensys/evaluacion/presentation/widgets/menu_reportes.dart';
 
 class HojaShingoWidget extends ConsumerStatefulWidget {
   final String titulo;
@@ -154,8 +154,10 @@ class _HojaShingoWidgetState extends ConsumerState<HojaShingoWidget> {
               // Proteger el uso de context después de operaciones asíncronas
               if (!mounted) return;
               // Devolver la hoja actualizada al llamador para que pueda refrescar su estado
+              // ignore: use_build_context_synchronously
               Navigator.of(context).pop(widget.data);
               if (mounted) {
+                // ignore: use_build_context_synchronously
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text('Hoja guardada y calificación actualizada')),
                 );

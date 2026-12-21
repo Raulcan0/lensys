@@ -11,8 +11,8 @@ import 'package:lensys/auth/register.dart';
 import 'package:lensys/evaluacion/application/text_size_provider.dart';
 import 'package:lensys/evaluacion/application/theme_provider.dart';
 import 'package:lensys/evaluacion/data/evaluacion_cache_repository.dart';
-import 'package:lensys/evaluacion/utils/release.dart';
-import 'package:lensys/evaluacion/widgets/actualizaciones.dart';
+import 'package:lensys/evaluacion/application/release.dart';
+import 'package:lensys/evaluacion/presentation/widgets/actualizaciones.dart';
 import 'package:lensys/home.dart';
 import 'package:lensys/custom/configurations.dart';
 

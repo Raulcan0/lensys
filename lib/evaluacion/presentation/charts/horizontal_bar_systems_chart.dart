@@ -3,40 +3,6 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'dart:math';
 
-class SistemasRolScreen extends StatelessWidget {
-  final Map<String, Map<String, double>> data;
-  final double minY;
-  final double maxY;
-
-  const SistemasRolScreen({
-    super.key,
-    required this.data,
-    this.minY = 0.0,
-    this.maxY = 5.0,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('EVALUACION SISTEMAS-ROL'),
-        centerTitle: true,
-      ),
-      body: Column(
-        children: [
-          Expanded(
-            child: HorizontalBarSystemsChart(
-              data: data,
-              minY: minY,
-              maxY: maxY,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class HorizontalBarSystemsChart extends StatelessWidget {
   final Map<String, Map<String, double>> data;
   final double minY;
@@ -134,7 +100,7 @@ class HorizontalBarSystemsChart extends StatelessWidget {
                           getTitlesWidget: (_, _) => const SizedBox.shrink(),
                         ),
                       ),
-                      rightTitles: AxisTitles(),
+                      rightTitles: const AxisTitles(),
                       bottomTitles: AxisTitles(
                         sideTitles: SideTitles(
                           showTitles: true,
@@ -214,7 +180,7 @@ class HorizontalBarSystemsChart extends StatelessWidget {
 
     final buffer = StringBuffer();
     final maxLines = 3;
-    int wordsPerLine = (parts.length / maxLines).ceil();
+    final int wordsPerLine = (parts.length / maxLines).ceil();
     for (int i = 0; i < parts.length; i++) {
       buffer.write(parts[i]);
       if ((i + 1) % wordsPerLine == 0 && i != parts.length - 1) {

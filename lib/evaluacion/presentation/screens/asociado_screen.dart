@@ -7,9 +7,9 @@ import 'package:uuid/uuid.dart';
 import 'package:lensys/evaluacion/domain/models/asociado.dart';
 import 'package:lensys/evaluacion/domain/nivel.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
-import 'package:lensys/evaluacion/screens/principios_screen.dart';
-import 'package:lensys/evaluacion/widgets/drawer_lensys.dart';
-import 'package:lensys/evaluacion/widgets/chat_screen.dart';
+import 'package:lensys/evaluacion/presentation/screens/principios_screen.dart';
+import 'package:lensys/evaluacion/presentation/widgets/drawer_lensys.dart';
+import 'package:lensys/evaluacion/presentation/screens/chat_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AsociadoScreen extends ConsumerStatefulWidget {
@@ -341,7 +341,7 @@ class _AsociadoScreenState extends ConsumerState<AsociadoScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       key: _scaffoldKeyAsociado,
-      drawer: SizedBox(width: 300, child: const ChatWidgetDrawer()),
+      drawer: const SizedBox(width: 300, child: ChatWidgetDrawer()),
       appBar: AppBar(
         backgroundColor: const Color(0xFF003056),
         centerTitle: true,

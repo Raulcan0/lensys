@@ -4,7 +4,7 @@ import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/domain/models/principio_json.dart';
 import 'package:lensys/evaluacion/domain/nivel.dart';
 import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
-import 'package:lensys/evaluacion/screens/tablas_screen.dart'
+import 'package:lensys/evaluacion/presentation/screens/tablas_screen.dart'
     as tablas_screen;
 import 'package:lensys/evaluacion/services/json_service.dart';
 import 'package:lensys/evaluacion/application/repositorios.dart';
@@ -12,7 +12,7 @@ import 'package:lensys/evaluacion/data/calificacion_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:lensys/evaluacion/screens/comportamiento_evaluacion_screen.dart';
+import 'package:lensys/evaluacion/presentation/screens/comportamiento_evaluacion_screen.dart';
 
 class PrincipiosScreen extends ConsumerStatefulWidget {
   final Empresa empresa;
@@ -126,7 +126,7 @@ class _PrincipiosScreenState extends ConsumerState<PrincipiosScreen> {
           IconButton(
             icon: const Icon(Icons.assessment, color: Colors.white),
             onPressed: () {
-              String nombreDimensionInternaActual =
+              final String nombreDimensionInternaActual =
                   ShingoCatalogo.claveRutaPorId(widget.dimensionId);
               Navigator.push(
                 context,

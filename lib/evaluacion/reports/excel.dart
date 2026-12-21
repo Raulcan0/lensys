@@ -1,5 +1,5 @@
 import 'dart:typed_data';
-import 'package:lensys/evaluacion/services/pdf.dart'; // ReporteComportamiento, NivelEvaluacion
+import 'package:lensys/evaluacion/reports/pdf.dart'; // ReporteComportamiento, NivelEvaluacion
 import 'package:excel/excel.dart';
 
 class ReporteExcelService {
