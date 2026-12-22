@@ -12,12 +12,14 @@ class GroupedBarChart extends StatelessWidget {
   const GroupedBarChart({
     super.key,
     required this.data,
+    this.labels = ShingoCatalogo.comportamientos,
     required this.minY,
     required this.maxY,
     this.isDetail = false,
   });
 
-  static const labels = ShingoCatalogo.comportamientos;
+  /// Comportamientos del eje X, en orden (los del modelo de la empresa).
+  final List<String> labels;
 
   String _wrapLabel(String label) {
     if (label.contains(' ')) {
@@ -112,7 +114,7 @@ class GroupedBarChart extends StatelessWidget {
                         }),
                         titlesData: FlTitlesData(
                           topTitles: const AxisTitles(
-                            sideTitles:  SideTitles(showTitles: false),
+                            sideTitles: SideTitles(showTitles: false),
                           ),
                           bottomTitles: AxisTitles(
                             sideTitles: SideTitles(
@@ -126,7 +128,6 @@ class GroupedBarChart extends StatelessWidget {
                                 final label = _wrapLabel(labels[index]);
 
                                 return SideTitleWidget(
-                              
                                   space: 6,
                                   meta: meta,
                                   child: SizedBox(

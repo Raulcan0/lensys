@@ -43,10 +43,14 @@ class _ChatWidgetDrawerState extends ConsumerState<ChatWidgetDrawer> {
 
   Future<void> _tomarYSubirFoto() async {
     final picker = ImagePicker();
-    final XFile? foto = await picker.pickImage(source: ImageSource.camera, imageQuality: 70);
+    final XFile? foto = await picker.pickImage(
+      source: ImageSource.camera,
+      imageQuality: 70,
+    );
     if (foto != null) {
       final file = File(foto.path);
-      final fileName = 'chat_${DateTime.now().millisecondsSinceEpoch}_$_myUserId.jpg';
+      final fileName =
+          'chat_${DateTime.now().millisecondsSinceEpoch}_$_myUserId.jpg';
       // Mostrar feedback de carga
       showDialog(
         context: context,
@@ -79,7 +83,8 @@ class _ChatWidgetDrawerState extends ConsumerState<ChatWidgetDrawer> {
 
   @override
   Widget build(BuildContext context) {
-    final drawerWidth = MediaQuery.of(context).size.width.clamp(280, 380).toDouble();
+    final drawerWidth =
+        MediaQuery.of(context).size.width.clamp(280, 380).toDouble();
 
     return Drawer(
       width: drawerWidth,
@@ -111,22 +116,27 @@ class _ChatWidgetDrawerState extends ConsumerState<ChatWidgetDrawer> {
             child: StreamBuilder<List<Message>>(
               stream: _chatService.messageStream() as Stream<List<Message>>?,
               builder: (context, snapshot) {
-                if (snapshot.hasError) return Center(child: Text('Error: [${snapshot.error}'));
-                if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
+                if (snapshot.hasError) {
+                  return Center(child: Text('Error: [${snapshot.error}'));
+                }
+                if (!snapshot.hasData) {
+                  return const Center(child: CircularProgressIndicator());
+                }
 
                 final messages = snapshot.data!;
-                final latestMessage = messages.isNotEmpty ? messages.last : null;
+                final latestMessage =
+                    messages.isNotEmpty ? messages.last : null;
 
                 // Notificación solo si el último mensaje es de otro usuario y es nuevo
                 if (_previousMessages.length < messages.length &&
                     latestMessage != null &&
                     latestMessage.userId != _myUserId) {
                   NotificationService.showInstantNotification(
-  id: 1,
-  title: "Evaluación completada",
-  body: "Has terminado de evaluar a Juan Pérez",
-  payload: "evaluacion_completa_juan",
-);
+                    id: 1,
+                    title: "Evaluación completada",
+                    body: "Has terminado de evaluar a Juan Pérez",
+                    payload: "evaluacion_completa_juan",
+                  );
                 }
                 _previousMessages = List.from(messages);
 
@@ -141,11 +151,14 @@ class _ChatWidgetDrawerState extends ConsumerState<ChatWidgetDrawer> {
                     final isImage = msg.content.startsWith('http');
 
                     return Align(
-                      alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
+                      alignment:
+                          isMe ? Alignment.centerRight : Alignment.centerLeft,
                       child: Container(
                         margin: const EdgeInsets.symmetric(vertical: 3),
                         padding: const EdgeInsets.all(10),
-                        constraints: BoxConstraints(maxWidth: drawerWidth * 0.75),
+                        constraints: BoxConstraints(
+                          maxWidth: drawerWidth * 0.75,
+                        ),
                         decoration: BoxDecoration(
                           color: isMe ? chatColor : receivedColor,
                           borderRadius: BorderRadius.circular(12),
@@ -155,26 +168,31 @@ class _ChatWidgetDrawerState extends ConsumerState<ChatWidgetDrawer> {
                           children: [
                             isImage
                                 ? ClipRRect(
-                                        borderRadius: BorderRadius.circular(8),
-                                        child: Image.network(
-                                          msg.content,
-                                          fit: BoxFit.cover,
-                                          width: drawerWidth * 0.65,
-                                          errorBuilder: (context, error, stackTrace) => Container(
-                                            width: drawerWidth * 0.65,
-                                            height: drawerWidth * 0.65 * 0.6,
-                                            color: Colors.grey[200],
-                                            child: const Icon(Icons.broken_image, color: Colors.black45),
-                                          ),
-                                        ),
-                                      )
-                                : Text(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Image.network(
                                     msg.content,
-                                    style: TextStyle(
-                                      fontSize: 13,
-                                      color: isMe ? Colors.white : Colors.black87,
-                                    ),
+                                    fit: BoxFit.cover,
+                                    width: drawerWidth * 0.65,
+                                    errorBuilder:
+                                        (context, error, stackTrace) =>
+                                            Container(
+                                              width: drawerWidth * 0.65,
+                                              height: drawerWidth * 0.65 * 0.6,
+                                              color: Colors.grey[200],
+                                              child: const Icon(
+                                                Icons.broken_image,
+                                                color: Colors.black45,
+                                              ),
+                                            ),
                                   ),
+                                )
+                                : Text(
+                                  msg.content,
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: isMe ? Colors.white : Colors.black87,
+                                  ),
+                                ),
                             const SizedBox(height: 2),
                             Text(
                               DateFormat('HH:mm').format(
@@ -219,14 +237,19 @@ class _ChatWidgetDrawerState extends ConsumerState<ChatWidgetDrawer> {
                       filled: true,
                       fillColor: Colors.grey.shade100,
                       isDense: true,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
                     ),
                     onSubmitted: (text) async {
                       final trimmed = text.trim();
                       if (trimmed.isNotEmpty) {
                         await _chatService.sendMessage(_myUserId, trimmed);
                         _textController.clear();
-                        WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
+                        WidgetsBinding.instance.addPostFrameCallback(
+                          (_) => _scrollToBottom(),
+                        );
                       }
                     },
                   ),
@@ -238,7 +261,9 @@ class _ChatWidgetDrawerState extends ConsumerState<ChatWidgetDrawer> {
                     if (text.isNotEmpty) {
                       await _chatService.sendMessage(_myUserId, text);
                       _textController.clear();
-                      WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
+                      WidgetsBinding.instance.addPostFrameCallback(
+                        (_) => _scrollToBottom(),
+                      );
                     }
                   },
                 ),

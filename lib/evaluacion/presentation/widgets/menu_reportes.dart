@@ -1,48 +1,49 @@
 import 'package:flutter/material.dart';
 
 class IcoButtonMenuReportes extends StatelessWidget {
-    final void Function(String formato) onSelected;
+  final void Function(String formato) onSelected;
 
-    const IcoButtonMenuReportes({super.key, required this.onSelected});
+  const IcoButtonMenuReportes({super.key, required this.onSelected});
 
-    @override
-    Widget build(BuildContext context) {
-        return PopupMenuButton<String>(
-            icon: const Icon(Icons.insert_drive_file, size: 32),
-            tooltip: 'SELECCIONA EL FORMATO DEL REPORTE',
-            onSelected: onSelected,
-            itemBuilder: (context) => [
-                const PopupMenuItem(
-                    value: 'Reporte en formato WORD',
-                    child:  Row(
-                        children: [
-                             Icon(Icons.description, color: Colors.blue),
-                             SizedBox(width: 8),
-                             Text('Word'),
-                        ],
-                    ),
-                ),
-                const PopupMenuItem(
-                    value: 'Reporte en formato PDF',
-                    child:  Row(
-                        children: [
-                             Icon(Icons.picture_as_pdf, color: Colors.red),
-                             SizedBox(width: 8),
-                             Text('PDF'),
-                        ],
-                    ),
-                ),
-                const PopupMenuItem(
-                    value: 'Reporte en formato EXCEL',
-                    child:  Row(
-                        children: [
-                             Icon(Icons.table_chart, color: Colors.green),
-                            SizedBox(width: 8),
-                            Text('Excel'),
-                        ],
-                    ),
-                ),
-            ],
-        );
-    }
+  @override
+  Widget build(BuildContext context) {
+    return PopupMenuButton<String>(
+      icon: const Icon(Icons.insert_drive_file, size: 32),
+      tooltip: 'SELECCIONA EL FORMATO DEL REPORTE',
+      onSelected: onSelected,
+      itemBuilder:
+          (context) => [
+            const PopupMenuItem(
+              value: 'Reporte en formato WORD',
+              child: Row(
+                children: [
+                  Icon(Icons.description, color: Colors.blue),
+                  SizedBox(width: 8),
+                  Text('Word'),
+                ],
+              ),
+            ),
+            const PopupMenuItem(
+              value: 'Reporte en formato PDF',
+              child: Row(
+                children: [
+                  Icon(Icons.picture_as_pdf, color: Colors.red),
+                  SizedBox(width: 8),
+                  Text('PDF'),
+                ],
+              ),
+            ),
+            const PopupMenuItem(
+              value: 'Reporte en formato EXCEL',
+              child: Row(
+                children: [
+                  Icon(Icons.table_chart, color: Colors.green),
+                  SizedBox(width: 8),
+                  Text('Excel'),
+                ],
+              ),
+            ),
+          ],
+    );
+  }
 }

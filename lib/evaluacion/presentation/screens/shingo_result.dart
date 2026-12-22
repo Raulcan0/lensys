@@ -11,7 +11,7 @@ import 'package:lensys/evaluacion/application/shingo_resultados.dart';
 import 'package:lensys/evaluacion/presentation/widgets/shingo/categoria_shingo_card.dart';
 import 'package:lensys/evaluacion/presentation/screens/hoja_shingo_screen.dart';
 import 'package:lensys/evaluacion/reports/shingo_pdf.dart';
- 
+
 class ShingoCategorias extends ConsumerStatefulWidget {
   final Empresa? empresa;
   final String? evaluacionId;
@@ -41,21 +41,26 @@ class _ShingoCategoriasState extends ConsumerState<ShingoCategorias> {
 
   void abrirHoja(String categoria, {String? subcategoria}) async {
     final parent = _tabla.putIfAbsent(categoria, () => ShingoResultData());
-    final data = subcategoria == null
-        ? parent
-        : parent.subcategorias.putIfAbsent(subcategoria, () => ShingoResultData());
+    final data =
+        subcategoria == null
+            ? parent
+            : parent.subcategorias.putIfAbsent(
+              subcategoria,
+              () => ShingoResultData(),
+            );
 
     // Abrimos la pantalla de edición y esperamos un posible resultado devuelto
     // (idealmente HojaShingoWidget hace `Navigator.pop(context, updatedData)` al guardar).
     final result = await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => HojaShingoWidget(
-          titulo: subcategoria ?? categoria,
-          data: data,
-          empresaNombre: widget.empresa?.nombre,
-          evaluacionId: widget.evaluacionId,
-        ),
+        builder:
+            (_) => HojaShingoWidget(
+              titulo: subcategoria ?? categoria,
+              data: data,
+              empresaNombre: widget.empresa?.nombre,
+              evaluacionId: widget.evaluacionId,
+            ),
       ),
     );
 
@@ -80,18 +85,27 @@ class _ShingoCategoriasState extends ConsumerState<ShingoCategorias> {
     final controller = TextEditingController();
     final nombre = await showDialog<String>(
       context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('Nueva categoría'),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: const InputDecoration(hintText: 'Nombre de la categoría'),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
-          TextButton(onPressed: () => Navigator.pop(context, controller.text), child: const Text('Agregar')),
-        ],
-      ),
+      builder:
+          (_) => AlertDialog(
+            title: const Text('Nueva categoría'),
+            content: TextField(
+              controller: controller,
+              autofocus: true,
+              decoration: const InputDecoration(
+                hintText: 'Nombre de la categoría',
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Cancelar'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, controller.text),
+                child: const Text('Agregar'),
+              ),
+            ],
+          ),
     );
     if (nombre != null && nombre.trim().isNotEmpty) {
       setState(() {
@@ -114,18 +128,27 @@ class _ShingoCategoriasState extends ConsumerState<ShingoCategorias> {
     final controller = TextEditingController();
     final nombre = await showDialog<String>(
       context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('Nueva subcategoría'),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: const InputDecoration(hintText: 'Nombre de la subcategoría'),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
-          TextButton(onPressed: () => Navigator.pop(context, controller.text), child: const Text('Agregar')),
-        ],
-      ),
+      builder:
+          (_) => AlertDialog(
+            title: const Text('Nueva subcategoría'),
+            content: TextField(
+              controller: controller,
+              autofocus: true,
+              decoration: const InputDecoration(
+                hintText: 'Nombre de la subcategoría',
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Cancelar'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, controller.text),
+                child: const Text('Agregar'),
+              ),
+            ],
+          ),
     );
     if (nombre != null && nombre.trim().isNotEmpty) {
       setState(() {
@@ -164,7 +187,11 @@ class _ShingoCategoriasState extends ConsumerState<ShingoCategorias> {
                 final evalId = widget.evaluacionId;
                 if (eid == null || eid.trim().isEmpty) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('No se puede generar el reporte: falta el ID de la empresa.')),
+                    const SnackBar(
+                      content: Text(
+                        'No se puede generar el reporte: falta el ID de la empresa.',
+                      ),
+                    ),
                   );
                   return;
                 }
@@ -175,10 +202,15 @@ class _ShingoCategoriasState extends ConsumerState<ShingoCategorias> {
                   tabla: _tabla,
                   evaluacionId: evalId ?? 'unknown',
                   empresaId: eid,
-                  empresaNombre: empresaNombre.isNotEmpty ? empresaNombre : 'Empresa',
+                  empresaNombre:
+                      empresaNombre.isNotEmpty ? empresaNombre : 'Empresa',
                 );
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Reporte Shingo generado y subido correctamente.')),
+                  const SnackBar(
+                    content: Text(
+                      'Reporte Shingo generado y subido correctamente.',
+                    ),
+                  ),
                 );
               } catch (e) {
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -206,13 +238,17 @@ class _ShingoCategoriasState extends ConsumerState<ShingoCategorias> {
                 itemCount: categorias.length,
                 itemBuilder: (context, index) {
                   final cat = categorias[index];
-                  final hoja = _tabla.putIfAbsent(cat, () => ShingoResultData());
+                  final hoja = _tabla.putIfAbsent(
+                    cat,
+                    () => ShingoResultData(),
+                  );
                   return CategoriaShingoCard(
                     categoria: cat,
                     hoja: hoja,
                     onEditar: (sub) => abrirHoja(cat, subcategoria: sub),
                     onAgregarSubcategoria: () => agregarSubcategoria(cat),
-                    onEliminarSubcategoria: (sub) => eliminarSubcategoria(cat, sub),
+                    onEliminarSubcategoria:
+                        (sub) => eliminarSubcategoria(cat, sub),
                     onEliminarCategoria: () => eliminarCategoria(cat),
                   );
                 },

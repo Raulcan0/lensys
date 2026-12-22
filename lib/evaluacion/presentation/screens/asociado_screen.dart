@@ -1,4 +1,6 @@
+import 'package:lensys/evaluacion/application/modelo_evaluacion.dart';
 import 'package:lensys/evaluacion/application/repositorios.dart';
+import 'package:lensys/evaluacion/application/sincronizacion.dart';
 import 'package:lensys/evaluacion/data/asociado_repository.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
@@ -32,7 +34,9 @@ class AsociadoScreen extends ConsumerStatefulWidget {
 
 class _AsociadoScreenState extends ConsumerState<AsociadoScreen>
     with SingleTickerProviderStateMixin {
-  late final AsociadoRepository _asociados = ref.read(asociadoRepositoryProvider);
+  late final AsociadoRepository _asociados = ref.read(
+    asociadoRepositoryProvider,
+  );
   final Map<String, double> progresoAsociado = {};
   final GlobalKey<ScaffoldState> _scaffoldKeyAsociado =
       GlobalKey<ScaffoldState>();
@@ -56,6 +60,12 @@ class _AsociadoScreenState extends ConsumerState<AsociadoScreen>
         widget.empresa.id,
       );
 
+      // Total de comportamientos según la evaluación elegida para la empresa.
+      final modelo = await ref.read(
+        modeloEvaluacionProvider(widget.empresa.id).future,
+      );
+      final total = modelo.totalComportamientos(widget.dimensionId);
+
       // Obtiene el progreso en paralelo
       final futures =
           asociadosCargados
@@ -64,6 +74,7 @@ class _AsociadoScreenState extends ConsumerState<AsociadoScreen>
                   evaluacionId: widget.empresa.id,
                   asociadoId: asociado.id,
                   dimensionId: widget.dimensionId,
+                  totalComportamientos: total,
                 ),
               )
               .toList();
@@ -214,7 +225,7 @@ class _AsociadoScreenState extends ConsumerState<AsociadoScreen>
                   );
 
                   try {
-                    await _asociados.crearAsociado(
+                    final enServidor = await _asociados.crearAsociado(
                       id: nuevoId,
                       nombre: nombre,
                       puesto: puesto,
@@ -245,8 +256,18 @@ class _AsociadoScreenState extends ConsumerState<AsociadoScreen>
                       progresoAsociado[nuevoId] = 0.0;
                     });
 
+                    await ref
+                        .read(sincronizacionProvider.notifier)
+                        .actualizarPendientes();
                     if (mounted) Navigator.pop(context);
-                    _mostrarAlerta('Éxito', 'Asociado agregado exitosamente.');
+                    _mostrarAlerta(
+                      'Éxito',
+                      enServidor
+                          ? 'Asociado agregado exitosamente.'
+                          : 'Sin conexión: el asociado se guardó en el '
+                              'dispositivo y se subirá al recuperar la '
+                              'conexión. Ya puedes evaluarlo.',
+                    );
                   } catch (e) {
                     if (mounted) Navigator.pop(context);
                     _mostrarAlerta('Error', 'Error al guardar asociado: $e');
@@ -360,8 +381,7 @@ class _AsociadoScreenState extends ConsumerState<AsociadoScreen>
             icon: const Icon(Icons.menu, color: Colors.white),
             onPressed: () => _scaffoldKeyAsociado.currentState?.openEndDrawer(),
           ),
-                      const SizedBox(height: 20),
-                      
+          const SizedBox(height: 20),
         ],
         bottom: TabBar(
           controller: _tabController!,

@@ -10,38 +10,48 @@ class TermometroGlobal extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final fill = (valorObtenido / valorMaximo).clamp(0.0, 1.0);
-    final barWidth = MediaQuery.of(context).size.width * 0.5; // 50% del ancho de pantalla
+    final barWidth =
+        MediaQuery.of(context).size.width * 0.5; // 50% del ancho de pantalla
     final indicatorX = barWidth * fill;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 12),
-Builder(builder: (_) {
-  String mensaje;
-  if (valorObtenido >= 775) {
-    mensaje = "LA EVALUACIÓN ESTIMA \n 775 O MÁS (SHINGO PRIZE)";
-  } else if (valorObtenido >= 675) {
-    mensaje = "LA EVALUACIÓN ESTIMA  \n675–774 (PLATA)";
-  } else if (valorObtenido >= 575) {
-    mensaje = "LA EVALUACIÓN ESTIMA  \nCERCANO A 575–674 (BRONCE)";
-  } else {
-    mensaje = "LA EVALUACIÓN ESTIMA\n INFERIOR A 575 (MEJORA-INMEDIATA)";
-  }
-  return Align(
-    alignment: Alignment.center,
-    child: Text(
-      mensaje,
-      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Colors.black),
-      textAlign: TextAlign.center,
-    ),
-  );
-}),
-
+        Builder(
+          builder: (_) {
+            String mensaje;
+            if (valorObtenido >= 775) {
+              mensaje = "LA EVALUACIÓN ESTIMA \n 775 O MÁS (SHINGO PRIZE)";
+            } else if (valorObtenido >= 675) {
+              mensaje = "LA EVALUACIÓN ESTIMA  \n675–774 (PLATA)";
+            } else if (valorObtenido >= 575) {
+              mensaje = "LA EVALUACIÓN ESTIMA  \nCERCANO A 575–674 (BRONCE)";
+            } else {
+              mensaje =
+                  "LA EVALUACIÓN ESTIMA\n INFERIOR A 575 (MEJORA-INMEDIATA)";
+            }
+            return Align(
+              alignment: Alignment.center,
+              child: Text(
+                mensaje,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
+                  color: Colors.black,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            );
+          },
+        ),
 
         Align(
           alignment: Alignment.centerRight,
-          child: Text('${valorObtenido.toStringAsFixed(0)} / ${valorMaximo.toStringAsFixed(0)} pts', textAlign: TextAlign.right),
+          child: Text(
+            '${valorObtenido.toStringAsFixed(0)} / ${valorMaximo.toStringAsFixed(0)} pts',
+            textAlign: TextAlign.right,
+          ),
         ),
         const SizedBox(height: 12),
         Center(
@@ -49,7 +59,9 @@ Builder(builder: (_) {
             width: barWidth,
             height: 24,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [Colors.red, Colors.yellow, Colors.green]),
+              gradient: const LinearGradient(
+                colors: [Colors.red, Colors.yellow, Colors.green],
+              ),
               borderRadius: BorderRadius.circular(4),
             ),
             child: Stack(
@@ -73,7 +85,8 @@ Builder(builder: (_) {
                   bottom: 0,
                   child: Center(
                     child: Tooltip(
-                      message: '${valorObtenido.toStringAsFixed(0)} / ${valorMaximo.toStringAsFixed(0)} pts',
+                      message:
+                          '${valorObtenido.toStringAsFixed(0)} / ${valorMaximo.toStringAsFixed(0)} pts',
                       child: Container(
                         width: 24,
                         height: 24,

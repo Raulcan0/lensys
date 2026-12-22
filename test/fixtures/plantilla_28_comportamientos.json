@@ -1,0 +1,2337 @@
+{
+  "escala": {
+    "lentes": [
+      "frecuencia",
+      "duracion",
+      "intensidad",
+      "alcance",
+      "rol"
+    ],
+    "calificacion_min": 0,
+    "calificacion_max": 5,
+    "niveles": [
+      {
+        "nivel": 0,
+        "rango": "0%",
+        "descripcion": "No se observa: no hay evidencia del comportamiento"
+      },
+      {
+        "nivel": 1,
+        "rango": "1-20%",
+        "descripcion": "Infrecuente, iniciado, apático, aislado"
+      },
+      {
+        "nivel": 2,
+        "rango": "21-40%",
+        "descripcion": "Por evento, experimental, compromiso individual, en silos"
+      },
+      {
+        "nivel": 3,
+        "rango": "41-60%",
+        "descripcion": "Frecuente, repetible, compromiso local, funcional"
+      },
+      {
+        "nivel": 4,
+        "rango": "61-80%",
+        "descripcion": "Consistente, estable, compromiso amplio, varios procesos"
+      },
+      {
+        "nivel": 5,
+        "rango": "81-100%",
+        "descripcion": "Constante, arraigado, compromiso total, toda la empresa"
+      }
+    ]
+  },
+  "dimensiones": [
+    {
+      "id": "1",
+      "nombre": "IMPULSORES CULTURALES",
+      "principios": [
+        {
+          "id": "1",
+          "nombre": "Respetar a Cada Individuo",
+          "comportamientos": [
+            {
+              "id": "1",
+              "nombre": "Soporte",
+              "descripcion": "Invertimos en el desarrollo de todos y los alentamos a maximizar su potencial.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "1.E1",
+                      "texto": "¿Qué decisiones tomó este año para invertir en el desarrollo de las personas y cómo sabe que dieron resultado?"
+                    },
+                    {
+                      "id": "1.E2",
+                      "texto": "¿Cómo se asegura de que el desarrollo llegue también al personal operativo y a todos los turnos?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Presupuesto de formación ejercido",
+                    "Plan de sucesión",
+                    "Indicadores de efectividad de la formación"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "1.G1",
+                      "texto": "Muéstreme el plan de desarrollo de una persona de su equipo. ¿Cuándo lo revisaron juntos por última vez?"
+                    },
+                    {
+                      "id": "1.G2",
+                      "texto": "¿Qué hace cuando alguien de su equipo quiere aprender una nueva habilidad?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Matriz de habilidades actualizada",
+                    "Planes individuales de desarrollo",
+                    "Registros de retroalimentación"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "1.M1",
+                      "texto": "¿Qué has aprendido en los últimos seis meses y quién te ayudó a aprenderlo?"
+                    },
+                    {
+                      "id": "1.M2",
+                      "texto": "¿Alguien ha hablado contigo sobre tu progreso o sobre lo que quieres lograr aquí?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Certificaciones por estación",
+                    "Polivalencia visible en la línea"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "2",
+              "nombre": "Reconocimiento",
+              "descripcion": "Honramos las contribuciones de cada empleado.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "2.E1",
+                      "texto": "¿Cuándo fue la última vez que reconoció personalmente a alguien del piso y por qué?"
+                    },
+                    {
+                      "id": "2.E2",
+                      "texto": "¿Cómo sabe si el reconocimiento llega por igual a todas las áreas y turnos?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Datos del sistema de reconocimiento por área y turno",
+                    "Resultados de encuesta de clima"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "2.G1",
+                      "texto": "¿Cuántos reconocimientos dio el último mes y qué comportamientos reforzó con ellos?"
+                    },
+                    {
+                      "id": "2.G2",
+                      "texto": "¿Cómo reconoce a alguien que propuso una mejora o detectó un problema?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Registro de reconocimientos por gerente",
+                    "Tablero de logros del área"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "2.M1",
+                      "texto": "¿Cuándo fue la última vez que alguien reconoció tu trabajo? ¿Qué hiciste?"
+                    },
+                    {
+                      "id": "2.M2",
+                      "texto": "¿Cómo reconoces tú el apoyo de tus compañeros?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Reconocimientos visibles en el área",
+                    "Reconocimiento entre compañeros"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "3",
+              "nombre": "Comunidad",
+              "descripcion": "Nuestra organización se preocupa por la comunidad al proporcionar un lugar de trabajo seguro, física y emocionalmente para los empleados, y ser un buen administrador del medio ambiente.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "3.E1",
+                      "texto": "¿Qué decisión reciente tomó priorizando la seguridad o el medio ambiente sobre el volumen o el costo?"
+                    },
+                    {
+                      "id": "3.E2",
+                      "texto": "¿Cómo miden su impacto ambiental y en la comunidad, y qué metas tienen?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Indicadores de seguridad y ambientales con meta",
+                    "Inversiones en seguridad"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "3.G1",
+                      "texto": "¿Cuántos reportes de seguridad o casi-accidentes recibió esta semana y cuánto tardó en cerrarlos?"
+                    },
+                    {
+                      "id": "3.G2",
+                      "texto": "¿Cómo sabe si su equipo se siente con la confianza de hablar sin miedo?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Registro de casi-accidentes y cierre",
+                    "Recorridos de seguridad"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "3.M1",
+                      "texto": "¿Qué haces si ves una condición insegura? ¿Puedes detener tu trabajo?"
+                    },
+                    {
+                      "id": "3.M2",
+                      "texto": "¿Qué hace tu área para cuidar el agua, la energía o los residuos?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Uso de equipo de protección personal",
+                    "Separación de residuos",
+                    "Reportes hechos por operadores"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "nombre": "Liderar con Humildad",
+          "comportamientos": [
+            {
+              "id": "4",
+              "nombre": "Liderazgo de Servidor",
+              "descripcion": "Los líderes consideran primero las necesidades de los demás.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "4.E1",
+                      "texto": "¿Qué obstáculos le pidieron quitar sus equipos el último mes y qué hizo con ellos?"
+                    },
+                    {
+                      "id": "4.E2",
+                      "texto": "¿Cómo pasa su tiempo en el piso y qué pregunta cuando lo visita?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Agenda del líder con tiempo en gemba",
+                    "Acciones de apoyo cerradas"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "4.G1",
+                      "texto": "Cuénteme de la última vez que dejó de lado una prioridad propia para apoyar a su equipo."
+                    },
+                    {
+                      "id": "4.G2",
+                      "texto": "¿Cómo se entera de lo que su equipo necesita para hacer bien su trabajo?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Lista de obstáculos reportados y atendidos",
+                    "Juntas diarias con espacio para pedir ayuda"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "4.M1",
+                      "texto": "Cuando le pides ayuda a tu jefe, ¿qué pasa y en cuánto tiempo?"
+                    },
+                    {
+                      "id": "4.M2",
+                      "texto": "¿Tu jefe te pregunta qué necesitas para trabajar mejor? Dame un ejemplo."
+                    }
+                  ],
+                  "evidencia": [
+                    "Tiempo de respuesta a solicitudes",
+                    "Presencia del jefe en el área"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "5",
+              "nombre": "Valorar",
+              "descripcion": "Reconocemos nuestras fortalezas y debilidades, reconocemos nuestros errores y buscamos constantemente aprender de los demás.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "5.E1",
+                      "texto": "¿Cuál fue un error suyo reciente que compartió con la organización y qué aprendió?"
+                    },
+                    {
+                      "id": "5.E2",
+                      "texto": "¿De quién aprendió algo importante en el último año, dentro o fuera de la empresa?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Comunicaciones donde la dirección reconoce errores",
+                    "Benchmarking y visitas de aprendizaje"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "5.G1",
+                      "texto": "¿Cómo pide retroalimentación a su equipo sobre su forma de liderar?"
+                    },
+                    {
+                      "id": "5.G2",
+                      "texto": "Cuénteme de algo que su equipo le enseñó."
+                    }
+                  ],
+                  "evidencia": [
+                    "Retroalimentación 360 o equivalente",
+                    "Lecciones aprendidas documentadas"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "5.M1",
+                      "texto": "¿Qué pasa cuando alguien comete un error aquí?"
+                    },
+                    {
+                      "id": "5.M2",
+                      "texto": "¿Te sientes con la confianza de decir que no sabes hacer algo?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Reacción observada ante errores",
+                    "Ayuda entre compañeros"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "6",
+              "nombre": "Empoderar",
+              "descripcion": "Delegamos la toma de decisiones cuando sea apropiado, confiamos y nos apoyamos mutuamente.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "6.E1",
+                      "texto": "¿Qué decisiones ha delegado a gerentes y supervisores en el último año?"
+                    },
+                    {
+                      "id": "6.E2",
+                      "texto": "¿Cómo reacciona cuando una decisión delegada no sale bien?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Matriz de niveles de autoridad",
+                    "Decisiones tomadas en niveles inferiores"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "6.G1",
+                      "texto": "¿Qué decisiones puede tomar su equipo sin consultarle?"
+                    },
+                    {
+                      "id": "6.G2",
+                      "texto": "Dé un ejemplo de una decisión de su equipo con la que no estaba de acuerdo y cómo la manejó."
+                    }
+                  ],
+                  "evidencia": [
+                    "Límites de decisión definidos y visibles",
+                    "Acciones asignadas a operadores"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "6.M1",
+                      "texto": "¿Qué puedes decidir tú sin pedir permiso?"
+                    },
+                    {
+                      "id": "6.M2",
+                      "texto": "¿Alguna vez detuviste o cambiaste algo en tu trabajo por tu cuenta? ¿Qué pasó?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Operadores tomando decisiones en su estación",
+                    "Autoridad para detener la línea"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "nombre": "MEJORA CONTINUA",
+      "principios": [
+        {
+          "id": "3",
+          "nombre": "Buscar la Perfección",
+          "comportamientos": [
+            {
+              "id": "7",
+              "nombre": "Mentalidad",
+              "descripcion": "Desafiamos nuestros paradigmas y expectativas.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "7.E1",
+                      "texto": "¿Qué meta o forma de trabajar desafió aunque ya se estuviera cumpliendo?"
+                    },
+                    {
+                      "id": "7.E2",
+                      "texto": "¿Cómo fija las metas de mejora: contra el ideal o contra el año anterior?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Metas de mejora ambiciosas",
+                    "Proyectos sobre procesos que ya cumplían"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "7.G1",
+                      "texto": "¿Qué proceso de su área mejoraron aunque ya funcionaba bien?"
+                    },
+                    {
+                      "id": "7.G2",
+                      "texto": "¿Cómo responde cuando alguien dice 'siempre se ha hecho así'?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Mejoras sobre estándares vigentes",
+                    "Revisión periódica de estándares"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "7.M1",
+                      "texto": "¿Qué cambiarías de tu trabajo para hacerlo mejor?"
+                    },
+                    {
+                      "id": "7.M2",
+                      "texto": "¿Cuál fue la última idea que propusiste y qué pasó con ella?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Ideas registradas por operadores",
+                    "Tablero de ideas actualizado"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "8",
+              "nombre": "Estructura",
+              "descripcion": "Abordamos la mejora de forma estructurada.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "8.E1",
+                      "texto": "¿Qué método de mejora usa la organización y cómo se asegura de que se use igual en todas las áreas?"
+                    },
+                    {
+                      "id": "8.E2",
+                      "texto": "¿Cómo revisa el avance de los proyectos de mejora?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Método de mejora documentado (PDCA, A3, Kaizen)",
+                    "Cartera de proyectos con seguimiento"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "8.G1",
+                      "texto": "Muéstreme un proyecto de mejora reciente. ¿Qué pasos siguieron?"
+                    },
+                    {
+                      "id": "8.G2",
+                      "texto": "¿Cómo deciden qué mejorar primero?"
+                    }
+                  ],
+                  "evidencia": [
+                    "A3 o reportes Kaizen completos",
+                    "Criterios de priorización"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "8.M1",
+                      "texto": "Cuando participas en una mejora, ¿qué pasos siguen?"
+                    },
+                    {
+                      "id": "8.M2",
+                      "texto": "¿Cómo saben si la mejora funcionó?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Participación de operadores en eventos de mejora",
+                    "Verificación de resultados"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "nombre": "Abrazar El Pensamiento Científico",
+          "comportamientos": [
+            {
+              "id": "9",
+              "nombre": "Reflexionar",
+              "descripcion": "Entendemos que las decisiones y los cambios se basan en un examen cuidadoso de los problemas, desafíos y oportunidades.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "9.E1",
+                      "texto": "¿Qué decisión importante tomó recientemente y cómo analizaron el problema antes?"
+                    },
+                    {
+                      "id": "9.E2",
+                      "texto": "¿Cómo aprenden de los proyectos que no salieron como esperaban?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Análisis previos a decisiones de inversión",
+                    "Reflexiones post-proyecto (hansei)"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "9.G1",
+                      "texto": "¿Cómo se asegura de que su equipo entienda la causa antes de actuar?"
+                    },
+                    {
+                      "id": "9.G2",
+                      "texto": "Muéstreme un problema que analizaron a fondo antes de cambiar algo."
+                    }
+                  ],
+                  "evidencia": [
+                    "Análisis de causa raíz documentados",
+                    "Lecciones aprendidas"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "9.M1",
+                      "texto": "Cuando algo sale mal, ¿qué hacen antes de corregirlo?"
+                    },
+                    {
+                      "id": "9.M2",
+                      "texto": "¿Participas en revisiones de lo que pasó?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Participación de operadores en análisis",
+                    "Registro de anomalías"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "10",
+              "nombre": "Análisis",
+              "descripcion": "Experimentamos, innovamos y tomamos decisiones con un análisis apropiado de buenos datos y hechos.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "10.E1",
+                      "texto": "¿Qué datos revisa para tomar decisiones y cómo sabe que son confiables?"
+                    },
+                    {
+                      "id": "10.E2",
+                      "texto": "¿Qué experimento o prueba piloto aprobó recientemente?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Indicadores con fichas técnicas",
+                    "Pilotos documentados"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "10.G1",
+                      "texto": "¿Qué datos usa su equipo para analizar un problema? Muéstreme uno."
+                    },
+                    {
+                      "id": "10.G2",
+                      "texto": "¿Cómo prueban una solución antes de implementarla en todas partes?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Datos de proceso en tableros",
+                    "Pruebas de hipótesis"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "10.M1",
+                      "texto": "¿Qué datos registras en tu trabajo y para qué sirven?"
+                    },
+                    {
+                      "id": "10.M2",
+                      "texto": "¿Has probado alguna forma nueva de hacer tu trabajo? ¿Cómo supiste si funcionó?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Registros hora por hora",
+                    "Gráficos de control en el área"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "11",
+              "nombre": "Colaborar",
+              "descripcion": "Buscamos activamente ideas y mejoras, especialmente de las personas más cercanas al trabajo.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "11.E1",
+                      "texto": "¿Cómo se involucra a las personas del piso en las decisiones que les afectan?"
+                    },
+                    {
+                      "id": "11.E2",
+                      "texto": "Dé un ejemplo de una idea de un operador que cambió algo importante."
+                    }
+                  ],
+                  "evidencia": [
+                    "Ideas implementadas por nivel",
+                    "Equipos multidisciplinarios con operadores"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "11.G1",
+                      "texto": "¿Cómo pide ideas a su equipo y cuánto tarda en responderlas?"
+                    },
+                    {
+                      "id": "11.G2",
+                      "texto": "¿Quién participa en la solución de problemas de su área?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Tiempo de respuesta a ideas",
+                    "Integrantes de equipos de solución de problemas"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "11.M1",
+                      "texto": "¿Te piden tu opinión cuando hay un problema en tu área?"
+                    },
+                    {
+                      "id": "11.M2",
+                      "texto": "¿Has participado en resolver un problema? ¿Qué hiciste?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Operadores en equipos de mejora",
+                    "Ideas por colaborador"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "5",
+          "nombre": "Enfocarse En el Proceso",
+          "comportamientos": [
+            {
+              "id": "12",
+              "nombre": "Comprender",
+              "descripcion": "Vamos a donde sucede el trabajo para desarrollar una comprensión exhaustiva del proceso.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "12.E1",
+                      "texto": "¿Con qué frecuencia va al gemba y qué aprendió en su última visita?"
+                    },
+                    {
+                      "id": "12.E2",
+                      "texto": "¿Cómo se asegura de que las decisiones se tomen viendo el proceso real?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Agenda de gemba de la dirección",
+                    "Decisiones tomadas en piso"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "12.G1",
+                      "texto": "Muéstreme su rutina de gemba. ¿Qué observa y qué preguntas hace?"
+                    },
+                    {
+                      "id": "12.G2",
+                      "texto": "¿Qué descubrió en el piso que no aparecía en los reportes?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Rutina estándar del líder",
+                    "Hallazgos de recorridos"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "12.M1",
+                      "texto": "¿Tu jefe viene a ver tu trabajo? ¿Qué te pregunta?"
+                    },
+                    {
+                      "id": "12.M2",
+                      "texto": "¿Puedes explicarme cómo funciona tu proceso y qué lo afecta?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Presencia de líderes en el área",
+                    "Conocimiento del proceso por el operador"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "13",
+              "nombre": "Diseño",
+              "descripcion": "Diseñamos nuestros procesos para minimizar el desperdicio.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "13.E1",
+                      "texto": "¿Cómo se considera la eliminación de desperdicio al diseñar nuevos procesos o inversiones?"
+                    },
+                    {
+                      "id": "13.E2",
+                      "texto": "¿Qué desperdicio importante eliminaron rediseñando un proceso?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Criterios de diseño de nuevas líneas",
+                    "Mapas de flujo de valor"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "13.G1",
+                      "texto": "Muéstreme cómo está diseñada su área para que el desperdicio se vea."
+                    },
+                    {
+                      "id": "13.G2",
+                      "texto": "¿Qué cambio de diseño hicieron para eliminar un desperdicio?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Trabajo estandarizado",
+                    "Gestión visual del área"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "13.M1",
+                      "texto": "¿Qué desperdicios ves en tu trabajo (esperas, movimientos, retrabajos)?"
+                    },
+                    {
+                      "id": "13.M2",
+                      "texto": "¿Qué cambio se hizo en tu estación para facilitarte el trabajo?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Estándares en la estación",
+                    "Orden y flujo del área"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "14",
+              "nombre": "Atribución",
+              "descripcion": "Primero miramos el proceso al resolver un problema en lugar de culpar a las personas.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "14.E1",
+                      "texto": "Cuando ocurre un problema grave, ¿qué es lo primero que pregunta?"
+                    },
+                    {
+                      "id": "14.E2",
+                      "texto": "¿Cómo se asegura de que los análisis no terminen en 'error humano'?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Análisis de incidentes",
+                    "Causas raíz sistémicas"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "14.G1",
+                      "texto": "Cuénteme del último problema en su área: ¿qué falló en el proceso?"
+                    },
+                    {
+                      "id": "14.G2",
+                      "texto": "¿Qué pasa con la persona que cometió un error?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Acciones correctivas sobre el proceso",
+                    "Ausencia de sanciones por errores de proceso"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "14.M1",
+                      "texto": "Si cometes un error, ¿qué pasa después?"
+                    },
+                    {
+                      "id": "14.M2",
+                      "texto": "¿Te sientes con la confianza de reportar un problema aunque hayas sido tú?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Reportes voluntarios de errores",
+                    "Reacción del supervisor ante errores"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "6",
+          "nombre": "Asegurar la Calidad en la Fuente",
+          "comportamientos": [
+            {
+              "id": "15",
+              "nombre": "A Prueba de Errores",
+              "descripcion": "Nuestros procesos están diseñados para prevenir, revelar y resolver de inmediato cualquier problema.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "15.E1",
+                      "texto": "¿Qué inversiones ha hecho para que los procesos prevengan errores en lugar de inspeccionarlos?"
+                    },
+                    {
+                      "id": "15.E2",
+                      "texto": "¿Cómo se entera de un problema de calidad y en cuánto tiempo?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Dispositivos a prueba de error",
+                    "Sistema de escalamiento"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "15.G1",
+                      "texto": "¿Qué dispositivos o controles a prueba de error tiene su área y cómo los verifican?"
+                    },
+                    {
+                      "id": "15.G2",
+                      "texto": "¿Qué pasa cuando la línea se detiene por un problema de calidad?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Verificación de poka-yokes",
+                    "Registros de paro y respuesta"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "15.M1",
+                      "texto": "¿Qué haces si detectas un defecto?"
+                    },
+                    {
+                      "id": "15.M2",
+                      "texto": "¿Qué te avisa que algo está saliendo mal en tu proceso?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Autoridad para detener la línea",
+                    "Alarmas o andon en uso"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "16",
+              "nombre": "Propiedad",
+              "descripcion": "Los empleados se sienten conectados personalmente con la calidad de sus procesos y resultados de trabajo.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "16.E1",
+                      "texto": "¿Cómo sabe si las personas se sienten dueñas de la calidad de su trabajo?"
+                    },
+                    {
+                      "id": "16.E2",
+                      "texto": "¿Qué hace la organización cuando la calidad compite con el volumen?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Encuestas de compromiso",
+                    "Decisiones de calidad sobre volumen"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "16.G1",
+                      "texto": "¿Cómo involucra a su equipo en los resultados de calidad del área?"
+                    },
+                    {
+                      "id": "16.G2",
+                      "texto": "¿Quién decide si un producto pasa o no en su área?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Autoinspección",
+                    "Indicadores de calidad visibles"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "16.M1",
+                      "texto": "¿Cómo sabes que lo que entregas está bien hecho?"
+                    },
+                    {
+                      "id": "16.M2",
+                      "texto": "¿Qué tan importante es para ti la calidad de tu trabajo? ¿Por qué?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Criterios de aceptación en la estación",
+                    "Operadores revisando su propio trabajo"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "17",
+              "nombre": "Conectar",
+              "descripcion": "Nos aseguramos de que las personas puedan ver cómo su trabajo impacta el trabajo de los demás.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "17.E1",
+                      "texto": "¿Cómo se comparte con toda la organización la voz del cliente sobre calidad?"
+                    },
+                    {
+                      "id": "17.E2",
+                      "texto": "¿Cómo se conectan las áreas cuando un problema de una afecta a otra?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Reclamos compartidos con las áreas",
+                    "Reuniones entre áreas"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "17.G1",
+                      "texto": "¿Cómo sabe su equipo qué efecto tiene su trabajo en la siguiente área y en el cliente?"
+                    },
+                    {
+                      "id": "17.G2",
+                      "texto": "¿Qué reclamos del cliente se revisaron con su equipo el último mes?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Reclamos en la junta de línea",
+                    "Acuerdos cliente-proveedor internos"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "17.M1",
+                      "texto": "¿Quién recibe tu trabajo y qué pasa si sale mal?"
+                    },
+                    {
+                      "id": "17.M2",
+                      "texto": "¿Sabes qué reclamos ha tenido el producto en que trabajas?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Conocimiento del cliente interno",
+                    "Información de reclamos en el área"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "7",
+          "nombre": "Mejorar el Flujo y Jalón de Valor",
+          "comportamientos": [
+            {
+              "id": "18",
+              "nombre": "Ininterrumpido",
+              "descripcion": "Diseñamos nuestro trabajo hacia la creación continua de valor.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "18.E1",
+                      "texto": "¿Dónde se detiene o espera más el flujo de valor y qué están haciendo al respecto?"
+                    },
+                    {
+                      "id": "18.E2",
+                      "texto": "¿Cómo mide la organización el flujo de punta a punta?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Mapa de flujo de valor actualizado",
+                    "Lead time medido"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "18.G1",
+                      "texto": "¿Qué paros o esperas tuvo su área esta semana y cómo los atacan?"
+                    },
+                    {
+                      "id": "18.G2",
+                      "texto": "¿Cómo balancean el trabajo para evitar acumulaciones?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Registro de paros",
+                    "Balanceo de líneas"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "18.M1",
+                      "texto": "¿Qué te hace esperar o detenerte durante tu turno?"
+                    },
+                    {
+                      "id": "18.M2",
+                      "texto": "¿Qué haces cuando se acumula el trabajo en tu estación?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Inventario en proceso visible",
+                    "Esperas observadas"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "19",
+              "nombre": "Demanda",
+              "descripcion": "Producimos en respuesta a la demanda real del cliente.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "19.E1",
+                      "texto": "¿Cómo se conecta la planeación con la demanda real del cliente?"
+                    },
+                    {
+                      "id": "19.E2",
+                      "texto": "¿Qué tan lejos está la operación de producir solo lo que el cliente pide?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Plan basado en pedidos",
+                    "Niveles de inventario"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "19.G1",
+                      "texto": "¿Cómo decide qué producir hoy y cuánto?"
+                    },
+                    {
+                      "id": "19.G2",
+                      "texto": "¿Qué pasa cuando la demanda cambia durante el día?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Señales de jalón (kanban, supermercado)",
+                    "Ajustes al programa diario"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "19.M1",
+                      "texto": "¿Cómo sabes qué producir y cuándo?"
+                    },
+                    {
+                      "id": "19.M2",
+                      "texto": "¿Qué pasa con lo que se produce de más?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Tarjetas kanban en uso",
+                    "Sobreproducción observada"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "20",
+              "nombre": "Eliminar",
+              "descripcion": "Buscamos sistemáticamente formas de identificar y eliminar los desperdicios de nuestros procesos.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "20.E1",
+                      "texto": "¿Cuáles son los principales desperdicios de la organización y cómo se están eliminando?"
+                    },
+                    {
+                      "id": "20.E2",
+                      "texto": "¿Cómo se cuantifican los ahorros de la eliminación de desperdicios?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Cartera de eliminación de desperdicios",
+                    "Ahorros documentados"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "20.G1",
+                      "texto": "¿Qué desperdicio eliminó su equipo el último mes?"
+                    },
+                    {
+                      "id": "20.G2",
+                      "texto": "¿Cómo identifican los desperdicios en su área?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Recorridos de identificación de desperdicios",
+                    "Acciones de mejora cerradas"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "20.M1",
+                      "texto": "¿Qué desperdicio eliminaste o ayudaste a eliminar recientemente?"
+                    },
+                    {
+                      "id": "20.M2",
+                      "texto": "Si pudieras quitar algo inútil de tu trabajo, ¿qué sería?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Ideas sobre desperdicios",
+                    "Mejoras implementadas por operadores"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "nombre": "ALINEAMIENTO EMPRESARIAL",
+      "principios": [
+        {
+          "id": "8",
+          "nombre": "Pensar Sistémicamente",
+          "comportamientos": [
+            {
+              "id": "21",
+              "nombre": "Optimizar",
+              "descripcion": "Consideramos cómo las mejoras en nuestra área deben alinearse con las mejoras en toda la organización.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "21.E1",
+                      "texto": "¿Cómo se asegura de que las mejoras de un área no perjudiquen a otra?"
+                    },
+                    {
+                      "id": "21.E2",
+                      "texto": "¿Cómo se priorizan los proyectos de mejora frente a la estrategia?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Cartera de proyectos alineada a la estrategia",
+                    "Análisis de impacto entre áreas"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "21.G1",
+                      "texto": "Dé un ejemplo de una mejora que consideró el efecto en otras áreas."
+                    },
+                    {
+                      "id": "21.G2",
+                      "texto": "¿Con quién coordina antes de cambiar un estándar?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Gestión de cambios",
+                    "Acuerdos con áreas vecinas"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "21.M1",
+                      "texto": "Cuando propones un cambio, ¿piensas en cómo afecta a otros?"
+                    },
+                    {
+                      "id": "21.M2",
+                      "texto": "¿Sabes cómo tu mejora contribuye a los objetivos de la empresa?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Ideas alineadas a prioridades del área",
+                    "Comunicación entre turnos y áreas"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "22",
+              "nombre": "Impacto",
+              "descripcion": "Sabemos cómo nuestro trabajo impacta el trabajo de los demás.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "22.E1",
+                      "texto": "¿Cómo se comparten las lecciones de una área o sede con las demás?"
+                    },
+                    {
+                      "id": "22.E2",
+                      "texto": "¿Cómo entiende la dirección el efecto de sus decisiones en la operación?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Lecciones replicadas entre áreas",
+                    "Comunicación de decisiones"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "22.G1",
+                      "texto": "¿Qué áreas dependen del trabajo de su equipo y cómo lo saben ellos?"
+                    },
+                    {
+                      "id": "22.G2",
+                      "texto": "¿Qué problema de otra área tuvo su origen en la suya?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Mapa de clientes y proveedores internos",
+                    "Problemas compartidos"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "22.M1",
+                      "texto": "¿Qué área recibe tu trabajo y qué necesita de ti?"
+                    },
+                    {
+                      "id": "22.M2",
+                      "texto": "¿Cómo te afecta el trabajo del turno anterior?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Entrega de turno",
+                    "Comunicación entre estaciones"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "9",
+          "nombre": "Crear Constancia de Propósito",
+          "comportamientos": [
+            {
+              "id": "23",
+              "nombre": "Alinear",
+              "descripcion": "Nuestro sentido común de propósito impulsa todas nuestras decisiones.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "23.E1",
+                      "texto": "¿Cómo se despliegan la estrategia y las metas hasta el piso?"
+                    },
+                    {
+                      "id": "23.E2",
+                      "texto": "Dé un ejemplo de una decisión que tomó guiándose por el propósito."
+                    }
+                  ],
+                  "evidencia": [
+                    "Despliegue de estrategia (hoshin, matriz X)",
+                    "Objetivos por nivel"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "23.G1",
+                      "texto": "¿Cómo se conectan los objetivos de su área con la estrategia?"
+                    },
+                    {
+                      "id": "23.G2",
+                      "texto": "¿Cómo participa su equipo en definir sus metas?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Objetivos del área ligados a la estrategia",
+                    "Catchball documentado"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "23.M1",
+                      "texto": "¿Cuál es la prioridad más importante de tu área este año?"
+                    },
+                    {
+                      "id": "23.M2",
+                      "texto": "¿Cómo ayuda tu trabajo a lograr las metas de la empresa?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Prioridades visibles en tableros",
+                    "Respuestas consistentes entre operadores"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "24",
+              "nombre": "Aclarar",
+              "descripcion": "Nuestra contribución a la sociedad es tan clara para todos que unifica nuestra organización.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "24.E1",
+                      "texto": "¿Cuál es la contribución de la empresa a la sociedad y cómo la comunican?"
+                    },
+                    {
+                      "id": "24.E2",
+                      "texto": "¿Cómo sabe que todos la entienden de la misma forma?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Propósito documentado y comunicado",
+                    "Encuestas de comprensión"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "24.G1",
+                      "texto": "¿Cómo explica a su equipo para qué existe la empresa?"
+                    },
+                    {
+                      "id": "24.G2",
+                      "texto": "¿Cómo relaciona el trabajo diario con esa contribución?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Mensajes del propósito en juntas",
+                    "Ejemplos usados por el gerente"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "24.M1",
+                      "texto": "¿Para qué existe esta empresa?"
+                    },
+                    {
+                      "id": "24.M2",
+                      "texto": "¿Qué aporta tu trabajo a las personas fuera de la empresa?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Respuestas espontáneas sobre el propósito"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "25",
+              "nombre": "Comunicar",
+              "descripcion": "Conocemos nuestro propósito de existir y cómo nos unifica, y esto es evidente en nuestras acciones y comunicaciones diarias.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "25.E1",
+                      "texto": "¿Cómo y con qué frecuencia comunica el propósito, los resultados y las prioridades?"
+                    },
+                    {
+                      "id": "25.E2",
+                      "texto": "¿Cómo sabe si el mensaje llega a todos los turnos?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Calendario de comunicación en cascada",
+                    "Cobertura por turno"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "25.G1",
+                      "texto": "¿Qué comunicó a su equipo en la última cascada y qué preguntaron?"
+                    },
+                    {
+                      "id": "25.G2",
+                      "texto": "¿Cómo usa el propósito en las juntas diarias?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Registros de cascada",
+                    "Retroalimentación del equipo"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "25.M1",
+                      "texto": "¿Qué se dijo en la última reunión de resultados de la empresa?"
+                    },
+                    {
+                      "id": "25.M2",
+                      "texto": "¿Puedes hacer preguntas a la dirección? ¿Cómo?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Conocimiento de mensajes recientes",
+                    "Canales de comunicación bidireccional"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "10",
+          "nombre": "Crear Valor para el Cliente",
+          "comportamientos": [
+            {
+              "id": "26",
+              "nombre": "Relación",
+              "descripcion": "Construimos relaciones con nuestros clientes para satisfacer y anticipar sus necesidades y alinear nuestros objetivos con ellos.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "26.E1",
+                      "texto": "¿Con qué frecuencia se reúne con clientes clave y qué aprendió en la última reunión?"
+                    },
+                    {
+                      "id": "26.E2",
+                      "texto": "¿Cómo se anticipan a las necesidades futuras de los clientes?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Visitas a clientes",
+                    "Planes conjuntos con clientes"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "26.G1",
+                      "texto": "¿Cómo se relaciona su área con el cliente, directa o indirectamente?"
+                    },
+                    {
+                      "id": "26.G2",
+                      "texto": "¿Qué cambio hicieron por una necesidad del cliente?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Visitas de clientes a la planta",
+                    "Cambios derivados de requerimientos"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "26.M1",
+                      "texto": "¿Quién es el cliente del producto que haces?"
+                    },
+                    {
+                      "id": "26.M2",
+                      "texto": "¿Has conocido o escuchado directamente a un cliente?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Información de clientes en el área"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "27",
+              "nombre": "Valor",
+              "descripcion": "Investigamos lo que nuestros clientes realmente valoran y lo comunicamos a través de toda la organización.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "27.E1",
+                      "texto": "¿Cómo investiga la organización lo que el cliente realmente valora?"
+                    },
+                    {
+                      "id": "27.E2",
+                      "texto": "¿Cómo se comunica esa información a toda la organización?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Encuestas de clientes (NPS)",
+                    "Estudios de mercado"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "27.G1",
+                      "texto": "¿Qué valora el cliente del producto de su área y cómo lo sabe?"
+                    },
+                    {
+                      "id": "27.G2",
+                      "texto": "¿Cómo llega esa información a su equipo?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Resultados de encuestas en juntas",
+                    "Requisitos críticos del cliente visibles"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "27.M1",
+                      "texto": "¿Qué es lo más importante para el cliente del producto que haces?"
+                    },
+                    {
+                      "id": "27.M2",
+                      "texto": "¿Cómo te enteras de lo que opina el cliente?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Requisitos del cliente en la estación"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            },
+            {
+              "id": "28",
+              "nombre": "Medida",
+              "descripcion": "Medimos para saber dónde estamos en relación con nuestros objetivos.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    {
+                      "id": "28.E1",
+                      "texto": "¿Qué indicadores revisa y cómo se conectan con los objetivos de la empresa?"
+                    },
+                    {
+                      "id": "28.E2",
+                      "texto": "¿Qué hace cuando un indicador se desvía de la meta?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Balanced scorecard con metas",
+                    "Planes de acción ante desviaciones"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "gerentes": {
+                  "preguntas": [
+                    {
+                      "id": "28.G1",
+                      "texto": "Muéstreme los indicadores de su área. ¿Cómo van contra la meta?"
+                    },
+                    {
+                      "id": "28.G2",
+                      "texto": "¿Qué acciones tomaron por el último indicador en rojo?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Tableros actualizados",
+                    "Acciones por desviaciones"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                },
+                "miembros": {
+                  "preguntas": [
+                    {
+                      "id": "28.M1",
+                      "texto": "¿Cómo sabes si tu área va bien o mal hoy?"
+                    },
+                    {
+                      "id": "28.M2",
+                      "texto": "¿Qué haces cuando un indicador está en rojo?"
+                    }
+                  ],
+                  "evidencia": [
+                    "Indicadores visibles en el área",
+                    "Reacción del equipo ante desviaciones"
+                  ],
+                  "calificacion": {
+                    "frecuencia": null,
+                    "duracion": null,
+                    "intensidad": null,
+                    "alcance": null,
+                    "nivel": null,
+                    "comentarios": ""
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

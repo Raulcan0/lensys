@@ -30,18 +30,28 @@ class ReporteService {
         fileName = 'Reporte_$nombreEmpresaSan.docx';
 
         // 🔄 Convertir lista PDF → WORD
-        final datosWord = datos.map((d) => word.ReporteComportamiento(
-              nombre: d.nombre,
-              benchmarkGeneral: d.benchmarkGeneral,
-              niveles: d.niveles.map((k, v) => MapEntry(k, word.NivelEvaluacion(
-                valor: v.valor,
-                interpretacion: v.interpretacion,
-                benchmarkPorCargo: v.benchmarkPorCargo,
-                obs: v.obs,
-                sistemasSeleccionados: v.sistemasSeleccionados,
-                evidenciaUrl: v.evidenciaUrl,
-              ))),
-            )).toList();
+        final datosWord =
+            datos
+                .map(
+                  (d) => word.ReporteComportamiento(
+                    nombre: d.nombre,
+                    benchmarkGeneral: d.benchmarkGeneral,
+                    niveles: d.niveles.map(
+                      (k, v) => MapEntry(
+                        k,
+                        word.NivelEvaluacion(
+                          valor: v.valor,
+                          interpretacion: v.interpretacion,
+                          benchmarkPorCargo: v.benchmarkPorCargo,
+                          obs: v.obs,
+                          sistemasSeleccionados: v.sistemasSeleccionados,
+                          evidenciaUrl: v.evidenciaUrl,
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+                .toList();
 
         final path = await word.ReporteWordService.generarReporteWord(
           datosWord,
@@ -50,7 +60,6 @@ class ReporteService {
 
         file = File(path);
       }
-
       // 🔹 PDF
       else if (formato.toUpperCase().contains('PDF')) {
         fileName = 'Reporte_$nombreEmpresaSan.pdf';
@@ -58,7 +67,6 @@ class ReporteService {
         file = File('${directory.path}/$fileName');
         await file.writeAsBytes(pdfBytes);
       }
-
       // 🔹 EXCEL
       else {
         fileName = 'Reporte_$nombreEmpresaSan.xlsx';
@@ -69,10 +77,7 @@ class ReporteService {
 
       // 📤 Subir archivo a Supabase
       try {
-        final publicUrl = await storage.reemplazarReporte(
-          fileName,
-          file,
-        );
+        final publicUrl = await storage.reemplazarReporte(fileName, file);
 
         onStatus('✅ Reporte generado y subido: $publicUrl');
 

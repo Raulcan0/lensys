@@ -1,36 +1,51 @@
+import 'package:lensys/evaluacion/data/calificacion_repository.dart';
+import 'package:lensys/evaluacion/data/conexion.dart';
 import 'package:lensys/evaluacion/domain/scoring_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Acceso a la tabla `evaluaciones` y al progreso por dimensión.
 class EvaluacionRepository {
-  EvaluacionRepository([SupabaseClient? client])
-    : _client = client ?? Supabase.instance.client;
+  EvaluacionRepository({
+    SupabaseClient? client,
+    CalificacionRepository? calificaciones,
+  }) : _clientOverride = client,
+       _calificaciones = calificaciones ?? CalificacionRepository();
 
-  final SupabaseClient _client;
+  final SupabaseClient? _clientOverride;
+  final CalificacionRepository _calificaciones;
 
+  SupabaseClient get _client => _clientOverride ?? Supabase.instance.client;
+
+  /// Marca la evaluación como borrador. Sin conexión no hace nada: el
+  /// progreso ya queda guardado en el dispositivo.
   Future<void> guardarEvaluacionDraft(String evaluacionId) async {
-    await _client
-        .from('evaluaciones')
-        .update({'finalizada': false})
-        .eq('id', evaluacionId);
+    try {
+      await _client
+          .from('evaluaciones')
+          .update({'finalizada': false})
+          .eq('id', evaluacionId)
+          .timeout(tiempoMaximoServidor);
+    } catch (e) {
+      if (!esErrorDeConexion(e)) rethrow;
+    }
   }
 
-  /// Fracción de comportamientos calificados de la dimensión en la empresa.
-  /// Devuelve 0.0 si la consulta falla.
+  /// Fracción de comportamientos calificados de la dimensión en la empresa
+  /// (también sin conexión, con la copia local). Devuelve 0.0 si falla.
   Future<double> obtenerProgresoDimension(
     String empresaId,
-    String dimensionId,
-  ) async {
+    String dimensionId, {
+    int? totalComportamientos,
+  }) async {
     try {
-      final response = await _client
-          .from('calificaciones')
-          .select('comportamiento')
-          .eq('id_empresa', empresaId)
-          .eq('id_dimension', int.tryParse(dimensionId) ?? -1);
-
+      final n = await _calificaciones.contar(
+        empresaId: empresaId,
+        dimensionId: dimensionId,
+      );
       return ScoringService.progresoDimension(
-        (response as List).length,
+        n,
         dimensionId,
+        totalComportamientos: totalComportamientos,
       );
     } catch (e) {
       return 0.0;

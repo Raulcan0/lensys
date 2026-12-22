@@ -1,14 +1,12 @@
-import 'dart:developer' as dev;
-
 import 'package:lensys/evaluacion/domain/models/dimension.dart';
 import 'package:lensys/evaluacion/domain/models/reporte_comportamiento.dart';
 import 'package:lensys/evaluacion/domain/nivel.dart';
 import 'package:lensys/evaluacion/domain/scoring_service.dart';
-import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/domain/texto.dart';
 
 /// Arma los datos de los reportes (PDF, Word y Excel) a partir de las
-/// calificaciones y de los JSON de benchmark. Lógica pura.
+/// calificaciones y de las filas del modelo de evaluación de la empresa
+/// (estándar o personalizado). Lógica pura.
 class ReporteBuilder {
   ReporteBuilder._();
 
@@ -21,34 +19,32 @@ class ReporteBuilder {
     return 'C5';
   }
 
-  /// Nombre del comportamiento tal como aparece en los JSON de benchmark.
-  static String comportamientoEnJson(String comportamiento) {
-    if (!ShingoCatalogo.comportamientos.contains(comportamiento)) {
-      dev.log(
-        '⚠️ Comportamiento no reconocido: "$comportamiento"',
-        name: 'ReporteBuilder',
-      );
-    }
-    return comportamiento;
-  }
+  /// Nombre normalizado del comportamiento de una fila del modelo
+  /// ('Soporte: Invertimos...' -> 'soporte').
+  static String _comportamientoDeFila(Map<String, dynamic> item) =>
+      normalizarBenchmark(
+        item['BENCHMARK DE COMPORTAMIENTOS']?.toString() ?? '',
+      ).split(':').first.trim();
 
-  static String _nivelJson(String clave) =>
-      (Nivel.desdeClave(clave) ?? Nivel.ejecutivo).nivelJson;
+  /// Filas cuyo comportamiento es exactamente [comportamiento]. La
+  /// comparación es exacta para que 'Valor' no tome las filas de 'Valorar'
+  /// (también con nombres libres de evaluaciones personalizadas).
+  static Iterable<Map<String, dynamic>> _filasDe(
+    List<Map<String, dynamic>> benchmarkData,
+    String comportamiento,
+  ) {
+    final buscado = normalizarBenchmark(comportamiento).trim();
+    return benchmarkData.where((i) => _comportamientoDeFila(i) == buscado);
+  }
 
   static Map<String, dynamic>? _buscar(
     List<Map<String, dynamic>> benchmarkData,
     String comportamiento,
     String nivel,
   ) {
-    final normComp = normalizarBenchmark(comportamientoEnJson(comportamiento));
-    final nivelJson = _nivelJson(nivel);
-    for (final item in benchmarkData) {
-      final raw = item['BENCHMARK DE COMPORTAMIENTOS']?.toString() ?? '';
-      final baseName = normalizarBenchmark(raw).split(':').first.trim();
-      if ((baseName.contains(normComp) || normComp.contains(baseName)) &&
-          item['NIVEL'] == nivelJson) {
-        return item;
-      }
+    final nivelJson = (Nivel.desdeClave(nivel) ?? Nivel.ejecutivo).nivelJson;
+    for (final item in _filasDe(benchmarkData, comportamiento)) {
+      if (item['NIVEL'] == nivelJson) return item;
     }
     return null;
   }
@@ -158,17 +154,11 @@ class ReporteBuilder {
         );
       }
 
+      final filasComp = _filasDe(benchmarkData, comp.nombre);
       final benchmarkGeneral =
-          benchmarkData.firstWhere(
-            (item) =>
-                item['BENCHMARK DE COMPORTAMIENTOS'] != null &&
-                item['BENCHMARK DE COMPORTAMIENTOS']
-                    .toString()
-                    .toLowerCase()
-                    .contains(comportamientoEnJson(comp.nombre).toLowerCase()),
-            orElse: () => {},
-          )['BENCHMARK DE COMPORTAMIENTOS'] ??
-          'Benchmark no disponible';
+          filasComp.isEmpty
+              ? 'Benchmark no disponible'
+              : filasComp.first['BENCHMARK DE COMPORTAMIENTOS'].toString();
 
       reporteData.add(
         ReporteComportamiento(

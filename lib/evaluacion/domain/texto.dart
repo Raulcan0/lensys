@@ -91,12 +91,13 @@ String normalizarBenchmark(String s) {
 
 /// Normalizador tolerante de la tabla de resultados en memoria
 /// (minúsculas, sin caracteres no alfanuméricos y espacios simples).
-String normalizarClaveTabla(String s) => s
-    .toString()
-    .toLowerCase()
-    .replaceAll(RegExp(r"[^a-z0-9\s]", unicode: true), '')
-    .replaceAll(RegExp(r"\s+"), ' ')
-    .trim();
+String normalizarClaveTabla(String s) =>
+    s
+        .toString()
+        .toLowerCase()
+        .replaceAll(RegExp(r"[^a-z0-9\s]", unicode: true), '')
+        .replaceAll(RegExp(r"\s+"), ' ')
+        .trim();
 
 /// Extrae el número de dimensión ("d1", "1", "dim2" -> "1"/"2"); '' si no hay.
 String numeroDeDimension(String s) {

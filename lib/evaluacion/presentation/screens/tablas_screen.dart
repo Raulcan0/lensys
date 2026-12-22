@@ -30,7 +30,8 @@ class TablasDimensionScreen extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<TablasDimensionScreen> createState() => _TablasDimensionScreenState();
+  ConsumerState<TablasDimensionScreen> createState() =>
+      _TablasDimensionScreenState();
 }
 
 class _TablasDimensionScreenState extends ConsumerState<TablasDimensionScreen>

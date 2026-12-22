@@ -25,14 +25,22 @@ class ReporteShingoService {
       empresaId: empresaId,
     );
 
-    final nombreArchivo = '${empresaNombre.replaceAll(' ', '_')}-reporte_shingo.pdf';
+    final nombreArchivo =
+        '${empresaNombre.replaceAll(' ', '_')}-reporte_shingo.pdf';
     await storage.subirReporteBinario(nombreArchivo, pdfData);
   }
 
-  static Future<Uint8List> _generarPdfShingoCompleto(Map<String, ShingoResultData> tabla, String empresaNombre) async {
+  static Future<Uint8List> _generarPdfShingoCompleto(
+    Map<String, ShingoResultData> tabla,
+    String empresaNombre,
+  ) async {
     final pdf = pw.Document();
     int pagina = 1;
-    final totalPaginas = tabla.values.fold<int>(0, (acc, e) => acc + (e.subcategorias.isNotEmpty ? e.subcategorias.length + 1 : 1));
+    final totalPaginas = tabla.values.fold<int>(
+      0,
+      (acc, e) =>
+          acc + (e.subcategorias.isNotEmpty ? e.subcategorias.length + 1 : 1),
+    );
 
     for (final entry in tabla.entries) {
       final tituloCategoria = entry.key;
@@ -45,14 +53,15 @@ class ReporteShingoService {
         pw.Page(
           pageFormat: PdfPageFormat.a5,
           margin: const pw.EdgeInsets.all(18),
-          build: (context) => _buildHojaShingoPdf(
-            dataCategoria,
-            tituloCategoria,
-            empresaNombre,
-            pagina,
-            totalPaginas,
-            imagenBytes: imagenBytes,
-          ),
+          build:
+              (context) => _buildHojaShingoPdf(
+                dataCategoria,
+                tituloCategoria,
+                empresaNombre,
+                pagina,
+                totalPaginas,
+                imagenBytes: imagenBytes,
+              ),
         ),
       );
       pagina++;
@@ -67,14 +76,15 @@ class ReporteShingoService {
             pw.Page(
               pageFormat: PdfPageFormat.a5,
               margin: const pw.EdgeInsets.all(18),
-              build: (context) => _buildHojaShingoPdf(
-                subEntry.value,
-                subEntry.key,
-                empresaNombre,
-                pagina,
-                totalPaginas,
-                imagenBytes: subImagenBytes,
-              ),
+              build:
+                  (context) => _buildHojaShingoPdf(
+                    subEntry.value,
+                    subEntry.key,
+                    empresaNombre,
+                    pagina,
+                    totalPaginas,
+                    imagenBytes: subImagenBytes,
+                  ),
             ),
           );
           pagina++;
@@ -94,7 +104,10 @@ class ReporteShingoService {
     Uint8List? imagenBytes,
   }) {
     final txtStyle = const pw.TextStyle(fontSize: 8.7);
-    final headerStyle = pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold);
+    final headerStyle = pw.TextStyle(
+      fontSize: 12,
+      fontWeight: pw.FontWeight.bold,
+    );
 
     return pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.stretch,
@@ -103,46 +116,100 @@ class ReporteShingoService {
           mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
           children: [
             pw.Text('Calidad', style: headerStyle),
-            pw.Text(empresaNombre, style: pw.TextStyle(fontSize: 9.5, fontWeight: pw.FontWeight.bold, color: PdfColors.blueGrey800)),
-            pw.Text('p. $pagina de $totalPaginas', style: const pw.TextStyle(fontSize: 8.5)),
+            pw.Text(
+              empresaNombre,
+              style: pw.TextStyle(
+                fontSize: 9.5,
+                fontWeight: pw.FontWeight.bold,
+                color: PdfColors.blueGrey800,
+              ),
+            ),
+            pw.Text(
+              'p. $pagina de $totalPaginas',
+              style: const pw.TextStyle(fontSize: 8.5),
+            ),
           ],
         ),
         pw.SizedBox(height: 3),
-        pw.Text(titulo, style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10)),
+        pw.Text(
+          titulo,
+          style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10),
+        ),
         pw.SizedBox(height: 7),
         if (imagenBytes != null)
           pw.Container(
             alignment: pw.Alignment.center,
             height: 95,
             margin: const pw.EdgeInsets.symmetric(vertical: 2),
-            decoration: pw.BoxDecoration(border: pw.Border.all(color: PdfColors.grey600)),
-            child: pw.Image(pw.MemoryImage(imagenBytes), fit: pw.BoxFit.contain),
+            decoration: pw.BoxDecoration(
+              border: pw.Border.all(color: PdfColors.grey600),
+            ),
+            child: pw.Image(
+              pw.MemoryImage(imagenBytes),
+              fit: pw.BoxFit.contain,
+            ),
           ),
         pw.SizedBox(height: 7),
         pw.Row(
           children: [
-            pw.Expanded(child: _campoBlock('Cómo se calcula', data.campos['Cómo se calcula'] ?? '', txtStyle)),
+            pw.Expanded(
+              child: _campoBlock(
+                'Cómo se calcula',
+                data.campos['Cómo se calcula'] ?? '',
+                txtStyle,
+              ),
+            ),
             pw.SizedBox(width: 6),
-            pw.Expanded(child: _campoBlock('Cómo se mide', data.campos['Cómo se mide'] ?? '', txtStyle)),
+            pw.Expanded(
+              child: _campoBlock(
+                'Cómo se mide',
+                data.campos['Cómo se mide'] ?? '',
+                txtStyle,
+              ),
+            ),
           ],
         ),
         pw.SizedBox(height: 5),
         _campoBlock('Alcance', data.campos['Alcance'] ?? '', txtStyle),
         pw.SizedBox(height: 4),
-        _campoBlock('¿Por qué es importante?', data.campos['¿Por qué es importante?'] ?? '', txtStyle),
+        _campoBlock(
+          '¿Por qué es importante?',
+          data.campos['¿Por qué es importante?'] ?? '',
+          txtStyle,
+        ),
         pw.SizedBox(height: 4),
-        _campoBlock('Sistemas usados para mejorar', data.campos['Sistemas usados para mejorar'] ?? '', txtStyle),
+        _campoBlock(
+          'Sistemas usados para mejorar',
+          data.campos['Sistemas usados para mejorar'] ?? '',
+          txtStyle,
+        ),
         pw.SizedBox(height: 4),
-        _campoBlock('Explicación de desviaciones', data.campos['Explicación de desviaciones'] ?? '', txtStyle),
+        _campoBlock(
+          'Explicación de desviaciones',
+          data.campos['Explicación de desviaciones'] ?? '',
+          txtStyle,
+        ),
         pw.SizedBox(height: 4),
-        _campoBlock('Cambios en los últimos 3 años', data.campos['Cambios en los últimos 3 años'] ?? '', txtStyle),
+        _campoBlock(
+          'Cambios en los últimos 3 años',
+          data.campos['Cambios en los últimos 3 años'] ?? '',
+          txtStyle,
+        ),
         pw.SizedBox(height: 4),
-        _campoBlock('Cómo se definen metas', data.campos['Cómo se definen metas'] ?? '', txtStyle),
+        _campoBlock(
+          'Cómo se definen metas',
+          data.campos['Cómo se definen metas'] ?? '',
+          txtStyle,
+        ),
       ],
     );
   }
 
-  static pw.Widget _campoBlock(String titulo, String contenido, pw.TextStyle style) {
+  static pw.Widget _campoBlock(
+    String titulo,
+    String contenido,
+    pw.TextStyle style,
+  ) {
     return pw.Container(
       width: double.infinity,
       padding: const pw.EdgeInsets.symmetric(vertical: 4, horizontal: 7),
@@ -154,9 +221,17 @@ class ReporteShingoService {
       child: pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
-          pw.Text(titulo, style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 8.5)),
+          pw.Text(
+            titulo,
+            style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 8.5),
+          ),
           pw.SizedBox(height: 2),
-          pw.Text(contenido.isEmpty ? '[No completado]' : contenido, style: style, maxLines: 4, overflow: pw.TextOverflow.clip),
+          pw.Text(
+            contenido.isEmpty ? '[No completado]' : contenido,
+            style: style,
+            maxLines: 4,
+            overflow: pw.TextOverflow.clip,
+          ),
         ],
       ),
     );

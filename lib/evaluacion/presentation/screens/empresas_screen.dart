@@ -3,6 +3,7 @@
 import 'package:lensys/evaluacion/presentation/screens/historial_screen.dart';
 import 'package:lensys/evaluacion/application/evaluacion_context.dart';
 import 'package:lensys/evaluacion/application/repositorios.dart';
+import 'package:lensys/evaluacion/data/evaluacion_finalizada.dart';
 import 'package:lensys/evaluacion/presentation/screens/chat_screen.dart';
 import 'package:lensys/evaluacion/presentation/widgets/drawer_lensys.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/presentation/screens/dimensiones_screen.dart';
+import 'package:lensys/evaluacion/presentation/screens/documentos_evaluacion_screen.dart';
 
 // Servicio para empresas
 
@@ -42,7 +44,8 @@ class _EmpresasScreenState extends ConsumerState<EmpresasScreen> {
   Future<void> _cargarEmpresas() async {
     setState(() => isLoading = true);
     try {
-      final loadedEmpresas = await ref.read(empresaRepositoryProvider).getEmpresas();
+      final loadedEmpresas =
+          await ref.read(empresaRepositoryProvider).getEmpresas();
       setState(() {
         empresas.clear();
         empresas.addAll(loadedEmpresas);
@@ -51,10 +54,62 @@ class _EmpresasScreenState extends ConsumerState<EmpresasScreen> {
           empresaCreada = empresas.first;
         }
       });
+      await _cargarFinalizadas();
     } catch (e) {
       setState(() => isLoading = false);
       debugPrint('Error cargando empresas: $e');
     }
+  }
+
+  /// Empresas cuya evaluación se finalizó en este dispositivo.
+  final Set<String> _finalizadas = {};
+
+  Future<void> _cargarFinalizadas() async {
+    final ids = <String>{};
+    for (final e in empresas) {
+      if (await EvaluacionFinalizada.esFinalizada(e.id)) ids.add(e.id);
+    }
+    if (!mounted) return;
+    setState(() {
+      _finalizadas
+        ..clear()
+        ..addAll(ids);
+    });
+  }
+
+  /// Evaluación finalizada: ver resultados (sin poder calificar) o reabrirla.
+  /// Devuelve true si hay que abrir la pantalla de dimensiones.
+  Future<bool> _opcionesFinalizada(Empresa empresa) async {
+    final opcion = await showDialog<String>(
+      context: context,
+      builder:
+          (ctx) => AlertDialog(
+            title: const Text('Evaluación finalizada'),
+            content: Text(
+              'La evaluación de ${empresa.nombre} está finalizada. Puedes ver '
+              'sus resultados sin modificarla o reabrirla para seguir calificando.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Cancelar'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, 'reabrir'),
+                child: const Text('Reabrir'),
+              ),
+              ElevatedButton(
+                onPressed: () => Navigator.pop(ctx, 'ver'),
+                child: const Text('Ver resultados'),
+              ),
+            ],
+          ),
+    );
+    if (opcion == 'reabrir') {
+      await EvaluacionFinalizada.reabrir(empresa.id);
+      setState(() => _finalizadas.remove(empresa.id));
+    }
+    return opcion != null;
   }
 
   Future<void> _obtenerCorreoUsuario() async {
@@ -78,11 +133,12 @@ class _EmpresasScreenState extends ConsumerState<EmpresasScreen> {
         centerTitle: true,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () => Navigator.pushNamedAndRemoveUntil(
-            context,
-            '/home',
-            (route) => false,
-          ),
+          onPressed:
+              () => Navigator.pushNamedAndRemoveUntil(
+                context,
+                '/home',
+                (route) => false,
+              ),
         ),
         title: const Text(
           'LensysApp',
@@ -137,47 +193,61 @@ class _EmpresasScreenState extends ConsumerState<EmpresasScreen> {
                         ),
                       const SizedBox(height: 20),
                       if (empresaCreada != null)
-                       _buildButton(
-  context,
-  label: "Evaluación de ${empresaCreada.nombre}",
-  onTap: () {
-    final String nuevaEvaluacionId = const Uuid().v4();
+                        _buildButton(
+                          context,
+                          label:
+                              _finalizadas.contains(empresaCreada.id)
+                                  ? "Evaluación de ${empresaCreada.nombre} (finalizada)"
+                                  : "Evaluación de ${empresaCreada.nombre}",
+                          onTap: () async {
+                            if (_finalizadas.contains(empresaCreada.id)) {
+                              final seguir = await _opcionesFinalizada(
+                                empresaCreada,
+                              );
+                              if (!seguir || !mounted) return;
+                            }
+                            final String nuevaEvaluacionId = const Uuid().v4();
 
-    // ✅ Guardar empresa activa globalmente para sincronización y Drawer
-    ref.read(evaluacionContextProvider.notifier).seleccionarEmpresa(empresaCreada);
+                            // ✅ Guardar empresa activa globalmente para sincronización y Drawer
+                            ref
+                                .read(evaluacionContextProvider.notifier)
+                                .seleccionarEmpresa(empresaCreada);
 
-    // 🔔 Confirmación visual (opcional)
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('✅ Empresa activa: ${empresaCreada.nombre}'),
-        duration: const Duration(seconds: 2),
-      ),
-    );
+                            // 🔔 Confirmación visual (opcional)
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  '✅ Empresa activa: ${empresaCreada.nombre}',
+                                ),
+                                duration: const Duration(seconds: 2),
+                              ),
+                            );
 
-    // 🚀 Ir a la pantalla de Dimensiones
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => DimensionesScreen(
-          empresa: empresaCreada,
-          evaluacionId: nuevaEvaluacionId,
-        ),
-      ),
-    );
-  },
-),
-const SizedBox(height: 20),
-_buildButton(
-  context,
-  label: 'HISTORIAL',
-  onTap: () => Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (_) => const HistorialScreen(),
-    ),
-  ),
-),
-
+                            // 🚀 Ir a la pantalla de Dimensiones
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder:
+                                    (_) => DimensionesScreen(
+                                      empresa: empresaCreada,
+                                      evaluacionId: nuevaEvaluacionId,
+                                    ),
+                              ),
+                            );
+                          },
+                        ),
+                      const SizedBox(height: 20),
+                      _buildButton(
+                        context,
+                        label: 'HISTORIAL',
+                        onTap:
+                            () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const HistorialScreen(),
+                              ),
+                            ),
+                      ),
                     ],
                   ),
         ),
@@ -334,10 +404,23 @@ _buildButton(
                     );
 
                     try {
-                      await ref.read(empresaRepositoryProvider).addEmpresa(nuevaEmpresa);
+                      await ref
+                          .read(empresaRepositoryProvider)
+                          .addEmpresa(nuevaEmpresa);
                       if (!mounted) return;
                       setState(() => empresas.add(nuevaEmpresa));
                       Navigator.pop(context);
+                      // Al crear la evaluación se piden los documentos de la
+                      // empresa para que la IA arme el prereporte.
+                      Navigator.push(
+                        this.context,
+                        MaterialPageRoute(
+                          builder:
+                              (_) => DocumentosEvaluacionScreen(
+                                empresa: nuevaEmpresa,
+                              ),
+                        ),
+                      );
                     } catch (e) {
                       debugPrint('❌ Error al guardar empresa: $e');
                       if (!mounted) return;

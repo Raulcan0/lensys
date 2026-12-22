@@ -35,19 +35,26 @@ class ActualizacionDialog extends StatelessWidget {
             showDialog(
               context: context,
               barrierDismissible: false,
-              builder: (_) => const AlertDialog(
-                content: SizedBox(
-                  height: 80,
-                  child: Center(child: CircularProgressIndicator()),
-                ),
-              ),
+              builder:
+                  (_) => const AlertDialog(
+                    content: SizedBox(
+                      height: 80,
+                      child: Center(child: CircularProgressIndicator()),
+                    ),
+                  ),
             );
             final success = await svc.downloadAndLaunchRelease(info);
             // ignore: use_build_context_synchronously
             Navigator.of(context).pop(); // cerrar progreso
             // ignore: use_build_context_synchronously
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(success ? 'Descarga iniciada. Ejecutando instalador.' : 'Error al descargar o ejecutar el instalador.')),
+              SnackBar(
+                content: Text(
+                  success
+                      ? 'Descarga iniciada. Ejecutando instalador.'
+                      : 'Error al descargar o ejecutar el instalador.',
+                ),
+              ),
             );
           },
           child: const Text('Actualizar'),

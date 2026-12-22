@@ -12,6 +12,7 @@ import 'package:lensys/evaluacion/application/text_size_provider.dart';
 import 'package:lensys/evaluacion/application/theme_provider.dart';
 import 'package:lensys/evaluacion/data/evaluacion_cache_repository.dart';
 import 'package:lensys/evaluacion/application/release.dart';
+import 'package:lensys/evaluacion/application/sincronizacion.dart';
 import 'package:lensys/evaluacion/presentation/widgets/actualizaciones.dart';
 import 'package:lensys/home.dart';
 import 'package:lensys/custom/configurations.dart';
@@ -47,14 +48,27 @@ class _MyAppState extends ConsumerState<MyApp> {
   void initState() {
     super.initState();
 
+    // Sube lo que se haya guardado sin conexión y sigue revisando cada minuto
+    // (después del primer frame: no se cambian providers durante el build).
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => ref.read(sincronizacionProvider.notifier).iniciar(),
+    );
+
     // 🔒 Ejecutar después del primer frame (ya existe MaterialApp)
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final updateState = await ref.read(
-        updateCheckerProvider((
-          appId: kAppId,
-          currentBuild: kCurrentBuild,
-        )).future,
-      );
+      final UpdateState updateState;
+      try {
+        updateState = await ref.read(
+          updateCheckerProvider((
+            appId: kAppId,
+            currentBuild: kCurrentBuild,
+          )).future,
+        );
+      } catch (e) {
+        // Sin conexión no se revisan actualizaciones.
+        debugPrint('No se pudo revisar actualizaciones: $e');
+        return;
+      }
 
       if (!mounted) return;
 

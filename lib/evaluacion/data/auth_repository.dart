@@ -12,9 +12,16 @@ class AuthService {
 
   /// Registra un nuevo usuario
   Future<Map<String, dynamic>> register(
-      String email, String password, String telefono) async {
+    String email,
+    String password,
+    String telefono,
+  ) async {
     try {
-      await _client.auth.signUp(email: email, password: password, data: {'telefono': telefono});
+      await _client.auth.signUp(
+        email: email,
+        password: password,
+        data: {'telefono': telefono},
+      );
       // Guardar credenciales localmente después de un registro exitoso
       final userId = _client.auth.currentUser?.id;
       if (userId != null) await _saveLocalCredentials(email, password, userId);
@@ -29,7 +36,10 @@ class AuthService {
   /// Inicia sesión con email y contraseña
   Future<Map<String, dynamic>> login(String email, String password) async {
     try {
-      final res = await _client.auth.signInWithPassword(email: email, password: password);
+      final res = await _client.auth.signInWithPassword(
+        email: email,
+        password: password,
+      );
       final userId = res.user?.id;
       if (userId != null) await _saveLocalCredentials(email, password, userId);
       return {'success': true};
@@ -83,7 +93,11 @@ class AuthService {
     return prefs.getString(_keyUserId);
   }
 
-  Future<void> _saveLocalCredentials(String email, String password, String userId) async {
+  Future<void> _saveLocalCredentials(
+    String email,
+    String password,
+    String userId,
+  ) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_keyEmail, email);
     await prefs.setString(_keyPassword, password);

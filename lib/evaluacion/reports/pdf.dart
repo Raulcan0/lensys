@@ -31,25 +31,34 @@ class ReportePdfService {
         pw.MultiPage(
           pageFormat: PdfPageFormat.a4.landscape,
           margin: const pw.EdgeInsets.all(20),
-          build: (context) => [
-            pw.Text("BENCHMARK DE COMPORTAMIENTOS", style: headerStyle),
-            pw.SizedBox(height: 6),
-            pw.Container(
-              width: double.infinity,
-              padding: const pw.EdgeInsets.all(8),
-              decoration: pw.BoxDecoration(
-                border: pw.Border.all(color: PdfColors.grey700),
-                color: PdfColors.grey200,
-              ),
-              child: pw.Text(comp.benchmarkGeneral, style: txtNormal),
-            ),
-            pw.SizedBox(height: 10),
-            _tablaNiveles(comp, headerStyle, txtSmall, roboto),
-            pw.SizedBox(height: 20),
-            pw.Divider(),
-            pw.SizedBox(height: 10),
-            pw.Center(child: pw.Text("Resumen Gráfico", style: headerStyle)),
-          ],
+          maxPages: 200,
+          build:
+              (context) => [
+                pw.Text("BENCHMARK DE COMPORTAMIENTOS", style: headerStyle),
+                pw.SizedBox(height: 6),
+                pw.Container(
+                  width: double.infinity,
+                  padding: const pw.EdgeInsets.all(8),
+                  decoration: pw.BoxDecoration(
+                    border: pw.Border.all(color: PdfColors.grey700),
+                    color: PdfColors.grey200,
+                  ),
+                  child: pw.Text(comp.benchmarkGeneral, style: txtNormal),
+                ),
+                pw.SizedBox(height: 10),
+                _tablaNiveles(comp, headerStyle, txtSmall, roboto),
+                pw.SizedBox(height: 12),
+                // Los hallazgos van fuera de la tabla: una fila de tabla no
+                // puede partirse entre páginas y, con muchas observaciones,
+                // el PDF fallaba (TooManyPagesException) y no se generaba.
+                ..._hallazgos(comp, headerStyle, txtSmall),
+                pw.SizedBox(height: 20),
+                pw.Divider(),
+                pw.SizedBox(height: 10),
+                pw.Center(
+                  child: pw.Text("Resumen Gráfico", style: headerStyle),
+                ),
+              ],
         ),
       );
 
@@ -57,21 +66,22 @@ class ReportePdfService {
         pw.Page(
           pageFormat: PdfPageFormat.a4.landscape,
           margin: const pw.EdgeInsets.all(20),
-          build: (context) => pw.Column(
-            crossAxisAlignment: pw.CrossAxisAlignment.center,
-            children: [
-              pw.Center(
-                child: pw.Container(
-                  alignment: pw.Alignment.center,
-                  width: PdfPageFormat.a4.width * 0.7,
-                  height: 180,
-                  child: _buildVerticalBarChartConEscala(comp, robotoBold),
-                ),
+          build:
+              (context) => pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.center,
+                children: [
+                  pw.Center(
+                    child: pw.Container(
+                      alignment: pw.Alignment.center,
+                      width: PdfPageFormat.a4.width * 0.7,
+                      height: 180,
+                      child: _buildVerticalBarChartConEscala(comp, robotoBold),
+                    ),
+                  ),
+                  pw.SizedBox(height: 25),
+                  _campoRecomendacionVacio(headerStyle),
+                ],
               ),
-              pw.SizedBox(height: 25),
-              _campoRecomendacionVacio(headerStyle),
-            ],
-          ),
         ),
       );
 
@@ -92,11 +102,16 @@ class ReportePdfService {
       pw.MultiPage(
         pageFormat: PdfPageFormat.a4.landscape,
         margin: const pw.EdgeInsets.all(20),
-        build: (context) => [
-          pw.Text("EVIDENCIAS POR COMPORTAMIENTO Y NIVEL", style: headerStyle),
-          pw.SizedBox(height: 10),
-          _tablaEvidencias(datos, evidenciaBytes, headerStyle, txtNormal),
-        ],
+        maxPages: 200,
+        build:
+            (context) => [
+              pw.Text(
+                "EVIDENCIAS POR COMPORTAMIENTO Y NIVEL",
+                style: headerStyle,
+              ),
+              pw.SizedBox(height: 10),
+              _tablaEvidencias(datos, evidenciaBytes, headerStyle, txtNormal),
+            ],
       ),
     );
 
@@ -143,7 +158,7 @@ class ReportePdfService {
               "Interpretación",
               "Benchmark por Cargo",
               "Sistemas",
-              "Hallazgos"
+              "Hallazgos",
             ])
               pw.Padding(
                 padding: const pw.EdgeInsets.all(4),
@@ -155,37 +170,116 @@ class ReportePdfService {
           pw.TableRow(
             children: [
               pw.Padding(
-                  padding: const pw.EdgeInsets.all(4),
-                  child: pw.Text(getNivelNombre(key), style: cellStyle)),
+                padding: const pw.EdgeInsets.all(4),
+                child: pw.Text(getNivelNombre(key), style: cellStyle),
+              ),
               pw.Padding(
-                  padding: const pw.EdgeInsets.all(4),
-                  child: pw.Text(
-                      comp.niveles[key]?.valor.toStringAsFixed(2) ?? '0.00',
-                      style: cellStyle)),
+                padding: const pw.EdgeInsets.all(4),
+                child: pw.Text(
+                  comp.niveles[key]?.valor.toStringAsFixed(2) ?? '0.00',
+                  style: cellStyle,
+                ),
+              ),
               pw.Padding(
-                  padding: const pw.EdgeInsets.all(4),
-                  child: pw.Text(comp.niveles[key]?.interpretacion ?? '-', style: cellStyle)),
+                padding: const pw.EdgeInsets.all(4),
+                child: pw.Text(
+                  comp.niveles[key]?.interpretacion ?? '-',
+                  style: cellStyle,
+                ),
+              ),
               pw.Padding(
-                  padding: const pw.EdgeInsets.all(4),
-                  child: pw.Text(comp.niveles[key]?.benchmarkPorCargo ?? '-', style: cellStyle)),
+                padding: const pw.EdgeInsets.all(4),
+                child: pw.Text(
+                  comp.niveles[key]?.benchmarkPorCargo ?? '-',
+                  style: cellStyle,
+                ),
+              ),
               pw.Padding(
-                  padding: const pw.EdgeInsets.all(4),
-                  child: pw.Text(
-                      comp.niveles[key]?.sistemasSeleccionados.isEmpty == true
-                          ? "Sin sistemas"
-                          : (comp.niveles[key]?.sistemasSeleccionados.join(", ") ?? "-"),
-                      style: cellStyle)),
+                padding: const pw.EdgeInsets.all(4),
+                child: pw.Text(
+                  comp.niveles[key]?.sistemasSeleccionados.isEmpty == true
+                      ? "Sin sistemas"
+                      : (comp.niveles[key]?.sistemasSeleccionados.join(", ") ??
+                          "-"),
+                  style: cellStyle,
+                ),
+              ),
               pw.Padding(
-                  padding: const pw.EdgeInsets.all(4),
-                  child: pw.Text(comp.niveles[key]?.obs ?? '-', style: cellStyle)),
+                padding: const pw.EdgeInsets.all(4),
+                child: pw.Text(
+                  _resumenHallazgos(comp.niveles[key]?.obs),
+                  style: cellStyle,
+                ),
+              ),
             ],
           ),
       ],
     );
   }
 
+  /// Observaciones de un nivel, una por elemento ('- a\n- b' -> [a, b]).
+  static List<String> _observaciones(String? obs) {
+    if (obs == null || obs.trim().isEmpty || obs == 'Sin observaciones') {
+      return const [];
+    }
+    return obs
+        .split(RegExp(r'\n- '))
+        .map((o) => o.replaceFirst(RegExp(r'^- '), '').trim())
+        .where((o) => o.isNotEmpty)
+        .toList();
+  }
+
+  static String _resumenHallazgos(String? obs) {
+    final n = _observaciones(obs).length;
+    if (n == 0) return 'Sin observaciones';
+    return n == 1
+        ? '1 observación (ver abajo)'
+        : '$n observaciones (ver abajo)';
+  }
+
+  /// Texto partido en trozos para que ningún bloque sea más alto que una
+  /// página (un bloque así tampoco puede partirse).
+  static Iterable<String> _trozos(String texto, {int max = 1200}) sync* {
+    for (var i = 0; i < texto.length; i += max) {
+      yield texto.substring(i, i + max > texto.length ? texto.length : i + max);
+    }
+  }
+
+  /// Hallazgos por nivel como bloques sueltos, que sí pueden repartirse
+  /// entre páginas.
+  static List<pw.Widget> _hallazgos(
+    ReporteComportamiento comp,
+    pw.TextStyle headerStyle,
+    pw.TextStyle cellStyle,
+  ) {
+    const nombres = {
+      'E': 'Ejecutivo',
+      'G': 'Gerente',
+      'M': 'Miembro de Equipo',
+    };
+    final widgets = <pw.Widget>[];
+    for (final key in ['E', 'G', 'M']) {
+      final obs = _observaciones(comp.niveles[key]?.obs);
+      if (obs.isEmpty) continue;
+      widgets.add(
+        pw.Padding(
+          padding: const pw.EdgeInsets.only(top: 6, bottom: 2),
+          child: pw.Text('Hallazgos · ${nombres[key]}', style: headerStyle),
+        ),
+      );
+      for (final o in obs) {
+        for (final t in _trozos(o)) {
+          widgets.add(pw.Bullet(text: t, style: cellStyle, bulletSize: 3));
+        }
+      }
+    }
+    return widgets;
+  }
+
   static pw.Widget _buildVerticalBarChartConEscala(
-      ReporteComportamiento comp, pw.Font fontBold) {
+    ReporteComportamiento comp,
+    pw.Font fontBold,
+  ) {
     final labels = ['Ejecutivo', 'Gerente', 'Miembro'];
     final values = [
       comp.niveles['E']?.valor ?? 0,
@@ -213,15 +307,20 @@ class ReportePdfService {
                 color: barColors[i],
               ),
               pw.SizedBox(height: 5),
-              pw.Text(values[i].toStringAsFixed(2),
-                  style: pw.TextStyle(font: fontBold, fontSize: 8)),
+              pw.Text(
+                values[i].toStringAsFixed(2),
+                style: pw.TextStyle(font: fontBold, fontSize: 8),
+              ),
               pw.SizedBox(height: 3),
-              pw.Text(labels[i],
-                  style: pw.TextStyle(
-                      font: fontBold,
-                      fontSize: 9,
-                      fontWeight: pw.FontWeight.bold,
-                      color: barColors[i])),
+              pw.Text(
+                labels[i],
+                style: pw.TextStyle(
+                  font: fontBold,
+                  fontSize: 9,
+                  fontWeight: pw.FontWeight.bold,
+                  color: barColors[i],
+                ),
+              ),
             ],
           ),
         );
@@ -261,14 +360,17 @@ class ReportePdfService {
           decoration: const pw.BoxDecoration(color: PdfColors.grey200),
           children: [
             pw.Padding(
-                padding: const pw.EdgeInsets.all(4),
-                child: pw.Text('Comportamiento', style: headerStyle)),
+              padding: const pw.EdgeInsets.all(4),
+              child: pw.Text('Comportamiento', style: headerStyle),
+            ),
             pw.Padding(
-                padding: const pw.EdgeInsets.all(4),
-                child: pw.Text('Nivel', style: headerStyle)),
+              padding: const pw.EdgeInsets.all(4),
+              child: pw.Text('Nivel', style: headerStyle),
+            ),
             pw.Padding(
-                padding: const pw.EdgeInsets.all(4),
-                child: pw.Text('Evidencia', style: headerStyle)),
+              padding: const pw.EdgeInsets.all(4),
+              child: pw.Text('Evidencia', style: headerStyle),
+            ),
           ],
         ),
         for (final comp in datos)
@@ -277,27 +379,31 @@ class ReportePdfService {
               pw.TableRow(
                 children: [
                   pw.Padding(
-                      padding: const pw.EdgeInsets.all(4),
-                      child: pw.Text(comp.nombre, style: txtNormal)),
+                    padding: const pw.EdgeInsets.all(4),
+                    child: pw.Text(comp.nombre, style: txtNormal),
+                  ),
                   pw.Padding(
                     padding: const pw.EdgeInsets.all(4),
                     child: pw.Text(
                       nivel == 'E'
                           ? 'Ejecutivo'
                           : nivel == 'G'
-                              ? 'Gerente'
-                              : 'Miembro de Equipo',
+                          ? 'Gerente'
+                          : 'Miembro de Equipo',
                       style: txtNormal,
                     ),
                   ),
                   pw.Padding(
                     padding: const pw.EdgeInsets.all(4),
-                    child: evidenciaBytes["${comp.nombre}-$nivel"] != null
-                        ? pw.Image(
-                            pw.MemoryImage(
-                                evidenciaBytes["${comp.nombre}-$nivel"]!),
-                            height: 60)
-                        : pw.Text("Sin imagen", style: txtNormal),
+                    child:
+                        evidenciaBytes["${comp.nombre}-$nivel"] != null
+                            ? pw.Image(
+                              pw.MemoryImage(
+                                evidenciaBytes["${comp.nombre}-$nivel"]!,
+                              ),
+                              height: 60,
+                            )
+                            : pw.Text("Sin imagen", style: txtNormal),
                   ),
                 ],
               ),

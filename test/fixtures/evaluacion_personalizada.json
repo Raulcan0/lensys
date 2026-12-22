@@ -1,0 +1,110 @@
+{
+  "escala": {
+    "lentes": ["frecuencia", "duracion", "intensidad", "alcance", "rol"],
+    "niveles": [
+      { "nivel": 1, "rango": "0-20%", "descripcion": "Infrecuente, iniciado, apático, aislado" },
+      { "nivel": 2, "rango": "21-40%", "descripcion": "Por evento, experimental, compromiso individual, en silos" },
+      { "nivel": 3, "rango": "41-60%", "descripcion": "Frecuente, repetible, compromiso local, funcional" },
+      { "nivel": 4, "rango": "61-80%", "descripcion": "Consistente, estable, compromiso amplio, varios procesos" },
+      { "nivel": 5, "rango": "81-100%", "descripcion": "Constante, arraigado, compromiso total, toda la empresa" }
+    ]
+  },
+  "dimensiones": [
+    {
+      "id": "1",
+      "nombre": "IMPULSORES CULTURALES",
+      "principios": [
+        {
+          "id": "1",
+          "nombre": "Respetar a Cada Individuo",
+          "comportamientos": [
+            {
+              "id": "1",
+              "nombre": "Soporte",
+              "descripcion": "Invertimos en el desarrollo de todos y los alentamos a maximizar su potencial.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    { "id": "1.1.E1", "texto": "¿Qué decisiones tomó este año para invertir en el desarrollo de las personas y cómo sabe que dieron resultado?" },
+                    { "id": "1.1.E2", "texto": "¿Cómo se asegura de que el desarrollo llegue también al personal operativo y a todos los turnos?" }
+                  ],
+                  "evidencia": ["Presupuesto de formación ejercido", "Plan de sucesión", "Indicadores de efectividad de la formación"]
+                },
+                "gerentes": {
+                  "preguntas": [
+                    { "id": "1.1.G1", "texto": "Muéstreme el plan de desarrollo de una persona de su equipo. ¿Cuándo lo revisaron juntos por última vez?" },
+                    { "id": "1.1.G2", "texto": "¿Qué hace cuando alguien de su equipo quiere aprender una nueva habilidad?" }
+                  ],
+                  "evidencia": ["Matriz de habilidades actualizada", "Planes individuales de desarrollo", "Registros de retroalimentación"]
+                },
+                "miembros": {
+                  "preguntas": [
+                    { "id": "1.1.M1", "texto": "¿Qué has aprendido en los últimos seis meses y quién te ayudó a aprenderlo?" },
+                    { "id": "1.1.M2", "texto": "¿Alguien ha hablado contigo sobre tu progreso o sobre lo que quieres lograr aquí?" }
+                  ],
+                  "evidencia": ["Certificaciones por estación", "Polivalencia visible en la línea"]
+                }
+              }
+            },
+            {
+              "id": "2",
+              "nombre": "Reconocimiento",
+              "descripcion": "Honramos las contribuciones de cada empleado.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    { "id": "1.2.E1", "texto": "¿Cuándo fue la última vez que reconoció personalmente a alguien del piso y por qué?" },
+                    { "id": "1.2.E2", "texto": "¿Cómo sabe si el reconocimiento llega por igual a todas las áreas y turnos?" }
+                  ],
+                  "evidencia": ["Datos del sistema de reconocimiento por área y turno", "Resultados de encuesta de clima"]
+                },
+                "gerentes": {
+                  "preguntas": [
+                    { "id": "1.2.G1", "texto": "¿Cuántos reconocimientos dio el último mes y qué comportamientos reforzó con ellos?" },
+                    { "id": "1.2.G2", "texto": "¿Cómo reconoce a alguien que propuso una mejora o detectó un problema?" }
+                  ],
+                  "evidencia": ["Registro de reconocimientos por gerente", "Tablero de logros del área"]
+                },
+                "miembros": {
+                  "preguntas": [
+                    { "id": "1.2.M1", "texto": "¿Cuándo fue la última vez que alguien reconoció tu trabajo? ¿Qué hiciste?" },
+                    { "id": "1.2.M2", "texto": "¿Cómo reconoces tú el apoyo de tus compañeros?" }
+                  ],
+                  "evidencia": ["Reconocimientos visibles en el área", "Reconocimiento entre compañeros"]
+                }
+              }
+            },
+            {
+              "id": "3",
+              "nombre": "Comunidad",
+              "descripcion": "Nuestra organización se preocupa por la comunidad al proporcionar un lugar de trabajo seguro, física y emocionalmente para los empleados, y ser un buen administrador del medio ambiente.",
+              "evaluacion": {
+                "ejecutivos": {
+                  "preguntas": [
+                    { "id": "1.3.E1", "texto": "¿Qué decisión reciente tomó priorizando la seguridad o el medio ambiente sobre el volumen o el costo?" },
+                    { "id": "1.3.E2", "texto": "¿Cómo miden su impacto ambiental y en la comunidad, y qué metas tienen?" }
+                  ],
+                  "evidencia": ["Indicadores de seguridad y ambientales con meta", "Inversiones en seguridad"]
+                },
+                "gerentes": {
+                  "preguntas": [
+                    { "id": "1.3.G1", "texto": "¿Cuántos reportes de seguridad o casi-accidentes recibió esta semana y cuánto tardó en cerrarlos?" },
+                    { "id": "1.3.G2", "texto": "¿Cómo sabe si su equipo se siente con la confianza de hablar sin miedo?" }
+                  ],
+                  "evidencia": ["Registro de casi-accidentes y cierre", "Recorridos de seguridad"]
+                },
+                "miembros": {
+                  "preguntas": [
+                    { "id": "1.3.M1", "texto": "¿Qué haces si ves una condición insegura? ¿Puedes detener tu trabajo?" },
+                    { "id": "1.3.M2", "texto": "¿Qué hace tu área para cuidar el agua, la energía o los residuos?" }
+                  ],
+                  "evidencia": ["Uso de equipo de protección personal", "Separación de residuos", "Reportes hechos por operadores"]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

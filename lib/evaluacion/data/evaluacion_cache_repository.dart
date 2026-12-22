@@ -132,9 +132,9 @@ class EvaluacionCacheService {
   /// y la guarda en la cache. Devuelve la tabla.
   Future<TablaDatos> syncEvaluacionPorEmpresa(String empresaId) async {
     await init();
-    final List<Map<String, dynamic>> calificaciones =
-        await (_calificaciones ?? CalificacionRepository())
-            .obtenerFilasPorEmpresa(empresaId);
+    final List<Map<String, dynamic>> calificaciones = await (_calificaciones ??
+            CalificacionRepository())
+        .obtenerFilasPorEmpresa(empresaId);
 
     final TablaDatos tabla = ShingoCatalogo.tablaVacia();
 
@@ -145,16 +145,16 @@ class EvaluacionCacheService {
       final principio = cal['principio']?.toString().trim() ?? '';
       final cargo = cal['cargo'] ?? 'Desconocido';
       final observaciones = cal['observaciones'] ?? '';
-    final sistemasRaw = cal['sistemas'] ?? [];
-    final puntaje = (cal['puntaje'] ?? 0) as int;
+      final sistemasRaw = cal['sistemas'] ?? [];
+      final puntaje = (cal['puntaje'] ?? 0) as int;
 
-    // Usar parser tolerante (soporta List, JSON-string, CSV)
-    final List<String> sistemas = parseSistemas(sistemasRaw)
-      .map((s) => s.titleCase())
-      .toList();
+      // Usar parser tolerante (soporta List, JSON-string, CSV)
+      final List<String> sistemas =
+          parseSistemas(sistemasRaw).map((s) => s.titleCase()).toList();
 
-      final String dimensionNombre =
-          ShingoCatalogo.claveInternaDeIdDimension(dimensionId);
+      final String dimensionNombre = ShingoCatalogo.claveInternaDeIdDimension(
+        dimensionId,
+      );
 
       String capitalizar(String s) {
         if (s.isEmpty) return s;

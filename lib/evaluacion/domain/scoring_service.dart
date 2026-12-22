@@ -97,8 +97,18 @@ class ScoringService {
   // ---------------------------------------------------------------------
 
   /// Fracción de avance de una dimensión: calificaciones / comportamientos.
-  static double progresoDimension(int calificaciones, String dimensionId) =>
-      calificaciones / ShingoCatalogo.totalComportamientos(dimensionId);
+  /// [totalComportamientos] viene del modelo de evaluación de la empresa;
+  /// sin él se usa el total del modelo estándar.
+  static double progresoDimension(
+    int calificaciones,
+    String dimensionId, {
+    int? totalComportamientos,
+  }) {
+    final total =
+        totalComportamientos ??
+        ShingoCatalogo.totalComportamientos(dimensionId);
+    return total <= 0 ? 0.0 : calificaciones / total;
+  }
 
   // ---------------------------------------------------------------------
   // Tabla de resultados ('Dimensión N' -> id -> filas)
@@ -121,7 +131,8 @@ class ScoringService {
     final suma = {'Ejecutivo': 0.0, 'Gerente': 0.0, 'Miembro': 0.0};
     final conteo = {'Ejecutivo': 0, 'Gerente': 0, 'Miembro': 0};
     for (final fila in filas) {
-      final cargo = Nivel.desdeCargoConDefault(fila['cargo_raw'] ?? '').etiqueta;
+      final cargo =
+          Nivel.desdeCargoConDefault(fila['cargo_raw'] ?? '').etiqueta;
       final valor = (fila['valor'] ?? 0).toDouble();
       if (suma.containsKey(cargo)) {
         suma[cargo] = suma[cargo]! + valor;
@@ -130,9 +141,10 @@ class ScoringService {
     }
     return {
       for (final n in Nivel.values)
-        n.etiqueta: conteo[n.etiqueta]! > 0
-            ? suma[n.etiqueta]! / conteo[n.etiqueta]!
-            : 0.0,
+        n.etiqueta:
+            conteo[n.etiqueta]! > 0
+                ? suma[n.etiqueta]! / conteo[n.etiqueta]!
+                : 0.0,
     };
   }
 
@@ -143,7 +155,9 @@ class ScoringService {
   ) {
     final Map<String, Map<String, double>> resultado = {};
     for (final dim in ShingoCatalogo.dimensiones) {
-      final prom = _promediosPorNivel(filasDeDimension(tabla, dim.claveInterna));
+      final prom = _promediosPorNivel(
+        filasDeDimension(tabla, dim.claveInterna),
+      );
       resultado[dim.id] = {
         for (final n in Nivel.values) n.plural: prom[n.etiqueta]!,
       };
@@ -157,7 +171,9 @@ class ScoringService {
   ) {
     final Map<String, Map<String, double>> resultado = {};
     for (final dim in ShingoCatalogo.dimensiones) {
-      final prom = _promediosPorNivel(filasDeDimension(tabla, dim.claveInterna));
+      final prom = _promediosPorNivel(
+        filasDeDimension(tabla, dim.claveInterna),
+      );
       resultado[dim.claveInterna] = {
         for (final n in Nivel.values)
           n.etiqueta: double.parse(prom[n.etiqueta]!.toStringAsFixed(2)),
@@ -674,83 +690,65 @@ class ScoringService {
     return data;
   }
 
-  /// Promedio de calificación por sistema y nivel ('E'|'G'|'M').
+  /// Promedio de calificación por sistema y nivel ('E'|'G'|'M') para el
+  /// gráfico de sistemas.
+  ///
+  /// [sistemasOrdenados] es el catálogo de sistemas asociados (el mismo que
+  /// se elige al calificar), en el orden del gráfico. Los nombres se
+  /// comparan exactos, sin distinguir mayúsculas ni acentos. Los sistemas
+  /// que aparecen en calificaciones pero ya no están en el catálogo (por
+  /// ejemplo, renombrados) se agregan al final para no perder datos.
   static Map<String, Map<String, double>> datosBarrasSistemas(
     List<Map<String, dynamic>> raw, {
     List<String> sistemasOrdenados = ShingoCatalogo.sistemas,
   }) {
-    final Map<String, Map<String, double>> sumasPorSistemaNivel = {};
-    final Map<String, Map<String, int>> conteosPorSistemaNivel = {};
-
-    for (final sistemaNombre in sistemasOrdenados) {
-      sumasPorSistemaNivel[sistemaNombre] = {'E': 0.0, 'G': 0.0, 'M': 0.0};
-      conteosPorSistemaNivel[sistemaNombre] = {'E': 0, 'G': 0, 'M': 0};
-    }
-
-    final Map<String, String> canonicalMap = {};
+    // Nombre visible de cada sistema por su forma normalizada, en orden.
+    final canon = <String, String>{};
     for (final sys in sistemasOrdenados) {
-      canonicalMap[normalizarParaComparar(sys)] = sys;
+      final key = normalizarParaComparar(sys);
+      if (key.isNotEmpty) canon.putIfAbsent(key, () => sys.trim());
     }
+
+    final sumas = <String, Map<String, double>>{};
+    final conteos = <String, Map<String, int>>{};
 
     for (final row in raw) {
       String? nivelKey;
-      if (row.containsKey('cargo_raw') && row['cargo_raw'] != null) {
+      if (row['cargo_raw'] != null) {
         nivelKey = Nivel.desdeCargo(row['cargo_raw'].toString())?.clave;
-      } else if (row.containsKey('nivel') && row['nivel'] != null) {
-        nivelKey = Nivel.desdeClave(row['nivel'].toString().toUpperCase())?.clave;
+      } else if (row['nivel'] != null) {
+        nivelKey =
+            Nivel.desdeClave(row['nivel'].toString().toUpperCase())?.clave;
       }
-
       if (nivelKey == null) continue;
 
-      final double valorCalificacion =
-          (row['valor'] as num?)?.toDouble() ?? 0.0;
-
-      final listaSistemasEnFila = parseSistemas(row['sistemas']);
-
-      // Evitar doble conteo por fila
-      final seenThisRow = <String>{};
-
-      for (final rawSistema in listaSistemasEnFila) {
+      final valor = (row['valor'] as num?)?.toDouble() ?? 0.0;
+      // Cada sistema cuenta una sola vez por calificación.
+      final vistos = <String>{};
+      for (final rawSistema in parseSistemas(row['sistemas'])) {
         final key = normalizarParaComparar(rawSistema);
-        String? sistemaCanon = canonicalMap[key];
-
-        if (sistemaCanon == null && key.isNotEmpty) {
-          final match = canonicalMap.keys.firstWhere(
-            (k) => k.contains(key) || key.contains(k),
-            orElse: () => '',
-          );
-          if (match.isNotEmpty) sistemaCanon = canonicalMap[match];
-        }
-
-        if (sistemaCanon != null) {
-          if (seenThisRow.contains(sistemaCanon)) continue;
-          if (valorCalificacion > 0) {
-            sumasPorSistemaNivel[sistemaCanon]![nivelKey] =
-                (sumasPorSistemaNivel[sistemaCanon]![nivelKey] ?? 0.0) +
-                valorCalificacion;
-            conteosPorSistemaNivel[sistemaCanon]![nivelKey] =
-                (conteosPorSistemaNivel[sistemaCanon]![nivelKey] ?? 0) + 1;
-          }
-          seenThisRow.add(sistemaCanon);
-        } else {
-          dev.log(
-            '⚠️ Sistema no mapeado: "$rawSistema" (normalizado: "$key")',
-            name: 'ScoringService',
-          );
-        }
+        if (key.isEmpty || !vistos.add(key)) continue;
+        final nombre = canon.putIfAbsent(key, () => rawSistema.trim());
+        if (valor <= 0) continue;
+        final s = sumas.putIfAbsent(
+          nombre,
+          () => {'E': 0.0, 'G': 0.0, 'M': 0.0},
+        );
+        final c = conteos.putIfAbsent(nombre, () => {'E': 0, 'G': 0, 'M': 0});
+        s[nivelKey] = s[nivelKey]! + valor;
+        c[nivelKey] = c[nivelKey]! + 1;
       }
     }
 
-    final Map<String, Map<String, double>> promediosData = {};
-    for (final sistemaNombre in sistemasOrdenados) {
-      promediosData[sistemaNombre] = {'E': 0.0, 'G': 0.0, 'M': 0.0};
-      for (final nivelKey in ['E', 'G', 'M']) {
-        final double suma = sumasPorSistemaNivel[sistemaNombre]![nivelKey]!;
-        final int conteo = conteosPorSistemaNivel[sistemaNombre]![nivelKey]!;
-        promediosData[sistemaNombre]![nivelKey] =
-            conteo > 0 ? suma / conteo : 0.0;
-      }
-    }
-    return promediosData;
+    return {
+      for (final nombre in canon.values)
+        nombre: {
+          for (final n in const ['E', 'G', 'M'])
+            n:
+                (conteos[nombre]?[n] ?? 0) > 0
+                    ? sumas[nombre]![n]! / conteos[nombre]![n]!
+                    : 0.0,
+        },
+    };
   }
 }

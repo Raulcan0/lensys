@@ -4,7 +4,9 @@ import 'package:lensys/evaluacion/domain/models/reporte_comportamiento.dart';
 import 'package:lensys/evaluacion/domain/nivel.dart';
 import 'package:lensys/evaluacion/domain/reporte_builder.dart';
 import 'package:lensys/evaluacion/domain/scoring_service.dart';
-import 'package:lensys/evaluacion/reports/benchmark_loader.dart';
+import 'package:lensys/evaluacion/application/modelo_evaluacion.dart';
+import 'package:lensys/evaluacion/application/sistemas.dart';
+import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/reports/reporte_service.dart';
 import 'package:lensys/evaluacion/presentation/widgets/dashboard/dashboard_chart_card.dart';
 import 'package:lensys/evaluacion/presentation/widgets/dashboard/dashboard_sidebar.dart';
@@ -45,6 +47,15 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   // Modelos procesados para gráficos:
   List<Dimension> _dimensiones = [];
 
+  // Evaluación elegida para la empresa (ejes de las gráficas y textos de
+  // los reportes). Null mientras carga o si no se pudo leer.
+  ModeloEvaluacion? _modelo;
+
+  List<String> get _comportamientos =>
+      _modelo?.comportamientos ?? ShingoCatalogo.comportamientos;
+  List<String> get _principios =>
+      _modelo?.principios ?? ShingoCatalogo.principios;
+
   // Flag para saber si aún estamos cargando
   bool _isLoading = true;
   // Debounce timer para evitar recargas muy frecuentes al recibir notificaciones
@@ -59,6 +70,11 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       tablaDatosProvider.select((s) => s.version),
       (_, _) => _onTablasDataChanged(),
     );
+    // Otro usuario pudo agregar sistemas: se vuelve a leer el catálogo
+    // (después del primer frame, Riverpod no permite hacerlo en el build).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(sistemasCatalogoProvider);
+    });
   }
 
   void _onTablasDataChanged() {
@@ -74,6 +90,13 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   }
 
   Future<void> _loadCachedOrRemoteData() async {
+    try {
+      _modelo = await ref.read(
+        modeloEvaluacionProvider(widget.empresa.id).future,
+      );
+    } catch (e) {
+      debugPrint('No se pudo leer el modelo de evaluación: $e');
+    }
     final cacheService = ref.read(evaluacionCacheProvider);
     final dashboardRepo = ref.read(dashboardRepositoryProvider);
     await cacheService.init();
@@ -133,7 +156,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     _dimensiones = ScoringService.procesarDimensiones(raw);
     debugPrint('Dimensiones procesadas: ${_dimensiones.length}');
     if (_dimensiones.isNotEmpty) {
-      debugPrint('Primera dimensión: ${_dimensiones.first.nombre}, promedio: ${_dimensiones.first.promedioGeneral}');
+      debugPrint(
+        'Primera dimensión: ${_dimensiones.first.nombre}, promedio: ${_dimensiones.first.promedioGeneral}',
+      );
     }
   }
 
@@ -153,7 +178,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       for (final p in ScoringService.puntosPrincipioRol(
         _dimensiones,
         _dimensionesRaw,
-        principios: ScatterBubbleChart.principleNames,
+        principios: _principios,
       ))
         ScatterData(
           x: p.x,
@@ -170,14 +195,23 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   Map<String, List<double>> _buildGroupedBarData() =>
       ScoringService.datosBarrasAgrupadas(
         _dimensiones,
-        labels: GroupedBarChart.labels,
+        labels: _comportamientos,
       );
 
-  Map<String, Map<String, double>> _buildHorizontalBarsData() =>
-      ScoringService.datosBarrasSistemas(_dimensionesRaw);
+  /// Promedios por sistema con el catálogo de sistemas asociados (el mismo
+  /// del botón "Sistemas asociados"); mientras carga, el del modelo Shingo.
+  Map<String, Map<String, double>> _buildHorizontalBarsData(
+    List<String>? catalogo,
+  ) => ScoringService.datosBarrasSistemas(
+    _dimensionesRaw,
+    sistemasOrdenados: catalogo ?? ShingoCatalogo.sistemas,
+  );
 
   Future<List<ReporteComportamiento>> _prepararDatosPdf() async {
-    final benchmarkData = await cargarBenchmarkReportes();
+    final ModeloEvaluacion modelo = await ref.read(
+      modeloEvaluacionProvider(widget.empresa.id).future,
+    );
+    final benchmarkData = modelo.todasLasFilas;
     return ReporteBuilder.construir(
       raw: _dimensionesRaw,
       dimensiones: _dimensiones,
@@ -231,7 +265,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     }
 
     // Preparar datos para el gráfico de sistemas
-    final horizontalData = _buildHorizontalBarsData();
+    final horizontalData = _buildHorizontalBarsData(
+      ref.watch(sistemasCatalogoProvider).value,
+    );
 
     return Scaffold(
       key: _scaffoldKey,
@@ -283,6 +319,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                         'scatter_${DateTime.now().millisecondsSinceEpoch}',
                       ),
                       data: _buildScatterData(),
+                      principleNames: _principios,
                       isDetail: false,
                     ),
                   ),
@@ -292,6 +329,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     title: 'EVALUACION COMPORTAMIENTO-ROL',
                     child: GroupedBarChart(
                       data: _buildGroupedBarData(),
+                      labels: _comportamientos,
                       minY: 0,
                       maxY: 5,
                     ),
@@ -302,6 +340,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     title: 'EVALUACION SISTEMAS-ROL',
                     child: HorizontalBarSystemsChart(
                       data: horizontalData,
+                      sistemasOrdenados: horizontalData.keys.toList(),
                       minY: 0,
                       maxY: 5, // Adecuado para promedios en escala 0-5
                     ),

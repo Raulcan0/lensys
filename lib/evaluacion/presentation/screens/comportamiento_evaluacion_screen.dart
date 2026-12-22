@@ -1,17 +1,22 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'dart:io';
 import 'dart:typed_data';
 import 'package:lensys/evaluacion/domain/models/calificacion.dart';
 import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/domain/texto.dart';
 import 'package:lensys/evaluacion/application/repositorios.dart';
+import 'package:lensys/evaluacion/application/sincronizacion.dart';
 import 'package:lensys/evaluacion/application/tabla_datos.dart';
 import 'package:lensys/evaluacion/presentation/screens/sistemas_asociados_screen.dart';
 import 'package:lensys/evaluacion/presentation/widgets/drawer_lensys.dart';
 import 'package:lensys/evaluacion/application/text_size_provider.dart';
-
 import 'package:flutter/material.dart';
+import 'package:lensys/evaluacion/presentation/widgets/comportamiento/analisis_asistente_sheet.dart';
+import 'package:lensys/evaluacion/presentation/widgets/comportamiento/asistente_evaluacion_sheet.dart';
 import 'package:lensys/evaluacion/presentation/widgets/comportamiento/boton_evaluacion.dart';
+import 'package:lensys/evaluacion/presentation/widgets/comportamiento/panel_asistente_comportamiento.dart';
+import 'package:lensys/evaluacion/data/asistente_repository.dart';
 import 'package:lensys/evaluacion/presentation/widgets/comportamiento/lentes_rol.dart';
 import 'package:lensys/evaluacion/presentation/widgets/comportamiento/sistemas_seleccionados.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -46,7 +51,6 @@ class ComportamientoEvaluacionScreen extends ConsumerStatefulWidget {
 
 class _ComportamientoEvaluacionScreenState
     extends ConsumerState<ComportamientoEvaluacionScreen> {
-  late final storageService = ref.read(storageRepositoryProvider);
   late final calificacionService = ref.read(calificacionRepositoryProvider);
   final _picker = ImagePicker();
   final _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -54,8 +58,27 @@ class _ComportamientoEvaluacionScreenState
   late int calificacion;
   final observacionController = TextEditingController();
   List<String> sistemasSeleccionados = [];
+
+  /// Hallazgos propuestos por el asistente que el consultor dejó marcados.
+  List<HallazgoSugerido> _hallazgosAceptados = const [];
+
+  /// Lo que el asistente necesita saber de la pantalla.
+  Map<String, dynamic> _actualParaAsistente() => {
+    'dimensionId': widget.dimensionId,
+    'principio': widget.principio.nombre,
+    'comportamiento':
+        widget.principio.benchmarkComportamiento.split(':').first.trim(),
+    'cargo': widget.asociado.cargo,
+    'puesto': widget.asociado.puesto,
+    'calificacionPropuesta': calificacion,
+    'observacionBorrador': observacionController.text.trim(),
+    'sistemas': sistemasSeleccionados,
+  };
   bool isSaving = false;
   String? evidenciaUrl;
+
+  /// Evidencia tomada sin conexión: se sube junto con la calificación.
+  String? evidenciaLocal;
 
   @override
   void initState() {
@@ -82,7 +105,7 @@ class _ComportamientoEvaluacionScreenState
       builder:
           (_) => AlertDialog(
             title: Text(title),
-            content: Text(message),
+            content: SingleChildScrollView(child: Text(message)),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(),
@@ -98,20 +121,18 @@ class _ComportamientoEvaluacionScreenState
       final XFile? photo = await _picker.pickImage(source: ImageSource.gallery);
       if (photo == null) return;
       final Uint8List bytes = await photo.readAsBytes();
-      final String fileName = const Uuid().v4();
-
-      await storageService.uploadFile(
-        bucket: 'evidencias',
-        path: fileName,
-        bytes: bytes,
-        contentType: 'image/jpeg',
+      final evidencia = await calificacionService.guardarEvidencia(bytes);
+      setState(() {
+        evidenciaUrl = evidencia.url ?? evidenciaUrl;
+        evidenciaLocal = evidencia.rutaLocal;
+      });
+      _showAlert(
+        'Evidencia',
+        evidencia.url != null
+            ? 'Imagen subida correctamente.'
+            : 'Sin conexión: la imagen se guardó en el dispositivo y se subirá '
+                'junto con la calificación al recuperar la conexión.',
       );
-      evidenciaUrl = storageService.getPublicUrl(
-        bucket: 'evidencias',
-        path: fileName,
-      );
-      setState(() {});
-      _showAlert('Evidencia', 'Imagen subida correctamente.');
     } catch (e) {
       _showAlert('Error', 'No se pudo obtener la imagen: $e');
     }
@@ -189,14 +210,51 @@ class _ComportamientoEvaluacionScreenState
         principioNombre: principioNorm,
       );
 
-      if (existente != null) {
-        if (!editar) {
-          setState(() => isSaving = false);
-          return;
+      if (existente != null && !editar) {
+        setState(() => isSaving = false);
+        return;
+      }
+      // Con conexión va directo al servidor; sin conexión queda en el
+      // dispositivo y se sube sola al recuperar la conexión.
+      final enServidor = await calificacionService.guardar(
+        calObj,
+        evidenciaLocal: evidenciaLocal,
+      );
+      await ref.read(sincronizacionProvider.notifier).actualizarPendientes();
+      // Hallazgos aceptados del asistente: no bloquean el guardado.
+      if (_hallazgosAceptados.isNotEmpty) {
+        try {
+          await ref
+              .read(asistenteRepositoryProvider)
+              .guardarHallazgos(
+                empresaId: widget.empresaId,
+                actual: _actualParaAsistente(),
+                hallazgos: _hallazgosAceptados,
+                calificacionId: calObj.id,
+                asociadoId: widget.asociado.id,
+              );
+        } catch (e) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  'La calificación se guardó, pero no los hallazgos del '
+                  'asistente: $e',
+                ),
+              ),
+            );
+          }
         }
-        await calificacionService.updateCalificacionFull(calObj);
-      } else {
-        await calificacionService.addCalificacion(calObj);
+      }
+      if (!enServidor && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Sin conexión: la calificación se guardó en el dispositivo y se '
+              'subirá automáticamente al recuperar la conexión.',
+            ),
+          ),
+        );
       }
 
       // Actualiza tabla en memoria y cache (esto ya togglea dataChanged)
@@ -211,7 +269,25 @@ class _ComportamientoEvaluacionScreenState
         asociadoId: widget.asociado.id,
         observaciones: obs,
         principio: principioNorm,
-      );      // Sincroniza la dimensión en todos los dispositivos automáticamente
+      ); // Sincroniza la dimensión en todos los dispositivos automáticamente
+
+      // El asistente analiza todo lo capturado y dice qué evaluar después.
+      if (mounted) {
+        setState(() => isSaving = false);
+        await mostrarAnalisisTrasGuardar(
+          context,
+          empresaId: widget.empresaId,
+          calificacionGuardada: {
+            'dimensionId': widget.dimensionId,
+            'principio': principioNorm,
+            'comportamiento': nombreComp,
+            'cargo': cargoNorm,
+            'calificacion': calificacion,
+            'observacion': obs,
+            'sistemas': sistemasSeleccionados,
+          },
+        );
+      }
 
       if (mounted) Navigator.pop(context, nombreComp);
     } catch (e) {
@@ -326,10 +402,57 @@ class _ComportamientoEvaluacionScreenState
                 ),
               ],
             ),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: BotonEvaluacion(
+                icono: Icons.auto_awesome,
+                texto: 'Asistente de evaluación',
+                scaleFactor: scaleFactor,
+                onPressed:
+                    () => mostrarAsistenteEvaluacion(
+                      context,
+                      empresaId: widget.empresaId,
+                      leerActual:
+                          () => {
+                            'dimensionId': widget.dimensionId,
+                            'principio': widget.principio.nombre,
+                            'comportamiento':
+                                widget.principio.benchmarkComportamiento
+                                    .split(':')
+                                    .first
+                                    .trim(),
+                            'cargo': widget.asociado.cargo,
+                            'calificacionPropuesta': calificacion,
+                            'observacionBorrador':
+                                observacionController.text.trim(),
+                          },
+                    ),
+              ),
+            ),
+            PanelAsistenteComportamiento(
+              empresaId: widget.empresaId,
+              scaleFactor: scaleFactor,
+              leerActual: _actualParaAsistente,
+              leerNotas: () => observacionController.text,
+              onUsarCalificacion:
+                  (v) => setState(() => calificacion = v.clamp(0, 5)),
+              onHallazgosAceptados: (h) => _hallazgosAceptados = h,
+            ),
             const SizedBox(height: 20),
 
-            if (evidenciaUrl != null) ...[
-              Image.network(evidenciaUrl!, height: 200 * scaleFactor),
+            if (evidenciaLocal != null) ...[
+              Image.file(File(evidenciaLocal!), height: 200 * scaleFactor),
+              const SizedBox(height: 16),
+            ] else if (evidenciaUrl != null) ...[
+              Image.network(
+                evidenciaUrl!,
+                height: 200 * scaleFactor,
+                errorBuilder:
+                    (_, _, _) => const Text(
+                      'Evidencia guardada (se verá al tener conexión)',
+                    ),
+              ),
               const SizedBox(height: 16),
             ],
 
@@ -363,13 +486,33 @@ class _ComportamientoEvaluacionScreenState
               onPressed: () => mostrarLentesRolDialog(context),
             ),
 
+            // Evidencia esperada (evaluaciones personalizadas)
+            if (widget.principio.evidencia.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              BotonEvaluacion(
+                icono: Icons.fact_check_outlined,
+                texto: 'Evidencia esperada',
+                scaleFactor: scaleFactor,
+                onPressed:
+                    () => _showAlert(
+                      'Evidencia esperada',
+                      widget.principio.evidencia.map((e) => '• $e').join('\n'),
+                    ),
+              ),
+            ],
+
             // Sugeridos por comportamiento
-            if (ShingoCatalogo.sistemasRecomendadosPorComportamiento.containsKey(
-              widget.principio.benchmarkComportamiento.split(':').first.trim(),
-            )) ...[
+            if (ShingoCatalogo.sistemasRecomendadosPorComportamiento
+                .containsKey(
+                  widget.principio.benchmarkComportamiento
+                      .split(':')
+                      .first
+                      .trim(),
+                )) ...[
               const SizedBox(height: 8),
               Text(
-                ShingoCatalogo.sistemasRecomendadosPorComportamiento[widget
+                ShingoCatalogo
+                    .sistemasRecomendadosPorComportamiento[widget
                         .principio
                         .benchmarkComportamiento
                         .split(':')
@@ -392,10 +535,12 @@ class _ComportamientoEvaluacionScreenState
                 Expanded(
                   child: TextField(
                     controller: observacionController,
-                    maxLines: 2,
+                    minLines: 3,
+                    maxLines: 8,
                     enabled: !isSaving,
                     decoration: const InputDecoration(
-                      hintText: 'Observaciones...',
+                      hintText:
+                          'Notas: lo que observaste y lo que te respondieron...',
                       border: OutlineInputBorder(),
                     ),
                   ),

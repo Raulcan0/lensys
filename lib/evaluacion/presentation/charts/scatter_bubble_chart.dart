@@ -22,11 +22,13 @@ class ScatterBubbleChart extends StatelessWidget {
   final List<ScatterData> data;
   final bool isDetail;
 
-  static const List<String> principleNames = ShingoCatalogo.principios;
+  /// Principios del eje Y, en orden (los del modelo de la empresa).
+  final List<String> principleNames;
 
   const ScatterBubbleChart({
     super.key,
     required this.data,
+    this.principleNames = ShingoCatalogo.principios,
     this.isDetail = false,
   });
 
@@ -37,16 +39,14 @@ class ScatterBubbleChart extends StatelessWidget {
     const double minY = 1.0;
     final double maxY = principleNames.length.toDouble();
 
-    final puntos = data.map((d) {
-      return ScatterSpot(
-        d.x.clamp(minX, maxX),
-        d.y.clamp(minY, maxY),
-        dotPainter: FlDotCirclePainter(
-          color: d.color,
-          radius: d.radius,
-        ),
-      );
-    }).toList();
+    final puntos =
+        data.map((d) {
+          return ScatterSpot(
+            d.x.clamp(minX, maxX),
+            d.y.clamp(minY, maxY),
+            dotPainter: FlDotCirclePainter(color: d.color, radius: d.radius),
+          );
+        }).toList();
 
     // Altura fija (igual que tu dashboard), ancho expandido
     return Center(
@@ -67,10 +67,16 @@ class ScatterBubbleChart extends StatelessWidget {
                 drawVerticalLine: true,
                 horizontalInterval: 1,
                 verticalInterval: 0.5,
-                getDrawingHorizontalLine: (value) =>
-                    FlLine(color: Colors.grey.withOpacity(0.3), strokeWidth: 1),
-                getDrawingVerticalLine: (value) =>
-                    FlLine(color: Colors.grey.withOpacity(0.3), strokeWidth: 1),
+                getDrawingHorizontalLine:
+                    (value) => FlLine(
+                      color: Colors.grey.withOpacity(0.3),
+                      strokeWidth: 1,
+                    ),
+                getDrawingVerticalLine:
+                    (value) => FlLine(
+                      color: Colors.grey.withOpacity(0.3),
+                      strokeWidth: 1,
+                    ),
               ),
               borderData: FlBorderData(
                 show: true,
@@ -108,33 +114,39 @@ class ScatterBubbleChart extends StatelessWidget {
                   sideTitles: SideTitles(
                     showTitles: true,
                     interval: 0.5,
-                    getTitlesWidget: (value, meta) => Padding(
-                      padding: const EdgeInsets.only(top: 4),
-                      child: Text(
-                        value.toStringAsFixed(1),
-                        style: const TextStyle(
-                          fontSize: 10,
-                          color: Colors.black,
+                    getTitlesWidget:
+                        (value, meta) => Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(
+                            value.toStringAsFixed(1),
+                            style: const TextStyle(
+                              fontSize: 10,
+                              color: Colors.black,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
                   ),
                 ),
-                topTitles:
-                    const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                rightTitles:
-                    const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                topTitles: const AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
+                rightTitles: const AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
               ),
               scatterSpots: puntos,
               scatterTouchData: ScatterTouchData(
                 enabled: true,
                 handleBuiltInTouches: true,
                 touchTooltipData: ScatterTouchTooltipData(
-                  getTooltipItems: (ScatterSpot spot) => ScatterTooltipItem(
-                    'Promedio: ${spot.x.toStringAsFixed(2)}',
-                    textStyle:
-                        const TextStyle(color: Colors.white, fontSize: 12),
-                  ),
+                  getTooltipItems:
+                      (ScatterSpot spot) => ScatterTooltipItem(
+                        'Promedio: ${spot.x.toStringAsFixed(2)}',
+                        textStyle: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                        ),
+                      ),
                 ),
               ),
             ),

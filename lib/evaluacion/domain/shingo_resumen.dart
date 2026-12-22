@@ -18,19 +18,23 @@ class ResumenCategoria {
 /// Calcula los puntos de la evaluación de resultados (máximo 200): cada
 /// subcategoría (o categoría sin subcategorías) vale lo mismo.
 class ShingoResumenService {
-  static List<ResumenCategoria> generarResumen(Map<String, ShingoResultData> hojas) {
+  static List<ResumenCategoria> generarResumen(
+    Map<String, ShingoResultData> hojas,
+  ) {
     final List<ResumenCategoria> resumen = [];
     double totalPts = 0;
     int subcatCount = 0;
 
     // Validar que el mapa no esté vacío
     if (hojas.isEmpty) {
-      resumen.add(ResumenCategoria(
-        categoria: 'TOTAL',
-        puntos: 0,
-        porcentaje: 0,
-        esTotal: true,
-      ));
+      resumen.add(
+        ResumenCategoria(
+          categoria: 'TOTAL',
+          puntos: 0,
+          porcentaje: 0,
+          esTotal: true,
+        ),
+      );
       return resumen;
     }
 
@@ -48,36 +52,48 @@ class ShingoResumenService {
       if (cat.subcategorias.isEmpty) {
         final calif = cat.calificacion.toDouble();
         final puntos = calif * puntosPorSubcat / 5;
-        final porcentaje = puntosPorSubcat > 0 ? (puntos / puntosPorSubcat * 100).toDouble() : 0.0;
+        final porcentaje =
+            puntosPorSubcat > 0
+                ? (puntos / puntosPorSubcat * 100).toDouble()
+                : 0.0;
         totalPts += puntos;
-        resumen.add(ResumenCategoria(
-          categoria: nombre,
-          puntos: puntos,
-          porcentaje: porcentaje,
-          esTotal: false,
-        ));
+        resumen.add(
+          ResumenCategoria(
+            categoria: nombre,
+            puntos: puntos,
+            porcentaje: porcentaje,
+            esTotal: false,
+          ),
+        );
       } else {
         cat.subcategorias.forEach((subnombre, subcat) {
           final calif = subcat.calificacion.toDouble();
           final puntos = calif * puntosPorSubcat / 5;
-          final porcentaje = puntosPorSubcat > 0 ? (puntos / puntosPorSubcat * 100).toDouble() : 0.0;
+          final porcentaje =
+              puntosPorSubcat > 0
+                  ? (puntos / puntosPorSubcat * 100).toDouble()
+                  : 0.0;
           totalPts += puntos;
-          resumen.add(ResumenCategoria(
-            categoria: '$nombre > $subnombre',
-            puntos: puntos,
-            porcentaje: porcentaje,
-            esTotal: false,
-          ));
+          resumen.add(
+            ResumenCategoria(
+              categoria: '$nombre > $subnombre',
+              puntos: puntos,
+              porcentaje: porcentaje,
+              esTotal: false,
+            ),
+          );
         });
       }
     });
 
-    resumen.add(ResumenCategoria(
-      categoria: 'TOTAL',
-      puntos: totalPts,
-      porcentaje: subcatCount > 0 ? totalPts / 200 * 100 : 0,
-      esTotal: true,
-    ));
+    resumen.add(
+      ResumenCategoria(
+        categoria: 'TOTAL',
+        puntos: totalPts,
+        porcentaje: subcatCount > 0 ? totalPts / 200 * 100 : 0,
+        esTotal: true,
+      ),
+    );
 
     return resumen;
   }

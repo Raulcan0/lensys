@@ -8,7 +8,9 @@ export 'package:lensys/evaluacion/domain/models/reporte_comportamiento.dart';
 
 class ReporteWordService {
   static Future<String> generarReporteWord(
-      List<ReporteComportamiento> datos, String nombreEmpresa) async {
+    List<ReporteComportamiento> datos,
+    String nombreEmpresa,
+  ) async {
     final evidencias = <String, Uint8List>{};
 
     // Descargar evidencias (opcional)
@@ -41,10 +43,12 @@ h2{font-size:14pt;margin-top:10px;}
 ''');
 
     for (final c in datos) {
-      b.writeln('<h2>${_e(c.nombre)}</h2>'
-          '<p><b>Benchmark general:</b> ${_e(c.benchmarkGeneral)}</p>'
-          '<table>'
-          '<tr><th>Nivel</th><th>Valor</th><th>Interpretación</th><th>Benchmark</th><th>Sistemas</th><th>Obs</th></tr>');
+      b.writeln(
+        '<h2>${_e(c.nombre)}</h2>'
+        '<p><b>Benchmark general:</b> ${_e(c.benchmarkGeneral)}</p>'
+        '<table>'
+        '<tr><th>Nivel</th><th>Valor</th><th>Interpretación</th><th>Benchmark</th><th>Sistemas</th><th>Obs</th></tr>',
+      );
 
       // Siempre imprime E, G, M (aunque no estén, pone 0 y -)
       for (final k in ['E', 'G', 'M']) {
@@ -52,16 +56,19 @@ h2{font-size:14pt;margin-top:10px;}
         final nivel = {'E': 'Ejecutivo', 'G': 'Gerente', 'M': 'Miembro'}[k]!;
         if (n == null) {
           b.writeln(
-              '<tr><td>$nivel</td><td>0.00</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>');
+            '<tr><td>$nivel</td><td>0.00</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>',
+          );
         } else {
-          b.writeln('<tr>'
-              '<td>$nivel</td>'
-              '<td>${n.valor.toStringAsFixed(2)}</td>'
-              '<td>${_e(n.interpretacion)}</td>'
-              '<td>${_e(n.benchmarkPorCargo)}</td>'
-              '<td>${n.sistemasSeleccionados.isEmpty ? 'Sin sistemas' : _e(n.sistemasSeleccionados.join(", "))}</td>'
-              '<td>${_e(n.obs)}</td>'
-              '</tr>');
+          b.writeln(
+            '<tr>'
+            '<td>$nivel</td>'
+            '<td>${n.valor.toStringAsFixed(2)}</td>'
+            '<td>${_e(n.interpretacion)}</td>'
+            '<td>${_e(n.benchmarkPorCargo)}</td>'
+            '<td>${n.sistemasSeleccionados.isEmpty ? 'Sin sistemas' : _e(n.sistemasSeleccionados.join(", "))}</td>'
+            '<td>${_e(n.obs)}</td>'
+            '</tr>',
+          );
         }
       }
       b.writeln('</table>');
@@ -81,9 +88,9 @@ h2{font-size:14pt;margin-top:10px;}
               'data': [eVal, gVal, mVal],
               'backgroundColor': ['#4caf50', '#2196f3', '#ffca28'],
               'barPercentage': 0.6,
-              'categoryPercentage': 0.8
-            }
-          ]
+              'categoryPercentage': 0.8,
+            },
+          ],
         },
         'options': {
           'responsive': false,
@@ -91,21 +98,28 @@ h2{font-size:14pt;margin-top:10px;}
           'layout': {'padding': 0},
           'plugins': {
             'legend': {'display': false},
-            'title': {'display': false}
+            'title': {'display': false},
           },
           'scales': {
             'x': {
               'grid': {'display': false},
-              'ticks': {'color': 'black', 'font': {'size': 10}}
+              'ticks': {
+                'color': 'black',
+                'font': {'size': 10},
+              },
             },
             'y': {
               'beginAtZero': true,
               'max': 5,
-              'ticks': {'stepSize': 1, 'color': 'black', 'font': {'size': 10}},
-              'grid': {'color': 'rgba(0,0,0,0.1)'}
-            }
-          }
-        }
+              'ticks': {
+                'stepSize': 1,
+                'color': 'black',
+                'font': {'size': 10},
+              },
+              'grid': {'color': 'rgba(0,0,0,0.1)'},
+            },
+          },
+        },
       };
 
       Uint8List? chart;
@@ -118,18 +132,22 @@ h2{font-size:14pt;margin-top:10px;}
 
       if (chart != null) {
         b.writeln(
-            '<p style="text-align:center;"><img src="data:image/png;base64,${base64Encode(chart)}" width="189" height="189"/></p>');
+          '<p style="text-align:center;"><img src="data:image/png;base64,${base64Encode(chart)}" width="189" height="189"/></p>',
+        );
       } else {
         b.writeln(
-            '<div style="width:189px;height:189px;border:1px dashed #999;text-align:center;">[Sin gráfico]</div>');
+          '<div style="width:189px;height:189px;border:1px dashed #999;text-align:center;">[Sin gráfico]</div>',
+        );
       }
 
       b.writeln('<hr>');
     }
 
     // EVIDENCIAS
-    b.writeln('<h2>Evidencias</h2>'
-        '<table><tr><th>Comportamiento</th><th>Nivel</th><th>Imagen</th></tr>');
+    b.writeln(
+      '<h2>Evidencias</h2>'
+      '<table><tr><th>Comportamiento</th><th>Nivel</th><th>Imagen</th></tr>',
+    );
     for (final c in datos) {
       for (final k in ['E', 'G', 'M']) {
         final key = '${c.nombre}-$k';
@@ -138,7 +156,8 @@ h2{font-size:14pt;margin-top:10px;}
         b.writeln('<tr><td>${_e(c.nombre)}</td><td>$nivel</td>');
         if (n != null && evidencias.containsKey(key)) {
           b.writeln(
-              '<td><img src="data:image/png;base64,${base64Encode(evidencias[key]!)}" style="max-height:90px;"/></td>');
+            '<td><img src="data:image/png;base64,${base64Encode(evidencias[key]!)}" style="max-height:90px;"/></td>',
+          );
         } else {
           b.writeln('<td>Sin imagen</td>');
         }
@@ -148,16 +167,19 @@ h2{font-size:14pt;margin-top:10px;}
     b.writeln('</table></div></body></html>');
 
     final dir = await getApplicationDocumentsDirectory();
-    final f = File('${dir.path}/Reporte_${nombreEmpresa.replaceAll(' ', '_')}.doc');
+    final f = File(
+      '${dir.path}/Reporte_${nombreEmpresa.replaceAll(' ', '_')}.doc',
+    );
     await f.writeAsString(b.toString(), encoding: utf8);
     return f.path;
   }
 
-  static String _e(String? s) => s == null
-      ? ''
-      : s
-          .replaceAll('&', '&amp;')
-          .replaceAll('<', '&lt;')
-          .replaceAll('>', '&gt;')
-          .replaceAll('"', '&quot;');
+  static String _e(String? s) =>
+      s == null
+          ? ''
+          : s
+              .replaceAll('&', '&amp;')
+              .replaceAll('<', '&lt;')
+              .replaceAll('>', '&gt;')
+              .replaceAll('"', '&quot;');
 }

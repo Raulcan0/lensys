@@ -10,10 +10,7 @@ import 'package:lensys/evaluacion/presentation/widgets/termometro.dart';
 class TablaResumenGlobal extends ConsumerWidget {
   final Map<String, Map<String, double>> promediosPorDimension;
 
-  const TablaResumenGlobal({
-    super.key,
-    required this.promediosPorDimension,
-  });
+  const TablaResumenGlobal({super.key, required this.promediosPorDimension});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -57,25 +54,16 @@ class TablaResumenGlobal extends ConsumerWidget {
               ),
               const SizedBox(height: 32),
 
-      
-
               // ======================================================
               // TABLA DE RESULTADOS SHINGO (NORMAL)
               // ======================================================
-              TablaResultadosShingo(
-                resultados: tablaShingo,
-              ),
-                      const SizedBox(height: 40),
+              TablaResultadosShingo(resultados: tablaShingo),
+              const SizedBox(height: 40),
 
               // ======================================================
               // TERMÓMETRO GLOBAL CENTRADO Y PROPORCIONAL
               // ======================================================
-                      Center(
-                        child: TermometroGlobal(
-                          valorObtenido: puntosTotales,
-                        ),
-                      ),
-              
+              Center(child: TermometroGlobal(valorObtenido: puntosTotales)),
 
               const SizedBox(height: 40),
             ],

@@ -107,8 +107,8 @@ class DrawerLensys extends ConsumerWidget {
                 if (_noEmpresa(context, empresa)) return;
                 final promediosPorDimension =
                     ScoringService.promediosParaDetalles(
-                  ref.read(tablaDatosProvider).tabla,
-                );
+                      ref.read(tablaDatosProvider).tabla,
+                    );
                 final dimensiones = promediosPorDimension.keys.toList();
                 if (dimensiones.isEmpty) {
                   ScaffoldMessenger.of(context).showSnackBar(

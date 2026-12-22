@@ -8,14 +8,14 @@ export 'package:lensys/evaluacion/domain/shingo_resumen.dart';
 import 'package:lensys/evaluacion/application/shingo_resultados.dart';
 import 'package:lensys/evaluacion/domain/models/shingo_result_data.dart';
 
-
 class TablaResultadosShingo extends ConsumerStatefulWidget {
   final Map<String, ShingoResultData> resultados;
 
   const TablaResultadosShingo({super.key, required this.resultados});
 
   @override
-  ConsumerState<TablaResultadosShingo> createState() => _TablaResultadosShingoState();
+  ConsumerState<TablaResultadosShingo> createState() =>
+      _TablaResultadosShingoState();
 }
 
 class _TablaResultadosShingoState extends ConsumerState<TablaResultadosShingo> {
@@ -35,53 +35,69 @@ class _TablaResultadosShingoState extends ConsumerState<TablaResultadosShingo> {
           DataColumn(label: Text('Pts obtenidos')),
           DataColumn(label: Text('% obtenido')),
         ],
-        rows: resumen.map((r) {
-          return DataRow(
-            color: r.esTotal ? WidgetStateProperty.all( AppColors.primary) : null,
-            cells: [
-              DataCell(
-                Text(
-                  r.categoria,
-                  style: r.esTotal ? const TextStyle(color: Colors.white) : null,
-                ),
-              ),
-                DataCell(
-                  Container(
-                    width: 90,
-                    alignment: Alignment.centerLeft,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          r.puntos.toStringAsFixed(0),
-                          style: r.esTotal ? const TextStyle(color: Colors.white) : null,
-                        ),
-                        if (!r.esTotal)
-                          IconButton(
-                            icon: const Icon(Icons.edit, size: 18),
-                            tooltip: 'Editar calificación',
-                            onPressed: () async {
-                              await _editarCalificacion(context, r.categoria);
-                            },
-                          ),
-                      ],
+        rows:
+            resumen.map((r) {
+              return DataRow(
+                color:
+                    r.esTotal
+                        ? WidgetStateProperty.all(AppColors.primary)
+                        : null,
+                cells: [
+                  DataCell(
+                    Text(
+                      r.categoria,
+                      style:
+                          r.esTotal
+                              ? const TextStyle(color: Colors.white)
+                              : null,
                     ),
                   ),
-                ),
-              DataCell(
-                Text(
-                  '${r.porcentaje.toStringAsFixed(1)}%',
-                  style: r.esTotal ? const TextStyle(color: Colors.white) : null,
-                ),
-              ),
-            ],
-          );
-        }).toList(),
+                  DataCell(
+                    Container(
+                      width: 90,
+                      alignment: Alignment.centerLeft,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            r.puntos.toStringAsFixed(0),
+                            style:
+                                r.esTotal
+                                    ? const TextStyle(color: Colors.white)
+                                    : null,
+                          ),
+                          if (!r.esTotal)
+                            IconButton(
+                              icon: const Icon(Icons.edit, size: 18),
+                              tooltip: 'Editar calificación',
+                              onPressed: () async {
+                                await _editarCalificacion(context, r.categoria);
+                              },
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  DataCell(
+                    Text(
+                      '${r.porcentaje.toStringAsFixed(1)}%',
+                      style:
+                          r.esTotal
+                              ? const TextStyle(color: Colors.white)
+                              : null,
+                    ),
+                  ),
+                ],
+              );
+            }).toList(),
       ),
     );
   }
 
-  Future<void> _editarCalificacion(BuildContext context, String categoria) async {
+  Future<void> _editarCalificacion(
+    BuildContext context,
+    String categoria,
+  ) async {
     String cat;
     String? subcat;
     if (categoria.contains('>')) {
@@ -93,41 +109,48 @@ class _TablaResultadosShingoState extends ConsumerState<TablaResultadosShingo> {
       subcat = null;
     }
     final tabla = widget.resultados;
-    final data = subcat == null
-        ? tabla[cat]!
-        : tabla[cat]!.subcategorias[subcat]!;
+    final data =
+        subcat == null ? tabla[cat]! : tabla[cat]!.subcategorias[subcat]!;
     int nuevaCalif = data.calificacion;
-      final result = await showDialog<int>(
-        context: context,
-        builder: (_) => StatefulBuilder(
-          builder: (context, setStateDialog) => AlertDialog(
-            title: const Text('Editar calificación'),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text('Selecciona la calificación (0-5)'),
-                Slider(
-                  value: nuevaCalif.toDouble(),
-                  min: 0,
-                  max: 5,
-                  divisions: 5,
-                  label: nuevaCalif.toString(),
-                  onChanged: (v) {
-                    setStateDialog(() {
-                      nuevaCalif = v.toInt();
-                    });
-                  },
+    final result = await showDialog<int>(
+      context: context,
+      builder:
+          (_) => StatefulBuilder(
+            builder:
+                (context, setStateDialog) => AlertDialog(
+                  title: const Text('Editar calificación'),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text('Selecciona la calificación (0-5)'),
+                      Slider(
+                        value: nuevaCalif.toDouble(),
+                        min: 0,
+                        max: 5,
+                        divisions: 5,
+                        label: nuevaCalif.toString(),
+                        onChanged: (v) {
+                          setStateDialog(() {
+                            nuevaCalif = v.toInt();
+                          });
+                        },
+                      ),
+                      Text('Calificación actual: $nuevaCalif / 5'),
+                    ],
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Cancelar'),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.pop(context, nuevaCalif),
+                      child: const Text('Guardar'),
+                    ),
+                  ],
                 ),
-                Text('Calificación actual: $nuevaCalif / 5'),
-              ],
-            ),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
-              TextButton(onPressed: () => Navigator.pop(context, nuevaCalif), child: const Text('Guardar')),
-            ],
           ),
-        ),
-      );
+    );
     if (result != null) {
       setState(() {
         data.calificacion = result;

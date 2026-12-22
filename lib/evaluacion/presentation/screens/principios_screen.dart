@@ -6,7 +6,7 @@ import 'package:lensys/evaluacion/domain/nivel.dart';
 import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'package:lensys/evaluacion/presentation/screens/tablas_screen.dart'
     as tablas_screen;
-import 'package:lensys/evaluacion/services/json_service.dart';
+import 'package:lensys/evaluacion/application/modelo_evaluacion.dart';
 import 'package:lensys/evaluacion/application/repositorios.dart';
 import 'package:lensys/evaluacion/data/calificacion_repository.dart';
 import 'package:flutter/material.dart';
@@ -38,8 +38,9 @@ class _PrincipiosScreenState extends ConsumerState<PrincipiosScreen> {
   Map<String, Calificacion> calificacionesExistentes = {};
   bool cargando = true;
 
-  late final CalificacionRepository _calificaciones =
-      ref.read(calificacionRepositoryProvider);
+  late final CalificacionRepository _calificaciones = ref.read(
+    calificacionRepositoryProvider,
+  );
 
   @override
   void initState() {
@@ -50,24 +51,29 @@ class _PrincipiosScreenState extends ConsumerState<PrincipiosScreen> {
   Future<void> cargarDatos() async {
     setState(() => cargando = true);
     try {
-      // Cargar principios desde JSON
-      final List<dynamic> datosJson = await JsonService.cargarJson(
-        't${widget.dimensionId}.json',
+      // Principios de la evaluación elegida para la empresa (estándar o
+      // personalizada).
+      final modelo = await ref.read(
+        modeloEvaluacionProvider(widget.empresa.id).future,
       );
+      final datosJson = modelo.filas(widget.dimensionId);
       if (datosJson.isEmpty) {
-        throw Exception('El archivo JSON de principios está vacío.');
+        throw Exception(
+          'La evaluación no tiene principios para esta dimensión.',
+        );
       }
 
       final todosLosPrincipios =
           datosJson.map((e) => PrincipioJson.fromJson(e)).toList();
-  final cargoNormalizado = Nivel.normalizarCargoJson(widget.asociado.cargo);
+      final cargoNormalizado = Nivel.normalizarCargoJson(widget.asociado.cargo);
 
       final principiosFiltrados =
           todosLosPrincipios.where((p) {
-            final niveles = p.nivel
-                .split(',')
-                .map((n) => Nivel.normalizarCargoJson(n))
-                .toList();
+            final niveles =
+                p.nivel
+                    .split(',')
+                    .map((n) => Nivel.normalizarCargoJson(n))
+                    .toList();
             return niveles.contains(cargoNormalizado);
           }).toList();
 
@@ -161,22 +167,29 @@ class _PrincipiosScreenState extends ConsumerState<PrincipiosScreen> {
                       child: Padding(
                         padding: const EdgeInsets.all(16.0),
                         child: Center(
-                                          child: Builder(builder: (context) {
-                                            final cargoLabel = Nivel.normalizarCargoJson(widget.asociado.cargo);
-                                            final muestra = cargoLabel == 'MIEMBRO' ? 'MIEMBRO DE EQUIPO' : cargoLabel;
-                                            return Text(
-                                              'EVALUANDO A: ${widget.asociado.nombre}\n'
-                                              'Nivel Organizacional: $muestra',
-                                              style: const TextStyle(
-                                                fontSize: 15,
-                                                fontFamily: 'Roboto',
-                                                fontWeight: FontWeight.bold,
-                                                color: Colors.black87,
-                                              ),
-                                              textAlign: TextAlign.center,
-                                            );
-                                          }),
-                                        ),
+                          child: Builder(
+                            builder: (context) {
+                              final cargoLabel = Nivel.normalizarCargoJson(
+                                widget.asociado.cargo,
+                              );
+                              final muestra =
+                                  cargoLabel == 'MIEMBRO'
+                                      ? 'MIEMBRO DE EQUIPO'
+                                      : cargoLabel;
+                              return Text(
+                                'EVALUANDO A: ${widget.asociado.nombre}\n'
+                                'Nivel Organizacional: $muestra',
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  fontFamily: 'Roboto',
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black87,
+                                ),
+                                textAlign: TextAlign.center,
+                              );
+                            },
+                          ),
+                        ),
                       ),
                     ),
                     Expanded(

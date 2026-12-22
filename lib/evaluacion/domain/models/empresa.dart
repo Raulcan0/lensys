@@ -27,7 +27,8 @@ class Empresa {
     List<String> asociados = [];
     if (map['empleados_asociados'] is List) {
       asociados = List<String>.from(map['empleados_asociados']);
-    } else if (map['empleados_asociados'] is String && map['empleados_asociados'].isNotEmpty) {
+    } else if (map['empleados_asociados'] is String &&
+        map['empleados_asociados'].isNotEmpty) {
       try {
         asociados = List<String>.from(jsonDecode(map['empleados_asociados']));
       } catch (_) {
@@ -49,14 +50,14 @@ class Empresa {
   }
 
   Map<String, dynamic> toMap() => {
-        'id': id,
-        'nombre': nombre,
-        'tamano': tamano,
-        'empleados_total': empleadosTotal,
-        'empleados_asociados': jsonEncode(empleadosAsociados),
-        'unidades': unidades,
-        'areas': areas,
-        'sector': sector,
-        'created_at': createdAt.toIso8601String(),
-      };
+    'id': id,
+    'nombre': nombre,
+    'tamano': tamano,
+    'empleados_total': empleadosTotal,
+    'empleados_asociados': jsonEncode(empleadosAsociados),
+    'unidades': unidades,
+    'areas': areas,
+    'sector': sector,
+    'created_at': createdAt.toIso8601String(),
+  };
 }

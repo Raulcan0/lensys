@@ -1,3 +1,5 @@
+import 'package:lensys/evaluacion/data/cache_local.dart';
+import 'package:lensys/evaluacion/data/conexion.dart';
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -8,9 +10,21 @@ class EmpresaRepository {
 
   final SupabaseClient _client;
 
+  static const _claveCache = 'empresas';
+
+  /// Empresas del servidor; sin conexión, la última lista descargada.
   Future<List<Empresa>> getEmpresas() async {
-    final res = await _client.from('empresas').select();
-    return (res as List).map((e) => Empresa.fromMap(e)).toList();
+    List<Map<String, dynamic>> filas;
+    try {
+      filas = List<Map<String, dynamic>>.from(
+        await _client.from('empresas').select().timeout(tiempoMaximoServidor),
+      );
+      await CacheLocal().guardarLista(_claveCache, filas);
+    } catch (e) {
+      if (!esErrorDeConexion(e)) rethrow;
+      filas = await CacheLocal().leerLista(_claveCache);
+    }
+    return filas.map(Empresa.fromMap).toList();
   }
 
   Future<void> addEmpresa(Empresa empresa) async {

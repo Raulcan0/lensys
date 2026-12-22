@@ -18,8 +18,9 @@ class HistorialScreen extends ConsumerStatefulWidget {
 
 class _HistorialScreenState extends ConsumerState<HistorialScreen> {
   late final StorageRepository _storage = ref.read(storageRepositoryProvider);
-  late final EmpresaRepository _empresaService =
-      ref.read(empresaRepositoryProvider);
+  late final EmpresaRepository _empresaService = ref.read(
+    empresaRepositoryProvider,
+  );
 
   List<dynamic> _empresas = [];
   bool _isLoadingEmpresas = true;
@@ -38,16 +39,16 @@ class _HistorialScreenState extends ConsumerState<HistorialScreen> {
       if (!mounted) return;
       setState(() => _empresas = data);
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error al cargar empresas: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Error al cargar empresas: $e')));
     } finally {
       if (mounted) setState(() => _isLoadingEmpresas = false);
     }
   }
 
   Future<void> _showArchivos(dynamic empresa) async {
-    if (_sheetOpen) return;         // evita abrir múltiples sheets
+    if (_sheetOpen) return; // evita abrir múltiples sheets
     _sheetOpen = true;
 
     List<Map<String, dynamic>> archivos = [];
@@ -58,67 +59,87 @@ class _HistorialScreenState extends ConsumerState<HistorialScreen> {
       isScrollControlled: true,
       builder: (ctx) {
         // uso StatefulBuilder para manejar el estado interno del sheet
-        return StatefulBuilder(builder: (ctx, setInner) {
-          // en cuanto se construya, se dispara la carga
-          if (isLoading) {
-            _fetchArchivos(empresa).then((list) {
-              archivos = list;
-              setInner(() => isLoading = false);
-            }).catchError((e) {
-              archivos = [];
-              setInner(() => isLoading = false);
-            });
-          }
+        return StatefulBuilder(
+          builder: (ctx, setInner) {
+            // en cuanto se construya, se dispara la carga
+            if (isLoading) {
+              _fetchArchivos(empresa)
+                  .then((list) {
+                    archivos = list;
+                    setInner(() => isLoading = false);
+                  })
+                  .catchError((e) {
+                    archivos = [];
+                    setInner(() => isLoading = false);
+                  });
+            }
 
-          return SafeArea(
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              child: isLoading
-                  ? const Center(child: CircularProgressIndicator())
-                  : Wrap(
-                      runSpacing: 8,
-                      children: [
-                        Text('Archivos de ${empresa.nombre}',
-                            style: const TextStyle(
-                                fontSize: 18, fontWeight: FontWeight.bold)),
-                        const Divider(),
-                        if (archivos.isEmpty)
-                          const ListTile(
-                            title:
-                                Text('No hay reportes generados para esta empresa.'),
-                          ),
-                        ...archivos.map((a) => ListTile(
-                              leading: a['name'].endsWith('.pdf')
-                                  ? const Icon(Icons.picture_as_pdf,
-                                      color: Colors.red)
-                                  : const Icon(Icons.table_chart,
-                                      color: Colors.green),
-                              title: Text(a['name']),
+            return SafeArea(
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                child:
+                    isLoading
+                        ? const Center(child: CircularProgressIndicator())
+                        : Wrap(
+                          runSpacing: 8,
+                          children: [
+                            Text(
+                              'Archivos de ${empresa.nombre}',
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const Divider(),
+                            if (archivos.isEmpty)
+                              const ListTile(
+                                title: Text(
+                                  'No hay reportes generados para esta empresa.',
+                                ),
+                              ),
+                            ...archivos.map(
+                              (a) => ListTile(
+                                leading:
+                                    a['name'].endsWith('.pdf')
+                                        ? const Icon(
+                                          Icons.picture_as_pdf,
+                                          color: Colors.red,
+                                        )
+                                        : const Icon(
+                                          Icons.table_chart,
+                                          color: Colors.green,
+                                        ),
+                                title: Text(a['name']),
+                                onTap: () async {
+                                  // deshabilita taps mientras abre
+                                  setInner(() => isLoading = true);
+                                  await _openUrl(a['url']);
+                                  setInner(() => isLoading = false);
+                                },
+                              ),
+                            ),
+                            const Divider(),
+                            ListTile(
+                              leading: const Icon(
+                                Icons.folder_open,
+                                color: Colors.blue,
+                              ),
+                              title: const Text("Buscar en este dispositivo"),
+                              subtitle: const Text(
+                                "Abrir desde almacenamiento local",
+                              ),
                               onTap: () async {
-                                // deshabilita taps mientras abre
                                 setInner(() => isLoading = true);
-                                await _openUrl(a['url']);
+                                await _openFromLocal();
                                 setInner(() => isLoading = false);
                               },
-                            )),
-                        const Divider(),
-                        ListTile(
-                          leading:
-                              const Icon(Icons.folder_open, color: Colors.blue),
-                          title: const Text("Buscar en este dispositivo"),
-                          subtitle:
-                              const Text("Abrir desde almacenamiento local"),
-                          onTap: () async {
-                            setInner(() => isLoading = true);
-                            await _openFromLocal();
-                            setInner(() => isLoading = false);
-                          },
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-            ),
-          );
-        });
+              ),
+            );
+          },
+        );
       },
     );
 
@@ -169,38 +190,41 @@ class _HistorialScreenState extends ConsumerState<HistorialScreen> {
         ],
       ),
       body: SafeArea(
-        child: _isLoadingEmpresas
-            ? const Center(child: CircularProgressIndicator())
-            : ListView.builder(
-                padding: const EdgeInsets.all(12),
-                itemCount: _empresas.length,
-                itemBuilder: (context, i) {
-                  final empresa = _empresas[i];
-                  return GestureDetector(
-                    onTap: () => _showArchivos(empresa),
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(vertical: 6),
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Colors.black12,
-                            blurRadius: 4,
-                            offset: Offset(0, 2),
+        child:
+            _isLoadingEmpresas
+                ? const Center(child: CircularProgressIndicator())
+                : ListView.builder(
+                  padding: const EdgeInsets.all(12),
+                  itemCount: _empresas.length,
+                  itemBuilder: (context, i) {
+                    final empresa = _empresas[i];
+                    return GestureDetector(
+                      onTap: () => _showArchivos(empresa),
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(vertical: 6),
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: Colors.black12,
+                              blurRadius: 4,
+                              offset: Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: Text(
+                          empresa.nombre,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
                           ),
-                        ],
+                        ),
                       ),
-                      child: Text(
-                        empresa.nombre,
-                        style: const TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                  );
-                },
-              ),
+                    );
+                  },
+                ),
       ),
     );
   }

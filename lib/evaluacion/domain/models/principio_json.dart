@@ -7,6 +7,9 @@ class PrincipioJson {
   final Map<String, String> calificaciones;
   final List<String> comportamientos;
 
+  /// Evidencia esperada para el nivel (solo en evaluaciones personalizadas).
+  final List<String> evidencia;
+
   PrincipioJson({
     required this.nombre,
     required this.benchmarkComportamiento,
@@ -15,6 +18,7 @@ class PrincipioJson {
     required this.preguntas,
     required this.calificaciones,
     required this.comportamientos,
+    this.evidencia = const [],
   });
 
   factory PrincipioJson.fromJson(Map<String, dynamic> json) {
@@ -33,6 +37,8 @@ class PrincipioJson {
       nivel: (json['NIVEL'] ?? '').toString().toUpperCase(),
       preguntas: json['GUÍA DE PREGUNTAS'] ?? '',
       calificaciones: {
+        // Nivel 0 ("no se observa"): solo en evaluaciones que lo definen.
+        if ((json['C0'] ?? '').toString().isNotEmpty) 'C0': json['C0'],
         'C1': json['C1'] ?? '',
         'C2': json['C2'] ?? '',
         'C3': json['C3'] ?? '',
@@ -40,6 +46,9 @@ class PrincipioJson {
         'C5': json['C5'] ?? '',
       },
       comportamientos: comportamientosList,
+      evidencia: [
+        for (final e in (json['EVIDENCIA'] as List? ?? const [])) e.toString(),
+      ],
     );
   }
 }

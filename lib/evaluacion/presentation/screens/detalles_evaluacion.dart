@@ -1,17 +1,14 @@
-// lib/screens/detalles_evaluacion.dart
-
 import 'package:lensys/evaluacion/domain/models/empresa.dart';
 import 'package:lensys/evaluacion/presentation/screens/dashboard_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:lensys/evaluacion/presentation/widgets/drawer_lensys.dart';
-// Nueva importación
 
 class DetallesEvaluacionScreen extends StatefulWidget {
   final Map<String, Map<String, double>> dimensionesPromedios;
   final Empresa empresa;
   final String evaluacionId;
-  final String? dimension; // Hacerlo un campo de clase y opcional
+  final String? dimension;
   final int? initialTabIndex;
 
   const DetallesEvaluacionScreen({
@@ -84,9 +81,7 @@ class _DetallesEvaluacionScreenState extends State<DetallesEvaluacionScreen>
 
     return Scaffold(
       key: _scaffoldKey,
-      // Left drawer con ancho fijo de 300
       drawer: const SizedBox(width: 300, child: DrawerLensys()),
-      // Right drawer (endDrawer) con ancho por defecto
       endDrawer: const DrawerLensys(),
       appBar: AppBar(
         leading: IconButton(
@@ -116,10 +111,11 @@ class _DetallesEvaluacionScreenState extends State<DetallesEvaluacionScreen>
             labelColor: Colors.white,
             unselectedLabelColor: Colors.grey.shade300,
             indicatorSize: TabBarIndicatorSize.label,
-            tabs:
-                widget.dimensionesPromedios.keys
-                    .map((key) => Tab(text: key))
-                    .toList(),
+            tabs: const [
+              Tab(text: 'IMPULSORES CULTURALES'),
+              Tab(text: 'MEJORA CONTINUA'),
+              Tab(text: 'ALINEAMIENTO EMPRESARIAL'),
+            ],
           ),
         ),
       ),
@@ -249,14 +245,16 @@ class _DetallesEvaluacionScreenState extends State<DetallesEvaluacionScreen>
                         sideTitles: SideTitles(showTitles: false),
                       ),
                     ),
-                    gridData: const FlGridData(show: true, horizontalInterval: 1),
+                    gridData: const FlGridData(
+                      show: true,
+                      horizontalInterval: 1,
+                    ),
                     borderData: FlBorderData(show: false),
                   ),
                 ),
               ),
             ),
             SizedBox(height: screenSize.height * 0.02),
-            // _buildColorBar(avgE, avgG, avgM), // Comentado: quitar líneas horizontales
           ],
         ),
       ),
@@ -271,9 +269,7 @@ class _DetallesEvaluacionScreenState extends State<DetallesEvaluacionScreen>
           toY: y,
           width: 40,
           color: color,
-          borderRadius: const BorderRadius.all(
-            Radius.circular(2),
-          ), // <-- Sin radio en las barras del gráfico
+          borderRadius: const BorderRadius.all(Radius.circular(2)),
         ),
       ],
     );

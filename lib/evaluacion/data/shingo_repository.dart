@@ -119,9 +119,7 @@ class ShingoRepository {
 
       if (camposRaw is Map) {
         campos = Map<String, String>.from(
-          camposRaw.map(
-            (k, v) => MapEntry(k.toString(), v?.toString() ?? ''),
-          ),
+          camposRaw.map((k, v) => MapEntry(k.toString(), v?.toString() ?? '')),
         );
       } else if (camposRaw is String) {
         try {

@@ -4,10 +4,7 @@ import 'package:lensys/evaluacion/domain/nivel.dart';
 class TablaPuntuacionGlobal extends StatelessWidget {
   final Map<String, Map<String, double>> promediosPorDimension;
 
-  const TablaPuntuacionGlobal({
-    super.key,
-    required this.promediosPorDimension,
-  });
+  const TablaPuntuacionGlobal({super.key, required this.promediosPorDimension});
 
   static const List<Map<String, dynamic>> sections = [
     {
@@ -103,41 +100,125 @@ class TablaPuntuacionGlobal extends StatelessWidget {
         DataRow(
           color: WidgetStateProperty.all(const Color(0xFF003056)),
           cells: [
-            DataCell(Text(label, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 12))),
-            DataCell(Text(compsText[0], style: const TextStyle(color: Colors.white, fontSize: 12))),
-            DataCell(Text(compsText[1], style: const TextStyle(color: Colors.white, fontSize: 12))),
-            DataCell(Text(compsText[2], style: const TextStyle(color: Colors.white, fontSize: 12))),
+            DataCell(
+              Text(
+                label,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontSize: 12,
+                ),
+              ),
+            ),
+            DataCell(
+              Text(
+                compsText[0],
+                style: const TextStyle(color: Colors.white, fontSize: 12),
+              ),
+            ),
+            DataCell(
+              Text(
+                compsText[1],
+                style: const TextStyle(color: Colors.white, fontSize: 12),
+              ),
+            ),
+            DataCell(
+              Text(
+                compsText[2],
+                style: const TextStyle(color: Colors.white, fontSize: 12),
+              ),
+            ),
           ],
         ),
         DataRow(
           cells: [
-            const DataCell(Text('Puntos posibles', style: TextStyle(fontSize: 12))),
-            DataCell(Text(puntos[0].toStringAsFixed(0), style: const TextStyle(fontSize: 12))),
-            DataCell(Text(puntos[1].toStringAsFixed(0), style: const TextStyle(fontSize: 12))),
-            DataCell(Text(puntos[2].toStringAsFixed(0), style: const TextStyle(fontSize: 12))),
+            const DataCell(
+              Text('Puntos posibles', style: TextStyle(fontSize: 12)),
+            ),
+            DataCell(
+              Text(
+                puntos[0].toStringAsFixed(0),
+                style: const TextStyle(fontSize: 12),
+              ),
+            ),
+            DataCell(
+              Text(
+                puntos[1].toStringAsFixed(0),
+                style: const TextStyle(fontSize: 12),
+              ),
+            ),
+            DataCell(
+              Text(
+                puntos[2].toStringAsFixed(0),
+                style: const TextStyle(fontSize: 12),
+              ),
+            ),
           ],
         ),
         DataRow(
           cells: [
-            const DataCell(Text('% Obtenido por cargo', style: TextStyle(fontSize: 12))),
-            DataCell(Text('${_porcentajeCargo(dimensionId, comps[0]).toStringAsFixed(1)}%', style: const TextStyle(fontSize: 12))),
-            DataCell(Text('${_porcentajeCargo(dimensionId, comps[1]).toStringAsFixed(1)}%', style: const TextStyle(fontSize: 12))),
-            DataCell(Text('${_porcentajeCargo(dimensionId, comps[2]).toStringAsFixed(1)}%', style: const TextStyle(fontSize: 12))),
+            const DataCell(
+              Text('% Obtenido por cargo', style: TextStyle(fontSize: 12)),
+            ),
+            DataCell(
+              Text(
+                '${_porcentajeCargo(dimensionId, comps[0]).toStringAsFixed(1)}%',
+                style: const TextStyle(fontSize: 12),
+              ),
+            ),
+            DataCell(
+              Text(
+                '${_porcentajeCargo(dimensionId, comps[1]).toStringAsFixed(1)}%',
+                style: const TextStyle(fontSize: 12),
+              ),
+            ),
+            DataCell(
+              Text(
+                '${_porcentajeCargo(dimensionId, comps[2]).toStringAsFixed(1)}%',
+                style: const TextStyle(fontSize: 12),
+              ),
+            ),
           ],
         ),
         DataRow(
           cells: [
-            const DataCell(Text('Puntos obtenidos por cargo', style: TextStyle(fontSize: 12))),
-            DataCell(Text(p0.toStringAsFixed(1), style: const TextStyle(fontSize: 12))),
-            DataCell(Text(p1.toStringAsFixed(1), style: const TextStyle(fontSize: 12))),
-            DataCell(Text(p2.toStringAsFixed(1), style: const TextStyle(fontSize: 12))),
+            const DataCell(
+              Text(
+                'Puntos obtenidos por cargo',
+                style: TextStyle(fontSize: 12),
+              ),
+            ),
+            DataCell(
+              Text(p0.toStringAsFixed(1), style: const TextStyle(fontSize: 12)),
+            ),
+            DataCell(
+              Text(p1.toStringAsFixed(1), style: const TextStyle(fontSize: 12)),
+            ),
+            DataCell(
+              Text(p2.toStringAsFixed(1), style: const TextStyle(fontSize: 12)),
+            ),
           ],
         ),
         DataRow(
           cells: [
-            const DataCell(Text('Total Dimensión', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12))),
-            DataCell(Text('${ptsDim.toStringAsFixed(1)} pts', style: const TextStyle(fontSize: 12))),
-            DataCell(Text('${pctDim.toStringAsFixed(1)}%', style: const TextStyle(fontSize: 12))),
+            const DataCell(
+              Text(
+                'Total Dimensión',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+              ),
+            ),
+            DataCell(
+              Text(
+                '${ptsDim.toStringAsFixed(1)} pts',
+                style: const TextStyle(fontSize: 12),
+              ),
+            ),
+            DataCell(
+              Text(
+                '${pctDim.toStringAsFixed(1)}%',
+                style: const TextStyle(fontSize: 12),
+              ),
+            ),
             const DataCell(Text('')),
           ],
         ),
@@ -148,11 +229,26 @@ class TablaPuntuacionGlobal extends StatelessWidget {
       DataRow(
         color: WidgetStateProperty.all(const Color(0xFF003056)),
         cells: [
-          const DataCell(Text('TOTAL', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 12))),
-          DataCell(Text(
-            '${totalPuntosObtenidos.toStringAsFixed(1)} / ${totalPuntosPosibles.toStringAsFixed(0)}',
-            style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 12),
-          )),
+          const DataCell(
+            Text(
+              'TOTAL',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+                fontSize: 12,
+              ),
+            ),
+          ),
+          DataCell(
+            Text(
+              '${totalPuntosObtenidos.toStringAsFixed(1)} / ${totalPuntosPosibles.toStringAsFixed(0)}',
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+                fontSize: 12,
+              ),
+            ),
+          ),
           const DataCell(Text('')),
           const DataCell(Text('')),
         ],

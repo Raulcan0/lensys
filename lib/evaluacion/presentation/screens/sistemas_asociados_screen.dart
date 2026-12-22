@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lensys/evaluacion/application/repositorios.dart';
+import 'package:lensys/evaluacion/application/sistemas.dart';
+import 'package:lensys/evaluacion/domain/texto.dart';
 import 'package:lensys/evaluacion/data/sistemas_asociados_repository.dart';
 
 class SistemasScreen extends ConsumerStatefulWidget {
@@ -15,8 +17,9 @@ class SistemasScreen extends ConsumerStatefulWidget {
 class _SistemasScreenState extends ConsumerState<SistemasScreen> {
   final TextEditingController nuevoController = TextEditingController();
   final TextEditingController busquedaController = TextEditingController();
-  late final SistemasAsociadosRepository _repo =
-      ref.read(sistemasAsociadosRepositoryProvider);
+  late final SistemasAsociadosRepository _repo = ref.read(
+    sistemasAsociadosRepositoryProvider,
+  );
 
   List<Map<String, dynamic>> sistemas = [];
   List<Map<String, dynamic>> sistemasFiltrados = [];
@@ -41,9 +44,12 @@ class _SistemasScreenState extends ConsumerState<SistemasScreen> {
     final query = busquedaController.text.trim().toLowerCase();
     if (!mounted) return;
     setState(() {
-      sistemasFiltrados = query.isEmpty
-          ? List.from(sistemas)
-          : sistemas.where((s) => s['nombre'].toLowerCase().contains(query)).toList();
+      sistemasFiltrados =
+          query.isEmpty
+              ? List.from(sistemas)
+              : sistemas
+                  .where((s) => s['nombre'].toLowerCase().contains(query))
+                  .toList();
     });
   }
 
@@ -52,7 +58,9 @@ class _SistemasScreenState extends ConsumerState<SistemasScreen> {
     setState(() => isLoading = true);
     try {
       final lista = await _repo.listar();
-      lista.sort((a, b) => a['nombre'].toString().compareTo(b['nombre'].toString()));
+      lista.sort(
+        (a, b) => a['nombre'].toString().compareTo(b['nombre'].toString()),
+      );
 
       if (!mounted) return;
       setState(() {
@@ -70,13 +78,26 @@ class _SistemasScreenState extends ConsumerState<SistemasScreen> {
   Future<void> agregarSistema(String nombre) async {
     if (nombre.isEmpty) return;
     if (!mounted) return;
+    // Evita duplicados: el gráfico agrupa por nombre (sin mayúsculas ni
+    // acentos), así que dos sistemas iguales se verían como uno solo.
+    final nuevoNorm = normalizarParaComparar(nombre);
+    if (sistemas.any(
+      (s) => normalizarParaComparar('${s['nombre']}') == nuevoNorm,
+    )) {
+      _mostrarError('El sistema "$nombre" ya existe.');
+      return;
+    }
     setState(() => isLoading = true);
     try {
       final nuevo = await _repo.agregar(nombre);
+      // El gráfico de sistemas usa este mismo catálogo.
+      ref.invalidate(sistemasCatalogoProvider);
       if (!mounted) return;
       setState(() {
         sistemas.add(nuevo);
-        sistemas.sort((a, b) => a['nombre'].toString().compareTo(b['nombre'].toString()));
+        sistemas.sort(
+          (a, b) => a['nombre'].toString().compareTo(b['nombre'].toString()),
+        );
         _filtrarBusqueda();
         nuevoController.clear();
         isLoading = false;
@@ -93,6 +114,7 @@ class _SistemasScreenState extends ConsumerState<SistemasScreen> {
     setState(() => isLoading = true);
     try {
       await _repo.eliminar(id);
+      ref.invalidate(sistemasCatalogoProvider);
       if (!mounted) return;
       setState(() {
         sistemas.removeWhere((s) => s['id'] == id);
@@ -113,6 +135,7 @@ class _SistemasScreenState extends ConsumerState<SistemasScreen> {
     setState(() => isLoading = true);
     try {
       final actualizado = await _repo.editar(id, nuevoNombre);
+      ref.invalidate(sistemasCatalogoProvider);
       final idx = sistemas.indexWhere((s) => s['id'] == id);
       if (!mounted) return;
       setState(() {
@@ -128,32 +151,38 @@ class _SistemasScreenState extends ConsumerState<SistemasScreen> {
   }
 
   void _mostrarError(String mensaje) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(mensaje)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(mensaje)));
   }
 
   void _mostrarDialogo(Map<String, dynamic> sistema) {
     showDialog(
       context: context,
-      builder: (_) => AlertDialog(
-        title: Text(sistema['nombre']),
-        content: const Text('¿Qué deseas hacer?'),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              _mostrarEditarDialogo(sistema);
-            },
-            child: const Text('Editar'),
+      builder:
+          (_) => AlertDialog(
+            title: Text(sistema['nombre']),
+            content: const Text('¿Qué deseas hacer?'),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  _mostrarEditarDialogo(sistema);
+                },
+                child: const Text('Editar'),
+              ),
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  eliminarSistema(sistema['id']);
+                },
+                child: const Text(
+                  'Eliminar',
+                  style: TextStyle(color: Colors.red),
+                ),
+              ),
+            ],
           ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              eliminarSistema(sistema['id']);
-            },
-            child: const Text('Eliminar', style: TextStyle(color: Colors.red)),
-          ),
-        ],
-      ),
     );
   }
 
@@ -161,34 +190,39 @@ class _SistemasScreenState extends ConsumerState<SistemasScreen> {
     final controller = TextEditingController(text: sistema['nombre']);
     showDialog(
       context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('Editar sistema'),
-        content: TextField(
-          controller: controller,
-          decoration: const InputDecoration(
-            border: OutlineInputBorder(),
-            labelText: 'Nombre',
+      builder:
+          (_) => AlertDialog(
+            title: const Text('Editar sistema'),
+            content: TextField(
+              controller: controller,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: 'Nombre',
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Cancelar'),
+              ),
+              TextButton(
+                onPressed: () {
+                  final nombre = controller.text.trim();
+                  if (nombre.isNotEmpty) {
+                    Navigator.pop(context);
+                    editarSistema(sistema['id'], nombre);
+                  }
+                },
+                child: const Text('Guardar'),
+              ),
+            ],
           ),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
-          TextButton(
-            onPressed: () {
-              final nombre = controller.text.trim();
-              if (nombre.isNotEmpty) {
-                Navigator.pop(context);
-                editarSistema(sistema['id'], nombre);
-              }
-            },
-            child: const Text('Guardar'),
-          ),
-        ],
-      ),
     );
   }
 
   void _notificarSeleccion() {
-    final seleccionadosMap = sistemas.where((s) => seleccionados.contains(s['id'])).toList();
+    final seleccionadosMap =
+        sistemas.where((s) => seleccionados.contains(s['id'])).toList();
     widget.onSeleccionar(seleccionadosMap);
   }
 
@@ -230,40 +264,47 @@ class _SistemasScreenState extends ConsumerState<SistemasScreen> {
                 child: Column(
                   children: [
                     Expanded(
-                      child: sistemasFiltrados.isEmpty
-                          ? const Center(child: Text('No hay sistemas'))
-                          : ListView.builder(
-                              itemCount: sistemasFiltrados.length,
-                              itemBuilder: (_, i) {
-                                final sistema = sistemasFiltrados[i];
-                                return Card(
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  elevation: 3,
-                                  child: ListTile(
-                                    leading: Checkbox(
-                                      value: seleccionados.contains(sistema['id']),
-                                      onChanged: (sel) {
-                                        if (!mounted) return;
-                                        setState(() {
-                                          if (sel == true) {
-                                            seleccionados.add(sistema['id']);
-                                          } else {
-                                            seleccionados.remove(sistema['id']);
-                                          }
-                                        });
-                                      },
+                      child:
+                          sistemasFiltrados.isEmpty
+                              ? const Center(child: Text('No hay sistemas'))
+                              : ListView.builder(
+                                itemCount: sistemasFiltrados.length,
+                                itemBuilder: (_, i) {
+                                  final sistema = sistemasFiltrados[i];
+                                  return Card(
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8),
                                     ),
-                                    title: Text(
-                                      sistema['nombre'],
-                                      style: const TextStyle(color: Color(0xFF003056)),
+                                    elevation: 3,
+                                    child: ListTile(
+                                      leading: Checkbox(
+                                        value: seleccionados.contains(
+                                          sistema['id'],
+                                        ),
+                                        onChanged: (sel) {
+                                          if (!mounted) return;
+                                          setState(() {
+                                            if (sel == true) {
+                                              seleccionados.add(sistema['id']);
+                                            } else {
+                                              seleccionados.remove(
+                                                sistema['id'],
+                                              );
+                                            }
+                                          });
+                                        },
+                                      ),
+                                      title: Text(
+                                        sistema['nombre'],
+                                        style: const TextStyle(
+                                          color: Color(0xFF003056),
+                                        ),
+                                      ),
+                                      onTap: () => _mostrarDialogo(sistema),
                                     ),
-                                    onTap: () => _mostrarDialogo(sistema),
-                                  ),
-                                );
-                              },
-                            ),
+                                  );
+                                },
+                              ),
                     ),
                     Row(
                       children: [
@@ -274,25 +315,32 @@ class _SistemasScreenState extends ConsumerState<SistemasScreen> {
                               hintText: 'Nuevo sistema',
                               border: OutlineInputBorder(),
                             ),
-                            onSubmitted: (value) => agregarSistema(value.trim()),
+                            onSubmitted:
+                                (value) => agregarSistema(value.trim()),
                           ),
                         ),
                         const SizedBox(width: 8),
                         ElevatedButton(
-                          onPressed: () => agregarSistema(nuevoController.text.trim()),
+                          onPressed:
+                              () => agregarSistema(nuevoController.text.trim()),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFF003056),
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 14,
+                            ),
                           ),
-                          child: const Text('Añadir', style: TextStyle(color: Colors.white)),
+                          child: const Text(
+                            'Añadir',
+                            style: TextStyle(color: Colors.white),
+                          ),
                         ),
                       ],
                     ),
                   ],
                 ),
               ),
-              if (isLoading)
-                const Center(child: CircularProgressIndicator()),
+              if (isLoading) const Center(child: CircularProgressIndicator()),
             ],
           ),
         ),

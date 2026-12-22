@@ -17,8 +17,7 @@ class NotificationService {
     try {
       tz.initializeTimeZones();
 
-      const androidInit =
-          AndroidInitializationSettings('@mipmap/ic_launcher');
+      const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
 
       const iosInit = DarwinInitializationSettings(
         requestAlertPermission: true,
@@ -94,10 +93,7 @@ class NotificationService {
       id: id,
       title: title,
       body: body,
-      scheduledDate: tz.TZDateTime.from(
-        dateTime,
-        tz.local,
-      ),
+      scheduledDate: tz.TZDateTime.from(dateTime, tz.local),
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
           'scheduled_channel',
@@ -107,8 +103,7 @@ class NotificationService {
         ),
         iOS: DarwinNotificationDetails(),
       ),
-      androidScheduleMode:
-          AndroidScheduleMode.exactAllowWhileIdle,
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       payload: payload,
     );
   }

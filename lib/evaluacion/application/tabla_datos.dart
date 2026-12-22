@@ -185,12 +185,16 @@ class EvaluacionAutoSync {
       _suscripcion = _ref
           .read(calificacionRepositoryProvider)
           .streamPorEmpresa(empresaId)
-          .listen((eventos) async {
-            debugPrint(
-              '🔄 Cambios detectados en calificaciones (${eventos.length})',
-            );
-            await tabla.sincronizarEmpresa(empresaId);
-          });
+          .listen(
+            (eventos) async {
+              debugPrint(
+                '🔄 Cambios detectados en calificaciones (${eventos.length})',
+              );
+              await tabla.sincronizarEmpresa(empresaId);
+            },
+            // Sin conexión el canal realtime falla; se usa la copia local.
+            onError: (Object e) => debugPrint('Realtime sin conexión: $e'),
+          );
     } catch (e, st) {
       debugPrint('⚠️ Error iniciando la suscripción realtime: $e');
       debugPrint(st.toString());

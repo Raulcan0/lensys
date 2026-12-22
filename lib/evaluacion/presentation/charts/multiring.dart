@@ -32,7 +32,8 @@ class MultiRingChart extends StatelessWidget {
       builder: (context, constraints) {
         final bool isMobile = constraints.maxWidth < 600;
 
-        final double chartSize = (isDetail ? 0.8 : 0.5) *
+        final double chartSize =
+            (isDetail ? 0.8 : 0.5) *
             (constraints.maxWidth < constraints.maxHeight
                 ? constraints.maxWidth
                 : constraints.maxHeight);
@@ -56,36 +57,33 @@ class MultiRingChart extends StatelessWidget {
               const SizedBox(height: 20),
               isMobile
                   ? Column(
-                      children: [
-                        _buildChart(
+                    children: [
+                      _buildChart(
+                        dimensiones,
+                        maxRadius,
+                        ringWidth,
+                        centerRadius,
+                      ),
+                      const SizedBox(height: 20),
+                      _buildLegendColumn(),
+                    ],
+                  )
+                  : Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(flex: 2, child: _buildLegendColumn()),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        flex: 3,
+                        child: _buildChart(
                           dimensiones,
                           maxRadius,
                           ringWidth,
                           centerRadius,
                         ),
-                        const SizedBox(height: 20),
-                        _buildLegendColumn(),
-                      ],
-                    )
-                  : Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          flex: 2,
-                          child: _buildLegendColumn(),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          flex: 3,
-                          child: _buildChart(
-                            dimensiones,
-                            maxRadius,
-                            ringWidth,
-                            centerRadius,
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
+                  ),
             ],
           ),
         );
@@ -93,8 +91,12 @@ class MultiRingChart extends StatelessWidget {
     );
   }
 
-  Widget _buildChart(List<String> dimensiones, double maxRadius,
-      double ringWidth, double centerRadius) {
+  Widget _buildChart(
+    List<String> dimensiones,
+    double maxRadius,
+    double ringWidth,
+    double centerRadius,
+  ) {
     return SizedBox(
       width: maxRadius * 2,
       height: maxRadius * 2,
@@ -104,8 +106,7 @@ class MultiRingChart extends StatelessWidget {
           final nombre = dimensiones[index];
           final double totalPuntos = puntosTotales[nombre]!;
           final double promedioObtenido = puntosObtenidos[nombre] ?? 0;
-          final double porcentaje =
-              (promedioObtenido / 5.0).clamp(0.0, 1.0);
+          final double porcentaje = (promedioObtenido / 5.0).clamp(0.0, 1.0);
           final double outerRadius = maxRadius - index * ringWidth;
           final double innerRadius = outerRadius - ringWidth;
           final double actualCenterRadius =
@@ -140,52 +141,53 @@ class MultiRingChart extends StatelessWidget {
   Widget _buildLegendColumn() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: puntosTotales.keys.map((nombre) {
-        final promedioObtenido = puntosObtenidos[nombre] ?? 0;
-        final totalPuntos = puntosTotales[nombre]!;
-        final puntosCalculados = (promedioObtenido / 5.0) * totalPuntos;
+      children:
+          puntosTotales.keys.map((nombre) {
+            final promedioObtenido = puntosObtenidos[nombre] ?? 0;
+            final totalPuntos = puntosTotales[nombre]!;
+            final puntosCalculados = (promedioObtenido / 5.0) * totalPuntos;
 
-        return Container(
-          margin: const EdgeInsets.only(bottom: 12),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: Colors.grey.shade200),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 16,
-                height: 16,
-                decoration: BoxDecoration(
-                  color: coloresPorDimension[nombre],
-                  shape: BoxShape.circle,
-                ),
+            return Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Colors.grey.shade200),
               ),
-              const SizedBox(width: 8),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    nombre,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF003056),
+                  Container(
+                    width: 16,
+                    height: 16,
+                    decoration: BoxDecoration(
+                      color: coloresPorDimension[nombre],
+                      shape: BoxShape.circle,
                     ),
                   ),
-                  Text(
-                    '${puntosCalculados.round()}/${totalPuntos.round()} pts',
-                    style: const TextStyle(fontSize: 13),
+                  const SizedBox(width: 8),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        nombre,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF003056),
+                        ),
+                      ),
+                      Text(
+                        '${puntosCalculados.round()}/${totalPuntos.round()} pts',
+                        style: const TextStyle(fontSize: 13),
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
-          ),
-        );
-      }).toList(),
+            );
+          }).toList(),
     );
   }
 }

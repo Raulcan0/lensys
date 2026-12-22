@@ -50,14 +50,21 @@ class _HojaShingoWidgetState extends ConsumerState<HojaShingoWidget> {
     final controller = TextEditingController(text: campos[campo] ?? '');
     final result = await showDialog<String>(
       context: context,
-      builder: (_) => AlertDialog(
-        title: Text(campo),
-        content: TextField(controller: controller, maxLines: 4),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
-          TextButton(onPressed: () => Navigator.pop(context, controller.text), child: const Text('Guardar')),
-        ],
-      ),
+      builder:
+          (_) => AlertDialog(
+            title: Text(campo),
+            content: TextField(controller: controller, maxLines: 4),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Cancelar'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(context, controller.text),
+                child: const Text('Guardar'),
+              ),
+            ],
+          ),
     );
     if (result != null && mounted) {
       setState(() => campos[campo] = result);
@@ -72,7 +79,12 @@ class _HojaShingoWidgetState extends ConsumerState<HojaShingoWidget> {
     }
   }
 
-  Widget campoItem(String titulo, String contenido, {int maxLines = 3, String? tooltip}) {
+  Widget campoItem(
+    String titulo,
+    String contenido, {
+    int maxLines = 3,
+    String? tooltip,
+  }) {
     return Tooltip(
       message: tooltip ?? titulo,
       child: InkWell(
@@ -80,18 +92,27 @@ class _HojaShingoWidgetState extends ConsumerState<HojaShingoWidget> {
           final controller = TextEditingController(text: campos[titulo] ?? '');
           final result = await showDialog<String>(
             context: context,
-            builder: (_) => AlertDialog(
-              title: Text('Editar "$titulo"'),
-              content: TextField(
-                controller: controller,
-                maxLines: 4,
-                decoration: const InputDecoration(hintText: 'Escribe el contenido'),
-              ),
-              actions: [
-                TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
-                TextButton(onPressed: () => Navigator.pop(context, controller.text), child: const Text('Guardar')),
-              ],
-            ),
+            builder:
+                (_) => AlertDialog(
+                  title: Text('Editar "$titulo"'),
+                  content: TextField(
+                    controller: controller,
+                    maxLines: 4,
+                    decoration: const InputDecoration(
+                      hintText: 'Escribe el contenido',
+                    ),
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Cancelar'),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.pop(context, controller.text),
+                      child: const Text('Guardar'),
+                    ),
+                  ],
+                ),
           );
           if (result != null && mounted) {
             setState(() => campos[titulo] = result);
@@ -106,12 +127,22 @@ class _HojaShingoWidgetState extends ConsumerState<HojaShingoWidget> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(titulo, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11)),
+              Text(
+                titulo,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 11,
+                ),
+              ),
               const SizedBox(height: 2),
-              Text(contenido.isEmpty ? 'Toca para editar' : contenido,
+              Text(
+                contenido.isEmpty ? 'Toca para editar' : contenido,
                 maxLines: maxLines,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 10, color: contenido.isEmpty ? Colors.grey : Colors.black),
+                style: TextStyle(
+                  fontSize: 10,
+                  color: contenido.isEmpty ? Colors.grey : Colors.black,
+                ),
               ),
             ],
           ),
@@ -147,7 +178,9 @@ class _HojaShingoWidgetState extends ConsumerState<HojaShingoWidget> {
               if (widget.empresaId != null && widget.evaluacionId != null) {
                 try {
                   await shingo.sincronizarRemoto(
-                      empresaId: widget.empresaId!, evaluacionId: widget.evaluacionId!);
+                    empresaId: widget.empresaId!,
+                    evaluacionId: widget.evaluacionId!,
+                  );
                 } catch (_) {}
               }
 
@@ -159,7 +192,9 @@ class _HojaShingoWidgetState extends ConsumerState<HojaShingoWidget> {
               if (mounted) {
                 // ignore: use_build_context_synchronously
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Hoja guardada y calificación actualizada')),
+                  const SnackBar(
+                    content: Text('Hoja guardada y calificación actualizada'),
+                  ),
                 );
               }
             },
@@ -176,14 +211,19 @@ class _HojaShingoWidgetState extends ConsumerState<HojaShingoWidget> {
       body: Center(
         child: SingleChildScrollView(
           child: Container(
-            width: isCompact ? double.infinity : 430, // Hacer la hoja más chica tipo A5/A6
+            width:
+                isCompact
+                    ? double.infinity
+                    : 430, // Hacer la hoja más chica tipo A5/A6
             margin: const EdgeInsets.all(14),
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
               color: Colors.white,
               border: Border.all(color: Colors.black87, width: 1.2),
               borderRadius: BorderRadius.circular(14),
-              boxShadow: [BoxShadow(color: Colors.grey.shade300, blurRadius: 6)],
+              boxShadow: [
+                BoxShadow(color: Colors.grey.shade300, blurRadius: 6),
+              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -196,16 +236,23 @@ class _HojaShingoWidgetState extends ConsumerState<HojaShingoWidget> {
                     child: Container(
                       decoration: BoxDecoration(
                         border: Border.all(color: Colors.grey),
-                        image: imagen != null
-                          ? DecorationImage(
-                              image: FileImage(imagen!),
-                              fit: BoxFit.contain,
-                            )
-                          : null,
+                        image:
+                            imagen != null
+                                ? DecorationImage(
+                                  image: FileImage(imagen!),
+                                  fit: BoxFit.contain,
+                                )
+                                : null,
                       ),
-                      child: imagen == null
-                          ? const Center(child: Text('Toca para subir imagen/gráfico', style: TextStyle(fontSize: 11)))
-                          : null,
+                      child:
+                          imagen == null
+                              ? const Center(
+                                child: Text(
+                                  'Toca para subir imagen/gráfico',
+                                  style: TextStyle(fontSize: 11),
+                                ),
+                              )
+                              : null,
                     ),
                   ),
                 ),
@@ -267,10 +314,17 @@ class _HojaShingoWidgetState extends ConsumerState<HojaShingoWidget> {
 
                 // Calificación 0-5
                 Tooltip(
-                  message: 'Selecciona la calificación del resultado (0 = muy bajo, 5 = excelente)',
+                  message:
+                      'Selecciona la calificación del resultado (0 = muy bajo, 5 = excelente)',
                   child: Row(
                     children: [
-                      const Text('Calificación (0-5):', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                      const Text(
+                        'Calificación (0-5):',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                        ),
+                      ),
                       Expanded(
                         child: Slider(
                           value: calificacion.clamp(0, 5).toDouble(),
@@ -278,7 +332,9 @@ class _HojaShingoWidgetState extends ConsumerState<HojaShingoWidget> {
                           max: 5,
                           divisions: 5,
                           label: calificacion.clamp(0, 5).toString(),
-                          onChanged: (value) => setState(() => calificacion = value.toInt()),
+                          onChanged:
+                              (value) =>
+                                  setState(() => calificacion = value.toInt()),
                         ),
                       ),
                       IconButton(
@@ -287,37 +343,58 @@ class _HojaShingoWidgetState extends ConsumerState<HojaShingoWidget> {
                         onPressed: () async {
                           final result = await showDialog<int>(
                             context: context,
-                            builder: (_) => StatefulBuilder(
-                              builder: (context, setStateDialog) => AlertDialog(
-                                title: const Text('Editar calificación'),
-                                content: Slider(
-                                  value: calificacion.toDouble(),
-                                  min: 0,
-                                  max: 5,
-                                  divisions: 5,
-                                  label: calificacion.toString(),
-                                  onChanged: (v) {
-                                    setStateDialog(() {
-                                      calificacion = v.toInt();
-                                    });
-                                  },
+                            builder:
+                                (_) => StatefulBuilder(
+                                  builder:
+                                      (context, setStateDialog) => AlertDialog(
+                                        title: const Text(
+                                          'Editar calificación',
+                                        ),
+                                        content: Slider(
+                                          value: calificacion.toDouble(),
+                                          min: 0,
+                                          max: 5,
+                                          divisions: 5,
+                                          label: calificacion.toString(),
+                                          onChanged: (v) {
+                                            setStateDialog(() {
+                                              calificacion = v.toInt();
+                                            });
+                                          },
+                                        ),
+                                        actions: [
+                                          TextButton(
+                                            onPressed:
+                                                () => Navigator.pop(context),
+                                            child: const Text('Cancelar'),
+                                          ),
+                                          TextButton(
+                                            onPressed:
+                                                () => Navigator.pop(
+                                                  context,
+                                                  calificacion,
+                                                ),
+                                            child: const Text('Guardar'),
+                                          ),
+                                        ],
+                                      ),
                                 ),
-                                actions: [
-                                  TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
-                                  TextButton(onPressed: () => Navigator.pop(context, calificacion), child: const Text('Guardar')),
-                                ],
-                              ),
-                            ),
                           );
-                          if (result != null) setState(() => calificacion = result);
+                          if (result != null) {
+                            setState(() => calificacion = result);
+                          }
                         },
                       ),
                     ],
                   ),
                 ),
                 Center(
-                  child: Text('Calificación actual: $calificacion / 5',
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                  child: Text(
+                    'Calificación actual: $calificacion / 5',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                    ),
                   ),
                 ),
                 // ...eliminado el botón de guardar...

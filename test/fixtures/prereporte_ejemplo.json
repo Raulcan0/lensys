@@ -1,0 +1,3871 @@
+{
+ "empresa": "Empresa de prueba (datos simulados)",
+ "aviso": "DATOS SIMULADOS: caso de práctica. Toda la información de la empresa (sistemas, comportamientos, indicadores, encuestas, hallazgos) es ficticia y no corresponde a datos reales de San Fernando S.A.",
+ "metodo": "Pre-score documental (tope 60%, nivel 3). Escala en sitio 0-5 → 0%, 10%, 30%, 50%, 70%, 90%.",
+ "prescore": {
+  "total": 476.7,
+  "por_dimension": {
+   "D1": 117.8,
+   "D2": 175.7,
+   "D3": 82.7,
+   "D4": 100.5
+  },
+  "umbrales": [
+   [
+    "Sin reconocimiento",
+    0,
+    499
+   ],
+   [
+    "Shingo Bronce",
+    500,
+    649
+   ],
+   [
+    "Shingo Plata",
+    650,
+    799
+   ],
+   [
+    "Shingo Prize",
+    800,
+    1000
+   ]
+  ],
+  "reconocimiento": "Sin reconocimiento"
+ },
+ "por_dimension_y_rol": [
+  {
+   "dimension_id": "1",
+   "dimension": "Habilitadores culturales",
+   "rol": "ejecutivos",
+   "pct_final": 0.528,
+   "ajuste": 0.03,
+   "motivo_ajuste": "Encuesta Q12 2026: interés del líder (Q05) 3.86 y progreso (Q11) 3.61, mejores de cinco años.",
+   "puntos": 46.2,
+   "puntos_maximos": 87.5
+  },
+  {
+   "dimension_id": "1",
+   "dimension": "Habilitadores culturales",
+   "rol": "gerentes",
+   "pct_final": 0.446,
+   "ajuste": -0.03,
+   "motivo_ajuste": "TRIR de Beneficio Norte sube a 4.1 en 2026; reconocimiento concentrado en turno de día (Q04 = 3.42, la más baja).",
+   "puntos": 44.6,
+   "puntos_maximos": 100.0
+  },
+  {
+   "dimension_id": "1",
+   "dimension": "Habilitadores culturales",
+   "rol": "miembros",
+   "pct_final": 0.432,
+   "ajuste": -0.04,
+   "motivo_ajuste": "Rotación operativa de 6–7% mensual: la permanencia limita que los comportamientos se arraiguen.",
+   "puntos": 27.0,
+   "puntos_maximos": 62.5
+  },
+  {
+   "dimension_id": "2",
+   "dimension": "Mejora continua",
+   "rol": "ejecutivos",
+   "pct_final": 0.4564,
+   "ajuste": 0.0,
+   "motivo_ajuste": "Sin ajuste.",
+   "puntos": 52.71,
+   "puntos_maximos": 115.5
+  },
+  {
+   "dimension_id": "2",
+   "dimension": "Mejora continua",
+   "rol": "gerentes",
+   "pct_final": 0.505,
+   "ajuste": 0.02,
+   "motivo_ajuste": "TPM y Mi Idea Cuenta con KBI de 3 años (tarjetas de anomalía, respuesta a ideas en 2.6 días).",
+   "puntos": 58.33,
+   "puntos_maximos": 115.5
+  },
+  {
+   "dimension_id": "2",
+   "dimension": "Mejora continua",
+   "rol": "miembros",
+   "pct_final": 0.5436,
+   "ajuste": 0.05,
+   "motivo_ajuste": "Ideas por colaborador 0.42/mes con 68% implementadas y near-miss en alza: participación medible.",
+   "puntos": 64.69,
+   "puntos_maximos": 119.0
+  },
+  {
+   "dimension_id": "3",
+   "dimension": "Alineación empresarial",
+   "rol": "ejecutivos",
+   "pct_final": 0.4862,
+   "ajuste": 0.0,
+   "motivo_ajuste": "Sin ajuste.",
+   "puntos": 38.9,
+   "puntos_maximos": 80.0
+  },
+  {
+   "dimension_id": "3",
+   "dimension": "Alineación empresarial",
+   "rol": "gerentes",
+   "pct_final": 0.41,
+   "ajuste": -0.02,
+   "motivo_ajuste": "Sin catchball ni despliegue de la matriz X a supervisores.",
+   "puntos": 28.7,
+   "puntos_maximos": 70.0
+  },
+  {
+   "dimension_id": "3",
+   "dimension": "Alineación empresarial",
+   "rol": "miembros",
+   "pct_final": 0.3023,
+   "ajuste": -0.05,
+   "motivo_ajuste": "Q08 (propósito) baja a 3.71 en 2026; cascada llega al 55% de turnos en Beneficio Norte.",
+   "puntos": 15.12,
+   "puntos_maximos": 50.0
+  }
+ ],
+ "comportamientos": [
+  {
+   "id": "1",
+   "benchmark_id": "B01",
+   "nombre": "Soporte",
+   "nombre_shingo": "Apoyo",
+   "principio_id": "P01",
+   "principio": "Respetar a cada individuo",
+   "dimension_id": "1",
+   "definicion": "La organización invierte en que cada persona crezca y desarrolle su potencial.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.53,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 14.58
+    },
+    "gerentes": {
+     "estimado_documental": 0.49,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 16.67
+    },
+    "miembros": {
+     "estimado_documental": 0.51,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 10.42
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Escuela San Fernando",
+     "comportamiento": "Patrocina la escuela de supervisores y el plan de carrera",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Trimestral"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Escuela San Fernando",
+     "comportamiento": "Revisa la matriz de habilidades y asigna entrenamiento TWI",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Escuela San Fernando",
+     "comportamiento": "Aprende una segunda estación y enseña a los nuevos",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semanal"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "benchmark_id": "B02",
+   "nombre": "Reconocimiento",
+   "nombre_shingo": "Reconocer",
+   "principio_id": "P01",
+   "principio": "Respetar a cada individuo",
+   "dimension_id": "1",
+   "definicion": "Se agradece y reconoce a tiempo el aporte de cada persona.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.58,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 14.58
+    },
+    "gerentes": {
+     "estimado_documental": 0.37,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Amarillo": 1
+     },
+     "puntos_maximos": 16.67
+    },
+    "miembros": {
+     "estimado_documental": 0.36,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Amarillo": 1
+     },
+     "puntos_maximos": 10.42
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Reconocimiento Sabor a Logro",
+     "comportamiento": "Reconoce en público los comportamientos de La Receta en sus visitas a planta",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Reconocimiento Sabor a Logro",
+     "comportamiento": "Entrega al menos dos reconocimientos por semana ligados a un ingrediente",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Reconocimiento Sabor a Logro",
+     "comportamiento": "Reconoce a compañeros que ayudan o mejoran en su línea",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Semanal"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "benchmark_id": "B03",
+   "nombre": "Comunidad",
+   "nombre_shingo": "Comunidad",
+   "principio_id": "P01",
+   "principio": "Respetar a cada individuo",
+   "dimension_id": "1",
+   "definicion": "Lugar de trabajo física y emocionalmente seguro, y cuidado del entorno y del medio ambiente.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.58,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 14.58
+    },
+    "gerentes": {
+     "estimado_documental": 0.52,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 16.67
+    },
+    "miembros": {
+     "estimado_documental": 0.51,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 10.42
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Seguridad Cero Daño",
+     "comportamiento": "Recorre el piso con el comité de seguridad y atiende los riesgos críticos de inmediato",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Seguridad Cero Daño",
+     "comportamiento": "Asegura que cada turno inicie con el diálogo de 5 minutos y cierre las condiciones inseguras",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Seguridad Cero Daño",
+     "comportamiento": "Reporta casi-accidentes y detiene la tarea si no es segura",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "benchmark_id": "B04",
+   "nombre": "Liderazgo de Servidor",
+   "nombre_shingo": "Liderazgo de servicio",
+   "principio_id": "P02",
+   "principio": "Liderar con humildad",
+   "dimension_id": "1",
+   "definicion": "El líder pone primero las necesidades de su equipo y lo apoya para que tenga éxito.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.56,
+     "comportamientos_declarados": 3,
+     "autoevaluacion": {
+      "Verde": 3
+     },
+     "puntos_maximos": 14.58
+    },
+    "gerentes": {
+     "estimado_documental": 0.47,
+     "comportamientos_declarados": 3,
+     "autoevaluacion": {
+      "Amarillo": 1,
+      "Verde": 2
+     },
+     "puntos_maximos": 16.67
+    },
+    "miembros": {
+     "estimado_documental": 0.41,
+     "comportamientos_declarados": 3,
+     "autoevaluacion": {
+      "Amarillo": 2,
+      "Verde": 1
+     },
+     "puntos_maximos": 10.42
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Seguridad Cero Daño",
+     "comportamiento": "Asigna recursos para eliminar riesgos antes de pedir resultados de producción",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Seguridad Cero Daño",
+     "comportamiento": "Pregunta a su equipo qué le impide trabajar seguro y lo resuelve",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Seguridad Cero Daño",
+     "comportamiento": "Apoya a compañeros nuevos en el uso correcto del cuchillo y del EPP",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Reconocimiento Sabor a Logro",
+     "comportamiento": "Escucha en desayunos con colaboradores qué reconocimiento valoran",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Reconocimiento Sabor a Logro",
+     "comportamiento": "Celebra los logros del equipo antes que los propios",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Reconocimiento Sabor a Logro",
+     "comportamiento": "Agradece la ayuda de otros turnos en el cambio de turno",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Rutina del líder",
+     "comportamiento": "Pregunta qué apoyo necesita el equipo y lo resuelve en la semana",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Rutina del líder",
+     "comportamiento": "Retira obstáculos reportados en la junta diaria",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Rutina del líder",
+     "comportamiento": "Pide apoyo a su supervisor sin temor",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "benchmark_id": "B05",
+   "nombre": "Valorar",
+   "nombre_shingo": "Valentía",
+   "principio_id": "P02",
+   "principio": "Liderar con humildad",
+   "dimension_id": "1",
+   "definicion": "Admitir errores y debilidades propias y aprender de los demás sin miedo.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.465,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Amarillo": 1,
+      "Verde": 1
+     },
+     "puntos_maximos": 14.58
+    },
+    "gerentes": {
+     "estimado_documental": 0.33,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Amarillo": 2
+     },
+     "puntos_maximos": 16.67
+    },
+    "miembros": {
+     "estimado_documental": 0.42,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 1,
+      "Amarillo": 1
+     },
+     "puntos_maximos": 10.42
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Escuela San Fernando",
+     "comportamiento": "Comparte con su equipo sus propios errores y lo que aprendió",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Trimestral"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Escuela San Fernando",
+     "comportamiento": "Pide retroalimentación a su equipo sobre su forma de liderar",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Semestral"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Escuela San Fernando",
+     "comportamiento": "Dice cuando no sabe hacer una tarea y pide ayuda",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Comunicación Conectados",
+     "comportamiento": "Comparte resultados negativos con la misma transparencia que los positivos",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Comunicación Conectados",
+     "comportamiento": "Responde en la cascada las preguntas difíciles del equipo",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Comunicación Conectados",
+     "comportamiento": "Pregunta en la cascada lo que no entiende",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Mensual"
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "benchmark_id": "B06",
+   "nombre": "Empoderar",
+   "nombre_shingo": "Empoderar",
+   "principio_id": "P02",
+   "principio": "Liderar con humildad",
+   "dimension_id": "1",
+   "definicion": "Delegar decisiones al nivel adecuado y confiar en quien hace el trabajo.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.49,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 1,
+      "Amarillo": 1
+     },
+     "puntos_maximos": 14.58
+    },
+    "gerentes": {
+     "estimado_documental": 0.505,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 16.67
+    },
+    "miembros": {
+     "estimado_documental": 0.435,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Amarillo": 1,
+      "Verde": 1
+     },
+     "puntos_maximos": 10.42
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Escuela San Fernando",
+     "comportamiento": "Delega decisiones de formación a los jefes de área",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Escuela San Fernando",
+     "comportamiento": "Autoriza a operadores certificados a liberar su estación",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Escuela San Fernando",
+     "comportamiento": "Decide cómo ajustar su estación dentro del estándar",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Gestión diaria",
+     "comportamiento": "Deja que las juntas N1 tomen decisiones de su nivel",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Gestión diaria",
+     "comportamiento": "Define con su equipo límites de decisión por nivel",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Gestión diaria",
+     "comportamiento": "Toma acción en su línea sin esperar al supervisor",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "benchmark_id": "B07",
+   "nombre": "Mentalidad",
+   "nombre_shingo": "Mentalidad",
+   "principio_id": "P03",
+   "principio": "Buscar la perfección",
+   "dimension_id": "2",
+   "definicion": "Cuestionar el 'siempre se ha hecho así' y seguir mejorando lo ya mejorado.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.52,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "gerentes": {
+     "estimado_documental": 0.57,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "miembros": {
+     "estimado_documental": 0.6,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 8.5
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Mi Idea Cuenta",
+     "comportamiento": "Pide a cada área retos de mejora aun cuando cumplen la meta",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Mi Idea Cuenta",
+     "comportamiento": "Desafía a su equipo a mejorar lo que ya funciona",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Mi Idea Cuenta",
+     "comportamiento": "Propone ideas para su propia estación",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semanal"
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "benchmark_id": "B08",
+   "nombre": "Estructura",
+   "nombre_shingo": "Estructura",
+   "principio_id": "P03",
+   "principio": "Buscar la perfección",
+   "dimension_id": "2",
+   "definicion": "Mejorar con un método (PDCA, A3, Kaizen), no de forma improvisada.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.5,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "gerentes": {
+     "estimado_documental": 0.57,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "miembros": {
+     "estimado_documental": 0.6,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 8.5
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "TPM y mantenimiento autónomo",
+     "comportamiento": "Patrocina la ruta de 7 pasos de mantenimiento autónomo",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Trimestral"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "TPM y mantenimiento autónomo",
+     "comportamiento": "Da seguimiento al plan de pasos TPM por línea",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "TPM y mantenimiento autónomo",
+     "comportamiento": "Aplica la lección de un punto de su equipo",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "benchmark_id": "B09",
+   "nombre": "Reflexionar",
+   "nombre_shingo": "Reflexionar",
+   "principio_id": "P04",
+   "principio": "Abrazar el pensamiento científico",
+   "dimension_id": "2",
+   "definicion": "Decidir después de analizar a fondo el problema y aprender de lo ocurrido.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.435,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 1,
+      "Amarillo": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "gerentes": {
+     "estimado_documental": 0.48,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Amarillo": 1,
+      "Verde": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "miembros": {
+     "estimado_documental": 0.485,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Amarillo": 1,
+      "Verde": 1
+     },
+     "puntos_maximos": 8.5
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Solución de problemas",
+     "comportamiento": "Pide el A3 de los problemas críticos antes de aprobar inversiones",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Solución de problemas",
+     "comportamiento": "Revisa la causa raíz con el equipo antes de cerrar un problema",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Solución de problemas",
+     "comportamiento": "Cuenta qué pasó y por qué cuando hay una desviación",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Auditorías internas integradas",
+     "comportamiento": "Usa los resultados de auditoría para revisar el diseño de los sistemas",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Semestral"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Auditorías internas integradas",
+     "comportamiento": "Analiza la causa de las NC repetidas",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Auditorías internas integradas",
+     "comportamiento": "Participa en la auditoría de su área",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semestral"
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "benchmark_id": "B10",
+   "nombre": "Análisis",
+   "nombre_shingo": "Analizar",
+   "principio_id": "P04",
+   "principio": "Abrazar el pensamiento científico",
+   "dimension_id": "2",
+   "definicion": "Probar ideas y decidir con datos y hechos, no con opiniones.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.55,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "gerentes": {
+     "estimado_documental": 0.57,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "miembros": {
+     "estimado_documental": 0.6,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 8.5
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Solución de problemas",
+     "comportamiento": "Decide con datos del proceso y no con opiniones",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Solución de problemas",
+     "comportamiento": "Usa datos de la hora por hora para analizar pérdidas",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Solución de problemas",
+     "comportamiento": "Registra datos de su proceso para el análisis",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "benchmark_id": "B11",
+   "nombre": "Colaborar",
+   "nombre_shingo": "Colaborar",
+   "principio_id": "P04",
+   "principio": "Abrazar el pensamiento científico",
+   "dimension_id": "2",
+   "definicion": "Pedir y usar las ideas de quienes están más cerca del trabajo.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.46,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 1,
+      "Amarillo": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "gerentes": {
+     "estimado_documental": 0.495,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 1,
+      "Amarillo": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "miembros": {
+     "estimado_documental": 0.45,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 1,
+      "Rojo": 1
+     },
+     "puntos_maximos": 8.5
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Mi Idea Cuenta",
+     "comportamiento": "Visita los tableros de ideas y conversa con los autores",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Mi Idea Cuenta",
+     "comportamiento": "Responde cada idea en 72 h y explica la decisión",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Mi Idea Cuenta",
+     "comportamiento": "Implementa su idea con apoyo de su supervisor",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Solución de problemas",
+     "comportamiento": "Incluye a operadores en los equipos de A3",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Solución de problemas",
+     "comportamiento": "Forma equipos de 5 porqués con el operador que detectó el problema",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Solución de problemas",
+     "comportamiento": "Participa en el análisis de los problemas de su línea",
+     "autoevaluacion": "Rojo",
+     "frecuencia": "Semanal"
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "benchmark_id": "B12",
+   "nombre": "Comprender",
+   "nombre_shingo": "Comprender",
+   "principio_id": "P05",
+   "principio": "Enfocarse en el proceso",
+   "dimension_id": "2",
+   "definicion": "Ir al gemba a observar el proceso real antes de opinar o decidir.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.475,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Amarillo": 1,
+      "Verde": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "gerentes": {
+     "estimado_documental": 0.57,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 8.25
+    },
+    "miembros": {
+     "estimado_documental": 0.6,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 8.5
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Rutina del líder",
+     "comportamiento": "Hace gemba con preguntas guía y sin agenda de inspección",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Rutina del líder",
+     "comportamiento": "Cumple su agenda estándar y pasa 50% del turno en piso",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Rutina del líder",
+     "comportamiento": "Explica al líder lo que ve en su proceso cuando visita la línea",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Gestión diaria",
+     "comportamiento": "Asiste a juntas N2 y N3 en piso, no en sala",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Gestión diaria",
+     "comportamiento": "Dirige la junta de 15 min frente al tablero y actualiza acciones",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Gestión diaria",
+     "comportamiento": "Llena la hora por hora y explica las desviaciones",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "benchmark_id": "B13",
+   "nombre": "Diseño",
+   "nombre_shingo": "Diseñar",
+   "principio_id": "P05",
+   "principio": "Enfocarse en el proceso",
+   "dimension_id": "2",
+   "definicion": "Diseñar los procesos para que el desperdicio no ocurra o se haga visible.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.5,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "gerentes": {
+     "estimado_documental": 0.54,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "miembros": {
+     "estimado_documental": 0.6,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 8.5
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "5S",
+     "comportamiento": "Incluye el estándar 5S en el diseño de cada nueva línea",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Por evento"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "5S",
+     "comportamiento": "Rediseña áreas con su equipo para que lo anormal sea visible",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "5S",
+     "comportamiento": "Mantiene su área según el estándar fotográfico",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "benchmark_id": "B14",
+   "nombre": "Atribución",
+   "nombre_shingo": "Atribución",
+   "principio_id": "P05",
+   "principio": "Enfocarse en el proceso",
+   "dimension_id": "2",
+   "definicion": "Ante un problema, revisar primero el proceso y el estándar, no culpar a la persona.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.52,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "gerentes": {
+     "estimado_documental": 0.37,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Amarillo": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "miembros": {
+     "estimado_documental": 0.37,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Amarillo": 1
+     },
+     "puntos_maximos": 8.5
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Seguridad Cero Daño",
+     "comportamiento": "Analiza los accidentes buscando la falla del sistema, no al culpable",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Seguridad Cero Daño",
+     "comportamiento": "Investiga cada incidente con el equipo en las primeras 24 h",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Por evento"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Seguridad Cero Daño",
+     "comportamiento": "Participa en el análisis de incidentes de su área",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Por evento"
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "benchmark_id": "B15",
+   "nombre": "A Prueba de Errores",
+   "nombre_shingo": "A prueba de errores",
+   "principio_id": "P06",
+   "principio": "Asegurar la calidad en la fuente",
+   "dimension_id": "2",
+   "definicion": "Procesos que evitan el error o lo detectan y detienen al instante.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.41,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Amarillo": 1,
+      "Verde": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "gerentes": {
+     "estimado_documental": 0.555,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 8.25
+    },
+    "miembros": {
+     "estimado_documental": 0.6,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 8.5
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "TPM y mantenimiento autónomo",
+     "comportamiento": "Invierte en dispositivos a prueba de error en equipos críticos",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Semestral"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "TPM y mantenimiento autónomo",
+     "comportamiento": "Implementa poka-yokes derivados de tarjetas de anomalía",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "TPM y mantenimiento autónomo",
+     "comportamiento": "Coloca y atiende tarjetas de anomalía en su equipo",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Inocuidad y calidad",
+     "comportamiento": "Aprueba controles automáticos en PCC (detector de metales, temperatura)",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Anual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Inocuidad y calidad",
+     "comportamiento": "Verifica que los PCC detengan el proceso ante una desviación",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Inocuidad y calidad",
+     "comportamiento": "Detiene la línea si un PCC sale de límite",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "benchmark_id": "B16",
+   "nombre": "Propiedad",
+   "nombre_shingo": "Propiedad",
+   "principio_id": "P06",
+   "principio": "Asegurar la calidad en la fuente",
+   "dimension_id": "2",
+   "definicion": "Cada persona se siente dueña de la calidad de su trabajo.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.52,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 8.25
+    },
+    "gerentes": {
+     "estimado_documental": 0.555,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 8.25
+    },
+    "miembros": {
+     "estimado_documental": 0.6,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 8.5
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "5S",
+     "comportamiento": "Participa en la auditoría cruzada de 5S entre sedes",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "5S",
+     "comportamiento": "Analiza con su equipo las áreas bajo 85%",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "5S",
+     "comportamiento": "Limpia e inspecciona su área al cierre de turno",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Inocuidad y calidad",
+     "comportamiento": "Pone la inocuidad por encima del volumen en las decisiones",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Inocuidad y calidad",
+     "comportamiento": "Libera producto solo con verificación positiva del turno",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Inocuidad y calidad",
+     "comportamiento": "Se siente dueño de la calidad de lo que entrega a la siguiente estación",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "benchmark_id": "B17",
+   "nombre": "Conectar",
+   "nombre_shingo": "Conectar",
+   "principio_id": "P06",
+   "principio": "Asegurar la calidad en la fuente",
+   "dimension_id": "2",
+   "definicion": "Cada persona entiende cómo su trabajo afecta al siguiente proceso.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.445,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 1,
+      "Amarillo": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "gerentes": {
+     "estimado_documental": 0.405,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 1,
+      "Rojo": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "miembros": {
+     "estimado_documental": 0.435,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 1,
+      "Rojo": 1
+     },
+     "puntos_maximos": 8.5
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "5S",
+     "comportamiento": "Explica cómo el orden y la higiene protegen al consumidor",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "5S",
+     "comportamiento": "Muestra el efecto de las 5S en inocuidad y en la siguiente área",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "5S",
+     "comportamiento": "Sabe cómo su área afecta la limpieza de la siguiente",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Inocuidad y calidad",
+     "comportamiento": "Comparte con todas las sedes los reclamos de clientes y su causa",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Inocuidad y calidad",
+     "comportamiento": "Lleva los reclamos del cliente a la junta de línea",
+     "autoevaluacion": "Rojo",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Inocuidad y calidad",
+     "comportamiento": "Conoce qué reclamos genera el producto de su línea",
+     "autoevaluacion": "Rojo",
+     "frecuencia": "Mensual"
+    }
+   ]
+  },
+  {
+   "id": "18",
+   "benchmark_id": "B18",
+   "nombre": "Ininterrumpido",
+   "nombre_shingo": "Ininterrumpido",
+   "principio_id": "P07",
+   "principio": "Flujo y jalón de valor",
+   "dimension_id": "2",
+   "definicion": "El trabajo fluye sin esperas ni paros entre pasos.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.435,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 1,
+      "Amarillo": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "gerentes": {
+     "estimado_documental": 0.495,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 1,
+      "Amarillo": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "miembros": {
+     "estimado_documental": 0.6,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 8.5
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "TPM y mantenimiento autónomo",
+     "comportamiento": "Revisa la pérdida por paros como prioridad de la sede",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "TPM y mantenimiento autónomo",
+     "comportamiento": "Analiza los paros mayores a 10 minutos del turno",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "TPM y mantenimiento autónomo",
+     "comportamiento": "Reporta de inmediato cualquier paro o microparo",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Producción y flujo",
+     "comportamiento": "Prioriza proyectos que eliminan esperas en cámaras y andenes",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Trimestral"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Producción y flujo",
+     "comportamiento": "Balancea las líneas de trozado para evitar acumulación",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Producción y flujo",
+     "comportamiento": "Avisa cuando hay acumulación o espera en su estación",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "benchmark_id": "B19",
+   "nombre": "Demanda",
+   "nombre_shingo": "Demanda",
+   "principio_id": "P07",
+   "principio": "Flujo y jalón de valor",
+   "dimension_id": "2",
+   "definicion": "Producir solo lo que el cliente pide, cuando lo pide.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.4,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Amarillo": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "gerentes": {
+     "estimado_documental": 0.42,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Amarillo": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "miembros": {
+     "estimado_documental": 0.45,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Amarillo": 1
+     },
+     "puntos_maximos": 8.5
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Producción y flujo",
+     "comportamiento": "Exige que el plan diario se haga por pedido y no por capacidad",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Producción y flujo",
+     "comportamiento": "Ajusta el programa de empaque con el pedido real del día",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Producción y flujo",
+     "comportamiento": "Produce según la tarjeta de supermercado de empaque",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Diaria"
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "benchmark_id": "B20",
+   "nombre": "Eliminar",
+   "nombre_shingo": "Eliminar",
+   "principio_id": "P07",
+   "principio": "Flujo y jalón de valor",
+   "dimension_id": "2",
+   "definicion": "Buscar y quitar desperdicios como parte del trabajo diario.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.345,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 1,
+      "Rojo": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "gerentes": {
+     "estimado_documental": 0.48,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 1,
+      "Amarillo": 1
+     },
+     "puntos_maximos": 8.25
+    },
+    "miembros": {
+     "estimado_documental": 0.6,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 8.5
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Mi Idea Cuenta",
+     "comportamiento": "Revisa el ahorro de las ideas en el comité mensual",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Mi Idea Cuenta",
+     "comportamiento": "Prioriza ideas que eliminan desperdicio de producto o agua",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Mi Idea Cuenta",
+     "comportamiento": "Identifica desperdicios en su puesto y los registra",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Producción y flujo",
+     "comportamiento": "Revisa el mapa de flujo de valor de cada sede",
+     "autoevaluacion": "Rojo",
+     "frecuencia": "Anual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Producción y flujo",
+     "comportamiento": "Identifica inventario en proceso y lo reduce",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Producción y flujo",
+     "comportamiento": "Respeta FIFO en cámaras y túneles",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    }
+   ]
+  },
+  {
+   "id": "21",
+   "benchmark_id": "B21",
+   "nombre": "Optimizar",
+   "nombre_shingo": "Optimizar",
+   "principio_id": "P08",
+   "principio": "Pensar sistémicamente",
+   "dimension_id": "3",
+   "definicion": "Mejorar mi área sin perjudicar a otras; pensar en el sistema completo.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.36,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Amarillo": 2
+     },
+     "puntos_maximos": 10.0
+    },
+    "gerentes": {
+     "estimado_documental": 0.365,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Amarillo": 2
+     },
+     "puntos_maximos": 8.75
+    },
+    "miembros": {
+     "estimado_documental": 0.41,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 1,
+      "Amarillo": 1
+     },
+     "puntos_maximos": 6.25
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Rutina del líder",
+     "comportamiento": "Revisa en su gemba cómo los problemas de un área afectan a otras",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Rutina del líder",
+     "comportamiento": "Coordina con el área cliente interna antes de cambiar un estándar",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Rutina del líder",
+     "comportamiento": "Avisa a la siguiente estación cuando cambia algo en su puesto",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Despliegue de la estrategia",
+     "comportamiento": "Alinea los proyectos de cada sede con la matriz X",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Trimestral"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Despliegue de la estrategia",
+     "comportamiento": "Prioriza mejoras que contribuyen a los objetivos del grupo",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Despliegue de la estrategia",
+     "comportamiento": "Propone mejoras alineadas a las prioridades de su área",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Mensual"
+    }
+   ]
+  },
+  {
+   "id": "22",
+   "benchmark_id": "B22",
+   "nombre": "Impacto",
+   "nombre_shingo": "Impacto",
+   "principio_id": "P08",
+   "principio": "Pensar sistémicamente",
+   "dimension_id": "3",
+   "definicion": "Saber cómo mi trabajo y mis cambios afectan a otras áreas.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.51,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 10.0
+    },
+    "gerentes": {
+     "estimado_documental": 0.5,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 8.75
+    },
+    "miembros": {
+     "estimado_documental": 0.31,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Amarillo": 2
+     },
+     "puntos_maximos": 6.25
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Auditorías internas integradas",
+     "comportamiento": "Revisa cómo las NC de una sede pueden ocurrir en las otras",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Auditorías internas integradas",
+     "comportamiento": "Replica en su área las acciones de NC de otras sedes",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Auditorías internas integradas",
+     "comportamiento": "Sabe qué NC tuvo su área y qué cambió",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Semestral"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Desarrollo de proveedores y granjas",
+     "comportamiento": "Analiza cómo la calidad del ave impacta el rendimiento de planta",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Trimestral"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Desarrollo de proveedores y granjas",
+     "comportamiento": "Comparte con granjas el efecto de los decomisos en planta",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Desarrollo de proveedores y granjas",
+     "comportamiento": "Sabe cómo la recepción afecta a eviscerado y trozado",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Diaria"
+    }
+   ]
+  },
+  {
+   "id": "23",
+   "benchmark_id": "B23",
+   "nombre": "Alinear",
+   "nombre_shingo": "Alinear",
+   "principio_id": "P09",
+   "principio": "Crear constancia de propósito",
+   "dimension_id": "3",
+   "definicion": "El propósito guía las decisiones y las metas de todos.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.485,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 10.0
+    },
+    "gerentes": {
+     "estimado_documental": 0.34,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Amarillo": 2
+     },
+     "puntos_maximos": 8.75
+    },
+    "miembros": {
+     "estimado_documental": 0.135,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Rojo": 2
+     },
+     "puntos_maximos": 6.25
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Reconocimiento Sabor a Logro",
+     "comportamiento": "Selecciona el premio anual La Receta con criterios de propósito",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Anual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Reconocimiento Sabor a Logro",
+     "comportamiento": "Explica por qué el comportamiento reconocido aporta al propósito",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Reconocimiento Sabor a Logro",
+     "comportamiento": "Conoce qué ingrediente de La Receta se reconoció en su línea",
+     "autoevaluacion": "Rojo",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Despliegue de la estrategia",
+     "comportamiento": "Revisa la matriz X con el comité de dirección",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Trimestral"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Despliegue de la estrategia",
+     "comportamiento": "Traduce los objetivos estratégicos a metas de su área",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Anual"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Despliegue de la estrategia",
+     "comportamiento": "Sabe qué objetivo estratégico apoya su línea",
+     "autoevaluacion": "Rojo",
+     "frecuencia": "Anual"
+    }
+   ]
+  },
+  {
+   "id": "24",
+   "benchmark_id": "B24",
+   "nombre": "Aclarar",
+   "nombre_shingo": "Aclarar",
+   "principio_id": "P09",
+   "principio": "Crear constancia de propósito",
+   "dimension_id": "3",
+   "definicion": "Todos entienden para qué existe la empresa y qué aporta a la sociedad.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.52,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 10.0
+    },
+    "gerentes": {
+     "estimado_documental": 0.33,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Amarillo": 1
+     },
+     "puntos_maximos": 8.75
+    },
+    "miembros": {
+     "estimado_documental": 0.3,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Amarillo": 1
+     },
+     "puntos_maximos": 6.25
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Despliegue de la estrategia",
+     "comportamiento": "Explica el propósito 'Alimentamos con propósito' en cada visita",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Despliegue de la estrategia",
+     "comportamiento": "Relaciona las metas de su área con el propósito",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Trimestral"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Despliegue de la estrategia",
+     "comportamiento": "Explica para qué existe San Fernando",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Trimestral"
+    }
+   ]
+  },
+  {
+   "id": "25",
+   "benchmark_id": "B25",
+   "nombre": "Comunicar",
+   "nombre_shingo": "Comunicar",
+   "principio_id": "P09",
+   "principio": "Crear constancia de propósito",
+   "dimension_id": "3",
+   "definicion": "El propósito y las metas se comunican y se notan en el día a día.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.52,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 10.0
+    },
+    "gerentes": {
+     "estimado_documental": 0.35,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Amarillo": 1
+     },
+     "puntos_maximos": 8.75
+    },
+    "miembros": {
+     "estimado_documental": 0.17,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Rojo": 1
+     },
+     "puntos_maximos": 6.25
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Comunicación Conectados",
+     "comportamiento": "Encabeza la cascada mensual de resultados y prioridades",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Comunicación Conectados",
+     "comportamiento": "Realiza la cascada con su equipo en todos los turnos",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Comunicación Conectados",
+     "comportamiento": "Comenta en su junta lo que escuchó en la cascada",
+     "autoevaluacion": "Rojo",
+     "frecuencia": "Mensual"
+    }
+   ]
+  },
+  {
+   "id": "26",
+   "benchmark_id": "B26",
+   "nombre": "Relación",
+   "nombre_shingo": "Relacionar",
+   "principio_id": "P10",
+   "principio": "Crear valor para el cliente",
+   "dimension_id": "3",
+   "definicion": "Mantener relación cercana con clientes para anticipar sus necesidades.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.5,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 10.0
+    },
+    "gerentes": {
+     "estimado_documental": 0.415,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Amarillo": 1,
+      "Verde": 1
+     },
+     "puntos_maximos": 8.75
+    },
+    "miembros": {
+     "estimado_documental": 0.3,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Rojo": 1,
+      "Verde": 1
+     },
+     "puntos_maximos": 6.25
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Voz del cliente",
+     "comportamiento": "Visita a clientes clave de cada canal con el equipo comercial",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Trimestral"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Voz del cliente",
+     "comportamiento": "Recibe a clientes en planta y comparte sus requisitos con el equipo",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Trimestral"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Voz del cliente",
+     "comportamiento": "Conoce a los clientes principales de su producto",
+     "autoevaluacion": "Rojo",
+     "frecuencia": "Anual"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Desarrollo de proveedores y granjas",
+     "comportamiento": "Se reúne con proveedores estratégicos para planear el año",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semestral"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Desarrollo de proveedores y granjas",
+     "comportamiento": "Realiza visitas técnicas a granjas y comparte resultados",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Desarrollo de proveedores y granjas",
+     "comportamiento": "Reporta problemas de aves o granos en la recepción",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    }
+   ]
+  },
+  {
+   "id": "27",
+   "benchmark_id": "B27",
+   "nombre": "Valor",
+   "nombre_shingo": "Valor",
+   "principio_id": "P10",
+   "principio": "Crear valor para el cliente",
+   "dimension_id": "3",
+   "definicion": "Saber qué valora realmente el cliente y compartirlo con toda la organización.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.5,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Verde": 1
+     },
+     "puntos_maximos": 10.0
+    },
+    "gerentes": {
+     "estimado_documental": 0.35,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Amarillo": 1
+     },
+     "puntos_maximos": 8.75
+    },
+    "miembros": {
+     "estimado_documental": 0.15,
+     "comportamientos_declarados": 1,
+     "autoevaluacion": {
+      "Rojo": 1
+     },
+     "puntos_maximos": 6.25
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Voz del cliente",
+     "comportamiento": "Revisa el NPS por canal y define acciones",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Trimestral"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Voz del cliente",
+     "comportamiento": "Lleva el NPS y los comentarios del cliente a las juntas de sede",
+     "autoevaluacion": "Amarillo",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Voz del cliente",
+     "comportamiento": "Sabe qué valora el cliente de su producto",
+     "autoevaluacion": "Rojo",
+     "frecuencia": "Trimestral"
+    }
+   ]
+  },
+  {
+   "id": "28",
+   "benchmark_id": "B28",
+   "nombre": "Medida",
+   "nombre_shingo": "Medir",
+   "principio_id": "P10",
+   "principio": "Crear valor para el cliente",
+   "dimension_id": "3",
+   "definicion": "Medir el avance contra los objetivos para saber dónde estamos.",
+   "por_rol": {
+    "ejecutivos": {
+     "estimado_documental": 0.535,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 10.0
+    },
+    "gerentes": {
+     "estimado_documental": 0.53,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 8.75
+    },
+    "miembros": {
+     "estimado_documental": 0.5,
+     "comportamientos_declarados": 2,
+     "autoevaluacion": {
+      "Verde": 2
+     },
+     "puntos_maximos": 6.25
+    }
+   },
+   "declarados_por_la_empresa": [
+    {
+     "rol": "ejecutivos",
+     "sistema": "Gestión diaria",
+     "comportamiento": "Revisa semanalmente los indicadores SQCDP de cada sede",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Gestión diaria",
+     "comportamiento": "Mantiene el tablero actualizado y con metas visibles",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Gestión diaria",
+     "comportamiento": "Conoce si su línea va en verde o en rojo en el turno",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    },
+    {
+     "rol": "ejecutivos",
+     "sistema": "Voz del cliente",
+     "comportamiento": "Revisa el tiempo de respuesta a reclamos en el comité comercial",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Mensual"
+    },
+    {
+     "rol": "gerentes",
+     "sistema": "Voz del cliente",
+     "comportamiento": "Mide la respuesta a reclamos de su sede",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Semanal"
+    },
+    {
+     "rol": "miembros",
+     "sistema": "Voz del cliente",
+     "comportamiento": "Registra las devoluciones que recibe su área",
+     "autoevaluacion": "Verde",
+     "frecuencia": "Diaria"
+    }
+   ]
+  }
+ ],
+ "hallazgos": [
+  {
+   "id": "H01",
+   "dimension_id": "D2",
+   "principio_id": "P03",
+   "sistema": "Mi Idea Cuenta",
+   "tipo": "Fortaleza",
+   "titulo": "Sistema de ideas con participación medible",
+   "descripcion": "Ideas por colaborador de 0.18 a 0.42/mes (2024–2026), 68% implementadas por su autor y respuesta en 2.6 días; es la mejor evidencia de participación del personal.",
+   "prioridad": "Alta"
+  },
+  {
+   "id": "H02",
+   "dimension_id": "D2",
+   "principio_id": "P06",
+   "sistema": "Inocuidad y calidad",
+   "tipo": "Fortaleza",
+   "titulo": "Inocuidad y calidad en la fuente",
+   "descripcion": "PCC que detienen el proceso, liberación positiva y FSSC 22000/BRCGS vigentes; reclamos por 1,000 t bajan de 1.9 a 1.1.",
+   "prioridad": "Alta"
+  },
+  {
+   "id": "H03",
+   "dimension_id": "D1",
+   "principio_id": "P01",
+   "sistema": null,
+   "tipo": "Fortaleza",
+   "titulo": "Compromiso en mejora continua (encuesta Q12)",
+   "descripcion": "11 de 13 preguntas mejoran cada año desde 2022 con censo de 2,104 respuestas (74% de las 3 sedes); 'mis opiniones cuentan' sube de 3.48 a 3.93.",
+   "prioridad": "Media"
+  },
+  {
+   "id": "H04",
+   "dimension_id": "D3",
+   "principio_id": "P08",
+   "sistema": "Desarrollo de proveedores y granjas",
+   "tipo": "Fortaleza",
+   "titulo": "Desarrollo de granjas y proveedores",
+   "descripcion": "Scorecard trimestral de 48 proveedores y programa técnico con granjas integradas que conecta calidad del ave con rendimiento de planta.",
+   "prioridad": "Media"
+  },
+  {
+   "id": "H05",
+   "dimension_id": "D4",
+   "principio_id": null,
+   "sistema": null,
+   "tipo": "Fortaleza",
+   "titulo": "Series de resultados de 3 años con meta",
+   "descripcion": "14 de 23 medidas tienen serie de 3 años o más (2024–2026) con meta y sentido, por encima de lo habitual en un primer diagnóstico.",
+   "prioridad": "Media"
+  },
+  {
+   "id": "H06",
+   "dimension_id": "D2",
+   "principio_id": "P05",
+   "sistema": "TPM y mantenimiento autónomo",
+   "tipo": "Fortaleza",
+   "titulo": "TPM maduro en Valor Agregado",
+   "descripcion": "Tiempo muerto no planeado de ~5% a 2.6% durante 2026 con ruta de 7 pasos y tarjetas de anomalía atendidas por operadores.",
+   "prioridad": "Media"
+  },
+  {
+   "id": "H07",
+   "dimension_id": "D1",
+   "principio_id": "P01",
+   "sistema": "Seguridad Cero Daño",
+   "tipo": "Oportunidad",
+   "titulo": "Seguridad de Beneficio Norte en deterioro",
+   "descripcion": "El TRIR del grupo baja (3.3→2.8), pero Beneficio Norte sube de 3.6 a 4.1 (YTD sep-2026) por cortes en trozado y lesiones ergonómicas; la sede pesa 58% de la plantilla evaluada.",
+   "prioridad": "Crítica"
+  },
+  {
+   "id": "H08",
+   "dimension_id": "D1",
+   "principio_id": "P01",
+   "sistema": "Atracción e incorporación",
+   "tipo": "Oportunidad",
+   "titulo": "Rotación operativa sobre meta",
+   "descripcion": "Rotación mensual de 7.6% a 6.3%, aún sobre la meta de 6%; sin indicador de bajas a 90 días ni análisis de causas por turno.",
+   "prioridad": "Alta"
+  },
+  {
+   "id": "H09",
+   "dimension_id": "D3",
+   "principio_id": "P09",
+   "sistema": "Despliegue de la estrategia",
+   "tipo": "Oportunidad",
+   "titulo": "Estrategia sin despliegue a piso",
+   "descripcion": "La matriz X 2025–2027 existe a nivel dirección, pero sin catchball; solo 38% de operadores identifica una prioridad estratégica y los objetivos de piso no se conectan con ella.",
+   "prioridad": "Crítica"
+  },
+  {
+   "id": "H10",
+   "dimension_id": "D3",
+   "principio_id": "P09",
+   "sistema": "Comunicación Conectados",
+   "tipo": "Oportunidad",
+   "titulo": "Propósito y comunicación débiles en el turno de noche",
+   "descripcion": "La cascada mensual llega al 55% de los turnos en Beneficio Norte y Q08 (propósito) baja de 3.82 a 3.71 en 2026, única caída junto con Q02 (materiales).",
+   "prioridad": "Alta"
+  },
+  {
+   "id": "H11",
+   "dimension_id": "D2",
+   "principio_id": "P04",
+   "sistema": "Solución de problemas",
+   "tipo": "Oportunidad",
+   "titulo": "Solución de problemas sin operadores en Beneficio Norte",
+   "descripcion": "Los A3 y 5 porqués se concentran en ingeniería y calidad; operadores de Beneficio Norte marcados en rojo en 'Colaborar'.",
+   "prioridad": "Alta"
+  },
+  {
+   "id": "H12",
+   "dimension_id": "D2",
+   "principio_id": "P07",
+   "sistema": "Producción y flujo",
+   "tipo": "Oportunidad",
+   "titulo": "Flujo y jalón incipientes",
+   "descripcion": "Plan diario por capacidad salvo empaque de Beneficio Norte; VSM solo en Valor Agregado (2024); sin lead time pedido-entrega aunque el producto es perecedero.",
+   "prioridad": "Alta"
+  },
+  {
+   "id": "H13",
+   "dimension_id": "D3",
+   "principio_id": "P10",
+   "sistema": "Voz del cliente",
+   "tipo": "Oportunidad",
+   "titulo": "La voz del cliente no llega a la línea",
+   "descripcion": "NPS sube de 36 a 48, pero supervisores y operadores no conocen el NPS ni los reclamos de su producto (rojo en Conectar, Valor y Relacionar).",
+   "prioridad": "Media"
+  },
+  {
+   "id": "H14",
+   "dimension_id": "D3",
+   "principio_id": "P08",
+   "sistema": "Balanced Scorecard",
+   "tipo": "Inconsistencia",
+   "titulo": "Metas distintas entre BSC y tableros de sede",
+   "descripcion": "OTIF 96% en BSC vs 95% en tablero de sede; merma no planeada 2.0% vs 2.2%; 30% de los KPI sin ficha técnica.",
+   "prioridad": "Alta"
+  },
+  {
+   "id": "H15",
+   "dimension_id": "D1",
+   "principio_id": "P02",
+   "sistema": "Rutina del líder",
+   "tipo": "Inconsistencia",
+   "titulo": "Rutina estándar solo para supervisores",
+   "descripcion": "La agenda estándar se mide en N1 (78% de cumplimiento), pero gerentes y directores no tienen rutina documentada, aunque la tabla de comportamientos los marca en verde.",
+   "prioridad": "Media"
+  },
+  {
+   "id": "H16",
+   "dimension_id": "D4",
+   "principio_id": null,
+   "sistema": null,
+   "tipo": "Brecha de información",
+   "titulo": "Medidas fuertemente recomendadas faltantes",
+   "descripcion": "Faltan flujo de caja, lead time pedido-entrega y FPY/costo de calidad; merma solo desde 2025 y retención de clientes sin serie.",
+   "prioridad": "Alta"
+  },
+  {
+   "id": "H17",
+   "dimension_id": "D1",
+   "principio_id": "P01",
+   "sistema": "Sostenibilidad",
+   "tipo": "Brecha de información",
+   "titulo": "Sostenibilidad medida en una sola sede",
+   "descripcion": "Agua y energía por tonelada solo en Beneficio Norte; sin residuos, huella de carbono ni metas para Alimento Balanceado y Valor Agregado.",
+   "prioridad": "Media"
+  },
+  {
+   "id": "H18",
+   "dimension_id": "D1-D3",
+   "principio_id": null,
+   "sistema": null,
+   "tipo": "Brecha de información",
+   "titulo": "Duración de comportamientos no evidenciada",
+   "descripcion": "Las tablas declaran frecuencia, pero no la duración; solo Mi Idea Cuenta, Gestión diaria y Rutina del líder tienen KBI con historia.",
+   "prioridad": "Alta"
+  },
+  {
+   "id": "H19",
+   "dimension_id": "D4",
+   "principio_id": null,
+   "sistema": "Voz del cliente",
+   "tipo": "Oportunidad",
+   "titulo": "EBITDA volátil y no explicado por sistemas",
+   "descripcion": "Margen EBITDA entre 8.5% y 11.7%, bajo meta en 24 de 34 meses, con caídas en mayo-junio 2024, septiembre 2025 y abril 2026 atribuidas al maíz; los ahorros de mejora no se cuantifican.",
+   "prioridad": "Media"
+  },
+  {
+   "id": "H20",
+   "dimension_id": "D2",
+   "principio_id": "P05",
+   "sistema": "Gestión diaria",
+   "tipo": "Oportunidad",
+   "titulo": "Gestión diaria débil en el turno de noche",
+   "descripcion": "En el turno de noche de Beneficio Norte solo se realiza 61% de las juntas de 15 minutos y el reconocimiento es menor (64% de cumplimiento).",
+   "prioridad": "Alta"
+  }
+ ],
+ "gaps": [
+  {
+   "id": "G01",
+   "gap": "Seguridad de Beneficio Norte en deterioro (TRIR 4.1)",
+   "dimension_id": "D1",
+   "severidad": 5,
+   "accion": "Analizar lesiones 2025–2026 por estación y turno; mostrar el plan de ergonomía y cuchillos con dueños.",
+   "evidencia": "Registro de lesiones por estación; IPERC de trozado; observaciones de seguridad"
+  },
+  {
+   "id": "G02",
+   "gap": "Estrategia sin despliegue (catchball) a supervisores y piso",
+   "dimension_id": "D3",
+   "severidad": 5,
+   "accion": "Desplegar la matriz X a objetivos por sede y línea; definir 3 prioridades visibles en cada tablero.",
+   "evidencia": "Matriz X por sede; tableros con prioridades estratégicas"
+  },
+  {
+   "id": "G03",
+   "gap": "Turno de noche con juntas, reconocimiento y cascada incompletos",
+   "dimension_id": "D1-D3",
+   "severidad": 4,
+   "accion": "Medir por turno el cumplimiento de juntas, reconocimiento y cascada; asignar un gerente patrocinador del turno de noche.",
+   "evidencia": "Registros de juntas y reconocimientos por turno"
+  },
+  {
+   "id": "G04",
+   "gap": "Flujo y jalón sin lead time ni plan por pedido",
+   "dimension_id": "D2",
+   "severidad": 4,
+   "accion": "Medir el lead time pedido-entrega por canal y extender el supermercado de empaque a Valor Agregado.",
+   "evidencia": "VSM actualizado; lead time por canal"
+  },
+  {
+   "id": "G05",
+   "gap": "Operadores fuera de la solución de problemas en Beneficio Norte",
+   "dimension_id": "D2",
+   "severidad": 4,
+   "accion": "Formar equipos de 5 porqués con operadores en trozado y eviscerado; seleccionar 3 casos cerrados con operadores.",
+   "evidencia": "A3/5 porqués con participación de operadores"
+  },
+  {
+   "id": "G06",
+   "gap": "Medidas fuertemente recomendadas faltantes (flujo de caja, lead time, FPY, costo de calidad)",
+   "dimension_id": "D4",
+   "severidad": 4,
+   "accion": "Construir las series 2024–2026 o explicar su ausencia con plan de medición.",
+   "evidencia": "Series mensuales con meta"
+  },
+  {
+   "id": "G07",
+   "gap": "Rotación operativa sobre meta",
+   "dimension_id": "D1",
+   "severidad": 3,
+   "accion": "Medir bajas a 90 días y causas por turno; ligar el sistema de incorporación a la retención.",
+   "evidencia": "Encuesta de salida; bajas por antigüedad"
+  },
+  {
+   "id": "G08",
+   "gap": "Metas inconsistentes entre BSC y tableros",
+   "dimension_id": "D3",
+   "severidad": 3,
+   "accion": "Homologar metas y completar fichas técnicas del 30% de KPI faltante.",
+   "evidencia": "Fichas técnicas de KPI"
+  },
+  {
+   "id": "G09",
+   "gap": "Voz del cliente desconectada de las líneas",
+   "dimension_id": "D3",
+   "severidad": 3,
+   "accion": "Llevar NPS y reclamos por producto a las juntas de línea semanales.",
+   "evidencia": "Tablero de línea con reclamos y NPS"
+  },
+  {
+   "id": "G10",
+   "gap": "Sostenibilidad medida en una sola sede",
+   "dimension_id": "D1",
+   "severidad": 2,
+   "accion": "Reunir agua, energía y residuos 2024–2026 de las 3 sedes con meta.",
+   "evidencia": "Reportes ambientales por sede"
+  }
+ ],
+ "guia": [
+  {
+   "id": "Q01",
+   "dimension_id": "D1",
+   "principio_id": "P01",
+   "rol": "miembros",
+   "lugar": "Beneficio Norte – trozado",
+   "pregunta": "¿Qué haces si tu cuchillo pierde filo o la línea va demasiado rápido? ¿Has detenido la línea por seguridad?",
+   "observar": "Uso de cuchillo y malla; autoridad para detener; reacción del supervisor",
+   "lente": "Rol",
+   "valida": "H07"
+  },
+  {
+   "id": "Q02",
+   "dimension_id": "D1",
+   "principio_id": "P01",
+   "rol": "gerentes",
+   "lugar": "Beneficio Norte – oficina de producción",
+   "pregunta": "¿Por qué sube el TRIR de esta sede si el grupo baja? Muéstrame el análisis por estación.",
+   "observar": "Análisis de lesiones por estación y turno; plan ergonómico",
+   "lente": "Intensidad",
+   "valida": "H07"
+  },
+  {
+   "id": "Q03",
+   "dimension_id": "D1",
+   "principio_id": "P01",
+   "rol": "ejecutivos",
+   "lugar": "Entrevista directiva",
+   "pregunta": "¿Qué decisiones de inversión o de ritmo de línea tomaron por la seguridad de Beneficio Norte en 2026?",
+   "observar": "Decisiones documentadas; recursos asignados",
+   "lente": "Intensidad",
+   "valida": "H07"
+  },
+  {
+   "id": "Q04",
+   "dimension_id": "D1",
+   "principio_id": "P01",
+   "rol": "miembros",
+   "lugar": "Alimento Balanceado – molienda",
+   "pregunta": "¿Cuál fue el último casi-accidente que reportaste y qué pasó después?",
+   "observar": "Registro de near-miss; retroalimentación al reportante",
+   "lente": "Frecuencia",
+   "valida": "-"
+  },
+  {
+   "id": "Q05",
+   "dimension_id": "D1",
+   "principio_id": "P01",
+   "rol": "miembros",
+   "lugar": "Valor Agregado – línea de embutidos",
+   "pregunta": "¿Cuántas estaciones sabes operar y quién te enseñó la última?",
+   "observar": "Matriz de polivalencia en la línea; TWI",
+   "lente": "Alcance",
+   "valida": "-"
+  },
+  {
+   "id": "Q06",
+   "dimension_id": "D1",
+   "principio_id": "P01",
+   "rol": "gerentes",
+   "lugar": "Beneficio Norte – RR. HH.",
+   "pregunta": "¿Cómo sostienen la polivalencia con 6–7% de rotación mensual?",
+   "observar": "Matriz de habilidades actualizada; plan de respaldo",
+   "lente": "Duración",
+   "valida": "H08"
+  },
+  {
+   "id": "Q07",
+   "dimension_id": "D1",
+   "principio_id": "P01",
+   "rol": "miembros",
+   "lugar": "Turno de noche – Beneficio Norte",
+   "pregunta": "¿Cuándo fue la última vez que alguien reconoció tu trabajo y por qué?",
+   "observar": "Tarjetas Sabor a Logro del turno de noche",
+   "lente": "Alcance",
+   "valida": "H20"
+  },
+  {
+   "id": "Q08",
+   "dimension_id": "D1",
+   "principio_id": "P01",
+   "rol": "gerentes",
+   "lugar": "Tablero de logros",
+   "pregunta": "Muéstrame tus reconocimientos del último mes y qué ingrediente de La Receta reforzaron.",
+   "observar": "Registro por líder; vínculo con La Receta",
+   "lente": "Frecuencia",
+   "valida": "-"
+  },
+  {
+   "id": "Q09",
+   "dimension_id": "D1",
+   "principio_id": "P02",
+   "rol": "ejecutivos",
+   "lugar": "Gemba con director",
+   "pregunta": "Acompáñanos en tu gemba de hoy: ¿qué preguntas haces y qué aprendiste la última vez?",
+   "observar": "Preguntas abiertas; agenda estándar (si existe)",
+   "lente": "Rol",
+   "valida": "H15"
+  },
+  {
+   "id": "Q10",
+   "dimension_id": "D1",
+   "principio_id": "P02",
+   "rol": "gerentes",
+   "lugar": "Oficina / gemba",
+   "pregunta": "¿Cuál es tu agenda estándar y cuánto la cumpliste la semana pasada?",
+   "observar": "Agenda estándar documentada; evidencia de cumplimiento",
+   "lente": "Frecuencia",
+   "valida": "H15"
+  },
+  {
+   "id": "Q11",
+   "dimension_id": "D1",
+   "principio_id": "P02",
+   "rol": "miembros",
+   "lugar": "Junta N1",
+   "pregunta": "¿Qué pasa cuando le pides ayuda a tu supervisor? Dame un ejemplo reciente.",
+   "observar": "Respuesta y tiempo de atención",
+   "lente": "Intensidad",
+   "valida": "-"
+  },
+  {
+   "id": "Q12",
+   "dimension_id": "D1",
+   "principio_id": "P01",
+   "rol": "gerentes",
+   "lugar": "RR. HH. corporativo",
+   "pregunta": "¿Cuántas personas se van antes de 90 días y por qué?",
+   "observar": "Bajas por antigüedad y causa",
+   "lente": "Duración",
+   "valida": "H08"
+  },
+  {
+   "id": "Q13",
+   "dimension_id": "D1",
+   "principio_id": "P01",
+   "rol": "ejecutivos",
+   "lugar": "Entrevista directiva",
+   "pregunta": "¿Cómo miden agua, energía y residuos en Alimento Balanceado y Valor Agregado?",
+   "observar": "Indicadores ambientales por sede con meta",
+   "lente": "Alcance",
+   "valida": "H17"
+  },
+  {
+   "id": "Q14",
+   "dimension_id": "D2",
+   "principio_id": "P03",
+   "rol": "miembros",
+   "lugar": "Tablero de ideas – cualquier sede",
+   "pregunta": "Cuéntame tu última idea: ¿quién la respondió, en cuánto tiempo y quién la implementó?",
+   "observar": "Tarjeta de idea; tiempo de respuesta; implementación por autor",
+   "lente": "Frecuencia",
+   "valida": "H01"
+  },
+  {
+   "id": "Q15",
+   "dimension_id": "D2",
+   "principio_id": "P03",
+   "rol": "gerentes",
+   "lugar": "Revisión mensual de ideas",
+   "pregunta": "¿Cuánto ahorraron las ideas este año y cómo se conectan con la estrategia?",
+   "observar": "Cuantificación de ahorros; vínculo con matriz X",
+   "lente": "Alcance",
+   "valida": "H01"
+  },
+  {
+   "id": "Q16",
+   "dimension_id": "D2",
+   "principio_id": "P04",
+   "rol": "miembros",
+   "lugar": "Beneficio Norte – eviscerado",
+   "pregunta": "¿Participaste en el análisis de algún problema de tu línea? ¿Qué método usaron?",
+   "observar": "5 porqués con operadores; A3",
+   "lente": "Rol",
+   "valida": "H11"
+  },
+  {
+   "id": "Q17",
+   "dimension_id": "D2",
+   "principio_id": "P04",
+   "rol": "gerentes",
+   "lugar": "Sala de A3",
+   "pregunta": "Muéstrame un A3 cerrado: ¿quién participó y cómo verificaron que no regresó?",
+   "observar": "Participación de operadores; verificación a 90 días",
+   "lente": "Duración",
+   "valida": "H11"
+  },
+  {
+   "id": "Q18",
+   "dimension_id": "D2",
+   "principio_id": "P04",
+   "rol": "ejecutivos",
+   "lugar": "Revisión semanal de A3",
+   "pregunta": "¿Qué decisión tomaste la semana pasada con base en un A3?",
+   "observar": "Actas; decisiones con datos",
+   "lente": "Intensidad",
+   "valida": "-"
+  },
+  {
+   "id": "Q19",
+   "dimension_id": "D2",
+   "principio_id": "P05",
+   "rol": "miembros",
+   "lugar": "Junta de 15 min – turno de noche",
+   "pregunta": "¿Qué indicadores ves en tu tablero y qué haces cuando están en rojo?",
+   "observar": "Junta realizada; tablero actualizado; acciones",
+   "lente": "Alcance",
+   "valida": "H20"
+  },
+  {
+   "id": "Q20",
+   "dimension_id": "D2",
+   "principio_id": "P05",
+   "rol": "gerentes",
+   "lugar": "Junta N2",
+   "pregunta": "¿Qué decisiones puede tomar la junta N1 sin escalar?",
+   "observar": "Límites de decisión definidos",
+   "lente": "Rol",
+   "valida": "-"
+  },
+  {
+   "id": "Q21",
+   "dimension_id": "D2",
+   "principio_id": "P05",
+   "rol": "miembros",
+   "lugar": "Valor Agregado – cocción",
+   "pregunta": "Explícame el estándar 5S de tu área y cómo se relaciona con la inocuidad.",
+   "observar": "Estándar fotográfico; conexión con higiene",
+   "lente": "Intensidad",
+   "valida": "-"
+  },
+  {
+   "id": "Q22",
+   "dimension_id": "D2",
+   "principio_id": "P05",
+   "rol": "miembros",
+   "lugar": "Valor Agregado – envasado",
+   "pregunta": "¿Qué tarjetas de anomalía colocaste este mes y qué pasó con ellas?",
+   "observar": "Tarjetas abiertas/cerradas; lección de un punto",
+   "lente": "Frecuencia",
+   "valida": "H06"
+  },
+  {
+   "id": "Q23",
+   "dimension_id": "D2",
+   "principio_id": "P05",
+   "rol": "gerentes",
+   "lugar": "Beneficio Norte – mantenimiento",
+   "pregunta": "¿Qué falta para pasar del paso 1 de mantenimiento autónomo en esta sede?",
+   "observar": "Plan TPM por línea; avance",
+   "lente": "Duración",
+   "valida": "-"
+  },
+  {
+   "id": "Q24",
+   "dimension_id": "D2",
+   "principio_id": "P06",
+   "rol": "miembros",
+   "lugar": "PCC detector de metales",
+   "pregunta": "¿Qué haces si el detector de metales rechaza un producto?",
+   "observar": "Reacción; registro; retención de lote",
+   "lente": "Rol",
+   "valida": "H02"
+  },
+  {
+   "id": "Q25",
+   "dimension_id": "D2",
+   "principio_id": "P06",
+   "rol": "gerentes",
+   "lugar": "Calidad – sede",
+   "pregunta": "¿Qué reclamos generó tu producto el último mes y cómo lo supo la línea?",
+   "observar": "Reclamos por producto en la junta de línea",
+   "lente": "Alcance",
+   "valida": "H13"
+  },
+  {
+   "id": "Q26",
+   "dimension_id": "D2",
+   "principio_id": "P06",
+   "rol": "miembros",
+   "lugar": "Línea de empaque",
+   "pregunta": "¿Cómo sabes que lo que entregas a la siguiente estación está bien?",
+   "observar": "Criterios visuales; autoinspección",
+   "lente": "Frecuencia",
+   "valida": "-"
+  },
+  {
+   "id": "Q27",
+   "dimension_id": "D2",
+   "principio_id": "P07",
+   "rol": "gerentes",
+   "lugar": "Planeación",
+   "pregunta": "¿El plan de hoy se hizo por pedido o por capacidad? ¿Cuánto tarda un pedido desde que entra hasta que sale?",
+   "observar": "Plan diario; lead time",
+   "lente": "Alcance",
+   "valida": "H12"
+  },
+  {
+   "id": "Q28",
+   "dimension_id": "D2",
+   "principio_id": "P07",
+   "rol": "miembros",
+   "lugar": "Empaque – supermercado",
+   "pregunta": "¿Cómo sabes qué empacar y cuándo?",
+   "observar": "Tarjeta de supermercado; FIFO",
+   "lente": "Frecuencia",
+   "valida": "H12"
+  },
+  {
+   "id": "Q29",
+   "dimension_id": "D2",
+   "principio_id": "P07",
+   "rol": "ejecutivos",
+   "lugar": "Recorrido de flujo",
+   "pregunta": "¿Dónde espera más el producto entre la recepción del ave y el despacho?",
+   "observar": "VSM; inventario en cámaras",
+   "lente": "Intensidad",
+   "valida": "H12"
+  },
+  {
+   "id": "Q30",
+   "dimension_id": "D2",
+   "principio_id": "P04",
+   "rol": "gerentes",
+   "lugar": "Valor Agregado – MES",
+   "pregunta": "¿Qué decisiones toman hoy con los datos del MES piloto?",
+   "observar": "Uso de datos en tiempo real",
+   "lente": "Alcance",
+   "valida": "-"
+  },
+  {
+   "id": "Q31",
+   "dimension_id": "D2",
+   "principio_id": "P03",
+   "rol": "gerentes",
+   "lugar": "Innovación",
+   "pregunta": "¿Cuánto venden los productos lanzados en los últimos dos años?",
+   "observar": "Ventas de productos nuevos; stage-gate",
+   "lente": "Alcance",
+   "valida": "-"
+  },
+  {
+   "id": "Q32",
+   "dimension_id": "D3",
+   "principio_id": "P09",
+   "rol": "miembros",
+   "lugar": "Gemba – cualquier sede",
+   "pregunta": "¿Cuál es el propósito de San Fernando y cuál es la prioridad de tu línea este año?",
+   "observar": "Respuesta espontánea; prioridad visible en tablero",
+   "lente": "Alcance",
+   "valida": "H09"
+  },
+  {
+   "id": "Q33",
+   "dimension_id": "D3",
+   "principio_id": "P09",
+   "rol": "gerentes",
+   "lugar": "Oficina",
+   "pregunta": "Muéstrame cómo los objetivos de tu área se conectan con la matriz X.",
+   "observar": "Despliegue; catchball",
+   "lente": "Rol",
+   "valida": "H09"
+  },
+  {
+   "id": "Q34",
+   "dimension_id": "D3",
+   "principio_id": "P09",
+   "rol": "miembros",
+   "lugar": "Turno de noche",
+   "pregunta": "¿Qué se dijo en la última cascada mensual?",
+   "observar": "Cascada realizada en el turno",
+   "lente": "Alcance",
+   "valida": "H10"
+  },
+  {
+   "id": "Q35",
+   "dimension_id": "D3",
+   "principio_id": "P09",
+   "rol": "ejecutivos",
+   "lugar": "Entrevista directiva",
+   "pregunta": "¿Por qué creen que bajó la percepción de propósito (Q08) en 2026?",
+   "observar": "Análisis y plan de respuesta",
+   "lente": "Intensidad",
+   "valida": "H10"
+  },
+  {
+   "id": "Q36",
+   "dimension_id": "D3",
+   "principio_id": "P08",
+   "rol": "gerentes",
+   "lugar": "Sala de indicadores",
+   "pregunta": "¿Por qué la meta de OTIF es 96% en el BSC y 95% en tu tablero?",
+   "observar": "Ficha técnica; meta oficial",
+   "lente": "Alcance",
+   "valida": "H14"
+  },
+  {
+   "id": "Q37",
+   "dimension_id": "D3",
+   "principio_id": "P08",
+   "rol": "gerentes",
+   "lugar": "Calidad corporativa",
+   "pregunta": "¿Qué NC de otra sede replicaron en la suya este año?",
+   "observar": "Lecciones compartidas entre sedes",
+   "lente": "Alcance",
+   "valida": "-"
+  },
+  {
+   "id": "Q38",
+   "dimension_id": "D3",
+   "principio_id": "P08",
+   "rol": "gerentes",
+   "lugar": "Recepción de aves",
+   "pregunta": "¿Cómo se comparte con la granja el decomiso o el rendimiento de su lote?",
+   "observar": "Retroalimentación a granjas; scorecard",
+   "lente": "Rol",
+   "valida": "H04"
+  },
+  {
+   "id": "Q39",
+   "dimension_id": "D3",
+   "principio_id": "P10",
+   "rol": "miembros",
+   "lugar": "Línea de Valor Agregado",
+   "pregunta": "¿Quién compra el producto que haces y qué valora?",
+   "observar": "Conocimiento del cliente en piso",
+   "lente": "Rol",
+   "valida": "H13"
+  },
+  {
+   "id": "Q40",
+   "dimension_id": "D3",
+   "principio_id": "P10",
+   "rol": "gerentes",
+   "lugar": "Comercial-operaciones",
+   "pregunta": "¿Qué cambió en planta por el último resultado de NPS?",
+   "observar": "Acciones derivadas del NPS",
+   "lente": "Intensidad",
+   "valida": "H13"
+  },
+  {
+   "id": "Q41",
+   "dimension_id": "D3",
+   "principio_id": "P08",
+   "rol": "ejecutivos",
+   "lugar": "Entrevista directiva",
+   "pregunta": "¿Cómo deciden entre volumen, seguridad e inocuidad cuando hay presión de demanda?",
+   "observar": "Criterios de decisión; ejemplos",
+   "lente": "Intensidad",
+   "valida": "H07"
+  },
+  {
+   "id": "Q42",
+   "dimension_id": "D4",
+   "principio_id": "-",
+   "rol": "gerentes",
+   "lugar": "Sala de indicadores",
+   "pregunta": "Muestren flujo de caja, lead time y costo de calidad, o el plan para medirlos.",
+   "observar": "Series o plan de medición",
+   "lente": "Duración",
+   "valida": "H16"
+  },
+  {
+   "id": "Q43",
+   "dimension_id": "D4",
+   "principio_id": "-",
+   "rol": "ejecutivos",
+   "lugar": "Sala de indicadores",
+   "pregunta": "¿Qué sistema y qué comportamientos explican la mejora de reclamos y de productividad?",
+   "observar": "Cadena sistema → KBI → KPI",
+   "lente": "Intensidad",
+   "valida": "H05"
+  },
+  {
+   "id": "Q44",
+   "dimension_id": "D4",
+   "principio_id": "-",
+   "rol": "gerentes",
+   "lugar": "Sala de indicadores",
+   "pregunta": "¿Qué explica las caídas de EBITDA de 2024, 2025 y 2026 y qué sistema las atiende?",
+   "observar": "Puente de EBITDA; ahorros de mejora",
+   "lente": "Alcance",
+   "valida": "H19"
+  }
+ ],
+ "agenda": [
+  [
+   "Día 1 (Beneficio Norte)",
+   "05:30–07:00",
+   "Observación de arranque del turno de día, diálogo de 5 minutos y junta N1",
+   "Miembro",
+   "D1/D2"
+  ],
+  [
+   "Día 1 (Beneficio Norte)",
+   "08:00–09:00",
+   "Apertura con dirección: propósito, La Receta y matriz X",
+   "Líder",
+   "D3"
+  ],
+  [
+   "Día 1 (Beneficio Norte)",
+   "09:00–13:00",
+   "Gemba en recepción, eviscerado, trozado y empaque; seguridad y solución de problemas",
+   "Miembro / Gerente",
+   "D1/D2"
+  ],
+  [
+   "Día 1 (Beneficio Norte)",
+   "21:30–23:30",
+   "Observación del turno de noche: junta, reconocimiento y cascada",
+   "Miembro",
+   "D1/D3"
+  ],
+  [
+   "Día 2 (Valor Agregado)",
+   "07:00–12:00",
+   "TPM, 5S, inocuidad (PCC) y Mi Idea Cuenta en líneas de embutidos y cocción",
+   "Gerente / Miembro",
+   "D2"
+  ],
+  [
+   "Día 2 (Valor Agregado)",
+   "13:00–16:00",
+   "Innovación, digitalización (MES), voz del cliente y producción por pedido",
+   "Gerente",
+   "D2/D3"
+  ],
+  [
+   "Día 3 (Alimento Balanceado)",
+   "07:00–10:00",
+   "Gemba en molienda y peletizado; desarrollo de proveedores y granjas",
+   "Miembro / Gerente",
+   "D2/D3"
+  ],
+  [
+   "Día 3 (Alimento Balanceado)",
+   "10:30–13:00",
+   "Resultados: series y relación sistema → comportamiento → resultado",
+   "Líder / Gerente",
+   "Resultados"
+  ],
+  [
+   "Día 3 (Alimento Balanceado)",
+   "14:00–16:00",
+   "Caucus de evaluadores y cierre con dirección",
+   "Líder",
+   "Todas"
+  ]
+ ],
+ "sedes": [
+  {
+   "id": "UDN1",
+   "sede": "Planta de Beneficio Avícola Norte",
+   "procesos": "Recepción de aves vivas, beneficio, eviscerado, enfriamiento, trozado y empaque",
+   "colaboradores": 1640,
+   "turnos": 3
+  },
+  {
+   "id": "UDN2",
+   "sede": "Planta de Alimento Balanceado",
+   "procesos": "Recepción de granos, molienda, mezclado, peletizado y despacho a granjas",
+   "colaboradores": 410,
+   "turnos": 3
+  },
+  {
+   "id": "UDN3",
+   "sede": "Planta de Valor Agregado",
+   "procesos": "Embutidos, marinados y productos listos para cocinar; cocción, envasado y congelado",
+   "colaboradores": 780,
+   "turnos": 2
+  }
+ ],
+ "medidas_faltantes": [
+  "Productividad del efectivo (flujo de caja)",
+  "Tiempo total pedido-entrega (lead time)",
+  "Costo total de calidad"
+ ],
+ "resultados": [
+  {
+   "categoria": "Seguridad, ambiente y moral",
+   "estabilidad": 0.5,
+   "tendencia_nivel": 0.5,
+   "alineacion": 0.45,
+   "mejora": 0.45,
+   "promedio": 0.475,
+   "puntos": 19.0,
+   "comentario": "Ideas por colaborador 0.18→0.42/mes y near-miss en alza; Q12 mejora 11 de 13 preguntas; TRIR del grupo baja 3.3→2.8 (promedio anual) pero Beneficio Norte sube a 4.1; rotación 7.6%→6.3% (promedio anual) aún sobre meta en 31 de 34 meses; agua solo en una sede."
+  },
+  {
+   "categoria": "Finanzas, costo y productividad",
+   "estabilidad": 0.5,
+   "tendencia_nivel": 0.55,
+   "alineacion": 0.5,
+   "mejora": 0.45,
+   "promedio": 0.5,
+   "puntos": 20.0,
+   "comentario": "Ventas 948→1,065 MUSD (estimado 2026); productividad 68→79 kg/HH; tiempo muerto de Valor Agregado ~5%→2.6%; EBITDA volátil por precio del maíz (8.5%–11.7%, bajo meta en 24 de 34 meses); sin flujo de caja."
+  },
+  {
+   "categoria": "Entrega",
+   "estabilidad": 0.5,
+   "tendencia_nivel": 0.5,
+   "alineacion": 0.4,
+   "mejora": 0.4,
+   "promedio": 0.45,
+   "puntos": 18.0,
+   "comentario": "OTIF 3 años (promedio 91.6% en 2024 → 94.0% en 2026) bajo meta 96%; meta distinta en BSC (96%) y tablero de sede (95%); sin lead time pedido-entrega; fill rate sin serie por sede."
+  },
+  {
+   "categoria": "Calidad",
+   "estabilidad": 0.6,
+   "tendencia_nivel": 0.6,
+   "alineacion": 0.55,
+   "mejora": 0.5,
+   "promedio": 0.562,
+   "puntos": 22.5,
+   "comentario": "Reclamos por 1,000 t de 1.9 a 1.1 (meta 1.2); FSSC 22000 y BRCGS vigentes; merma no planeada solo desde 2025 y con metas distintas; sin costo de calidad ni FPY."
+  },
+  {
+   "categoria": "Satisfacción del cliente",
+   "estabilidad": 0.55,
+   "tendencia_nivel": 0.6,
+   "alineacion": 0.5,
+   "mejora": 0.45,
+   "promedio": 0.525,
+   "puntos": 21.0,
+   "comentario": "NPS 36→48 (meta 45) y participación de mercado 31%→32.6%; retención de clientes clave sin serie; la voz del cliente no llega a las líneas."
+  }
+ ],
+ "sistemas": [
+  {
+   "nombre": "Seguridad Cero Daño",
+   "categoria": "Seguridad y salud",
+   "dimension": "D1",
+   "objetivo": "Cero lesiones y cero daños a la salud en todas las sedes.",
+   "estandares": "12 estándares críticos (LOTO, cuchillos, montacargas, amoníaco), IPERC, ATS",
+   "informes": "TRIR, LTIR, near-miss, observaciones de seguridad",
+   "retroalimentacion": "Diálogo de 5 minutos por turno, comité mensual por sede",
+   "cadencia": "Diaria / mensual",
+   "kpi": "TRIR, LTIR, near-miss reportados",
+   "kbi_declarados": true,
+   "mejora_documentada": true,
+   "tiene_tabla_comportamientos": true,
+   "gap": "TRIR de Beneficio Norte sube en 2026 (cortes en trozado y lesiones ergonómicas) aunque el grupo mejora; las observaciones de seguridad se concentran en supervisores."
+  },
+  {
+   "nombre": "Escuela San Fernando",
+   "categoria": "Desarrollo de personas",
+   "dimension": "D1",
+   "objetivo": "Personas competentes y polivalentes en cada estación, y líderes formados en La Receta.",
+   "estandares": "Matriz de habilidades por línea, TWI-JI, escuela de supervisores, plan de carrera",
+   "informes": "% polivalencia, horas de formación, efectividad 30-60-90",
+   "retroalimentacion": "Revisión mensual de matriz por jefe de área",
+   "cadencia": "Mensual / trimestral",
+   "kpi": "% polivalencia; horas/persona",
+   "kbi_declarados": true,
+   "mejora_documentada": true,
+   "tiene_tabla_comportamientos": true,
+   "gap": "Efectividad de la formación medida solo en Valor Agregado; en Beneficio Norte la rotación impide sostener la polivalencia."
+  },
+  {
+   "nombre": "Reconocimiento Sabor a Logro",
+   "categoria": "Reconocimiento",
+   "dimension": "D1",
+   "objetivo": "Reconocer de forma oportuna los comportamientos de La Receta.",
+   "estandares": "Tarjetas de reconocimiento, tablero de logros por línea, premio anual La Receta",
+   "informes": "Reconocimientos por líder por semana; % colaboradores reconocidos",
+   "retroalimentacion": "Revisión mensual en comité de gente",
+   "cadencia": "Semanal / anual",
+   "kpi": "% colaboradores reconocidos al trimestre",
+   "kbi_declarados": true,
+   "mejora_documentada": true,
+   "tiene_tabla_comportamientos": true,
+   "gap": "Q04 (reconocimiento) es la pregunta más baja (3.42) aunque mejora; reconocimiento concentrado en el turno de día."
+  },
+  {
+   "nombre": "Rutina del líder",
+   "categoria": "Trabajo estandarizado del líder",
+   "dimension": "D1",
+   "objetivo": "Que cada líder dedique tiempo estándar al gemba, a su equipo y a la mejora.",
+   "estandares": "Agenda estándar N1–N3, gemba walk con preguntas guía, tarjeta de verificación",
+   "informes": "Cumplimiento de agenda estándar, gemba walks por semana",
+   "retroalimentacion": "Revisión semanal del jefe inmediato",
+   "cadencia": "Diaria / semanal",
+   "kpi": "% cumplimiento agenda estándar",
+   "kbi_declarados": true,
+   "mejora_documentada": false,
+   "tiene_tabla_comportamientos": true,
+   "gap": "Gerentes y directores sin agenda estándar documentada; cumplimiento medido solo en N1 (supervisores, 78%)."
+  },
+  {
+   "nombre": "Atracción e incorporación",
+   "categoria": "Reclutamiento e incorporación",
+   "dimension": "D1",
+   "objetivo": "Atraer e integrar personal operativo y técnico con rapidez y seguridad.",
+   "estandares": "Perfil de puesto, inducción de 3 días, programa padrino",
+   "informes": "Vacantes cubiertas, días para cubrir, bajas en 90 días",
+   "retroalimentacion": "Revisión semanal de vacantes",
+   "cadencia": "Semanal",
+   "kpi": "Días para cubrir vacante",
+   "kbi_declarados": false,
+   "mejora_documentada": false,
+   "tiene_tabla_comportamientos": false,
+   "gap": "Sin tabla de comportamientos ni medición de retención a 90 días, con rotación operativa de 6–7% mensual."
+  },
+  {
+   "nombre": "Sostenibilidad",
+   "categoria": "Sociedad y medio ambiente",
+   "dimension": "D1",
+   "objetivo": "Reducir el consumo de agua y energía y el impacto en las comunidades vecinas.",
+   "estandares": "Política ambiental, plan de ahorro de agua, gestión de efluentes",
+   "informes": "Agua m³/t, energía kWh/t, quejas vecinales",
+   "retroalimentacion": "Comité ambiental trimestral",
+   "cadencia": "Trimestral",
+   "kpi": "Agua m³/t; kWh/t",
+   "kbi_declarados": false,
+   "mejora_documentada": true,
+   "tiene_tabla_comportamientos": false,
+   "gap": "Medición de agua y energía solo en Beneficio Norte; residuos y huella de carbono sin serie."
+  },
+  {
+   "nombre": "Mi Idea Cuenta",
+   "categoria": "Generación e implementación de ideas",
+   "dimension": "D2",
+   "objetivo": "Que cada colaborador proponga e implemente mejoras en su puesto.",
+   "estandares": "Tarjeta de idea, tablero por línea, respuesta en 72 h, implementación por el autor",
+   "informes": "Ideas por colaborador, % implementadas, tiempo de respuesta",
+   "retroalimentacion": "Junta diaria de línea; revisión mensual por sede",
+   "cadencia": "Diaria / mensual",
+   "kpi": "Ideas por colaborador; % implementación",
+   "kbi_declarados": true,
+   "mejora_documentada": true,
+   "tiene_tabla_comportamientos": true,
+   "gap": "Fortaleza del grupo; ahorros de las ideas no se cuantifican ni se ligan al plan estratégico."
+  },
+  {
+   "nombre": "Solución de problemas",
+   "categoria": "Solución de problemas",
+   "dimension": "D2",
+   "objetivo": "Resolver problemas de raíz y escalarlos a tiempo.",
+   "estandares": "5 porqués, A3, escalamiento 15 min - 60 min - 24 h, lecciones de un punto",
+   "informes": "A3 abiertos/cerrados, recurrencia, tiempo de escalamiento",
+   "retroalimentacion": "Revisión semanal de A3 por gerente de planta",
+   "cadencia": "Diaria / semanal",
+   "kpi": "% problemas sin recurrencia a 90 días",
+   "kbi_declarados": true,
+   "mejora_documentada": true,
+   "tiene_tabla_comportamientos": true,
+   "gap": "Operadores de Beneficio Norte no participan en el análisis; A3 concentrados en ingeniería y calidad."
+  },
+  {
+   "nombre": "Gestión diaria",
+   "categoria": "Gestión visual",
+   "dimension": "D2",
+   "objetivo": "Ver el estado del proceso cada turno y reaccionar a las desviaciones.",
+   "estandares": "Tablero por línea (SQCDP), junta de 15 min N1–N3, hora por hora",
+   "informes": "Cumplimiento de juntas, acciones vencidas",
+   "retroalimentacion": "Junta diaria N1, N2 y N3",
+   "cadencia": "Diaria",
+   "kpi": "% juntas realizadas; % acciones a tiempo",
+   "kbi_declarados": true,
+   "mejora_documentada": true,
+   "tiene_tabla_comportamientos": true,
+   "gap": "Juntas sólidas en el turno de día; en el turno de noche de Beneficio Norte 61% de juntas realizadas."
+  },
+  {
+   "nombre": "5S",
+   "categoria": "Gestión visual",
+   "dimension": "D2",
+   "objetivo": "Lugares de trabajo ordenados, limpios e higiénicos que hagan visible lo anormal.",
+   "estandares": "Estándar 5S con fotografía, auditoría cruzada mensual entre sedes",
+   "informes": "Calificación 5S por área",
+   "retroalimentacion": "Revisión mensual por gerente de sede",
+   "cadencia": "Diaria / mensual",
+   "kpi": "Calificación 5S (meta 85%)",
+   "kbi_declarados": true,
+   "mejora_documentada": true,
+   "tiene_tabla_comportamientos": true,
+   "gap": "Fuerte vínculo con higiene e inocuidad; la auditoría mide condición, no comportamientos."
+  },
+  {
+   "nombre": "TPM y mantenimiento autónomo",
+   "categoria": "Automatización inteligente",
+   "dimension": "D2",
+   "objetivo": "Equipos confiables con operadores que cuidan su equipo.",
+   "estandares": "Pilares TPM, lección de un punto, tarjetas de anomalía, plan preventivo",
+   "informes": "Tiempo muerto, MTBF, % preventivo, tarjetas abiertas/cerradas",
+   "retroalimentacion": "Junta semanal de mantenimiento por sede",
+   "cadencia": "Diaria / semanal",
+   "kpi": "Tiempo muerto %; % preventivo",
+   "kbi_declarados": true,
+   "mejora_documentada": true,
+   "tiene_tabla_comportamientos": true,
+   "gap": "TPM maduro en Valor Agregado; Beneficio Norte en etapa 1 de mantenimiento autónomo."
+  },
+  {
+   "nombre": "Inocuidad y calidad",
+   "categoria": "Solución de problemas",
+   "dimension": "D2",
+   "objetivo": "Producto inocuo y conforme desde la recepción de aves y granos hasta el despacho.",
+   "estandares": "HACCP, FSSC 22000, BRCGS, PCC con verificación por turno, liberación positiva",
+   "informes": "Reclamos por 1,000 t, desviaciones de PCC, merma no planeada",
+   "retroalimentacion": "Reunión diaria de calidad; comité de inocuidad mensual",
+   "cadencia": "Diaria / mensual",
+   "kpi": "Reclamos por 1,000 t; desviaciones PCC",
+   "kbi_declarados": true,
+   "mejora_documentada": true,
+   "tiene_tabla_comportamientos": true,
+   "gap": "Sin rendimiento a la primera (FPY) ni costo de calidad; merma no planeada medida solo desde 2025."
+  },
+  {
+   "nombre": "Producción y flujo",
+   "categoria": "Gestión visual",
+   "dimension": "D2",
+   "objetivo": "Producir lo que el cliente pide con producto fresco y mínimo inventario.",
+   "estandares": "Plan diario por pedido, supermercado de empaque, FIFO en cámaras",
+   "informes": "Cumplimiento de plan, días de inventario, OTIF",
+   "retroalimentacion": "Reunión diaria de planeación y ventas (S&OP semanal)",
+   "cadencia": "Diaria / semanal",
+   "kpi": "Cumplimiento de plan; OTIF",
+   "kbi_declarados": true,
+   "mejora_documentada": false,
+   "tiene_tabla_comportamientos": true,
+   "gap": "Lead time pedido-entrega no medido; flujo pull solo en empaque de Beneficio Norte."
+  },
+  {
+   "nombre": "Innovación de productos",
+   "categoria": "Innovación",
+   "dimension": "D2",
+   "objetivo": "Lanzar productos de valor agregado que respondan a tendencias del consumidor.",
+   "estandares": "Stage-gate de 5 etapas, panel sensorial, pruebas de vida útil",
+   "informes": "Proyectos por etapa, lanzamientos al año",
+   "retroalimentacion": "Comité de innovación mensual",
+   "cadencia": "Mensual",
+   "kpi": "Lanzamientos por año",
+   "kbi_declarados": false,
+   "mejora_documentada": false,
+   "tiene_tabla_comportamientos": false,
+   "gap": "Sin KBI ni medición de ventas de productos nuevos; no hay sistema de innovación de procesos."
+  },
+  {
+   "nombre": "Digitalización",
+   "categoria": "Automatización inteligente",
+   "dimension": "D2",
+   "objetivo": "Capturar datos de proceso en tiempo real para decidir rápido.",
+   "estandares": "MES piloto (Valor Agregado), sensores de cadena de frío, tableros en línea",
+   "informes": "Disponibilidad de datos, alarmas de temperatura atendidas",
+   "retroalimentacion": "No declarada",
+   "cadencia": "No declarada",
+   "kpi": "Alarmas atendidas a tiempo",
+   "kbi_declarados": false,
+   "mejora_documentada": false,
+   "tiene_tabla_comportamientos": false,
+   "gap": "MES solo en piloto; sin ficha ni dueño claro en Beneficio Norte y Alimento Balanceado."
+  },
+  {
+   "nombre": "Despliegue de la estrategia",
+   "categoria": "Despliegue de la estrategia",
+   "dimension": "D3",
+   "objetivo": "Desplegar el Plan Estratégico 2025–2027 a todas las sedes y niveles.",
+   "estandares": "Matriz X corporativa, objetivos por sede, revisión trimestral de avance",
+   "informes": "Avance de iniciativas estratégicas, BSC",
+   "retroalimentacion": "Revisión trimestral del comité de dirección",
+   "cadencia": "Trimestral / anual",
+   "kpi": "% avance de iniciativas estratégicas",
+   "kbi_declarados": false,
+   "mejora_documentada": false,
+   "tiene_tabla_comportamientos": true,
+   "gap": "No hay catchball ni despliegue a supervisores; los objetivos de piso no se conectan con la matriz X."
+  },
+  {
+   "nombre": "Comunicación Conectados",
+   "categoria": "Comunicación",
+   "dimension": "D3",
+   "objetivo": "Que todos conozcan el propósito, los resultados y las prioridades del mes.",
+   "estandares": "Cascada mensual en 3 niveles, radio interna, pantallas en comedores",
+   "informes": "% turnos que reciben la cascada, encuesta de comprensión",
+   "retroalimentacion": "Encuesta trimestral de comunicación",
+   "cadencia": "Mensual / trimestral",
+   "kpi": "% de turnos con cascada realizada",
+   "kbi_declarados": true,
+   "mejora_documentada": false,
+   "tiene_tabla_comportamientos": true,
+   "gap": "En Beneficio Norte la cascada llega al 55% de los turnos; Q08 (propósito) baja en 2026."
+  },
+  {
+   "nombre": "Balanced Scorecard",
+   "categoria": "Medición y reportes",
+   "dimension": "D3",
+   "objetivo": "Medir el desempeño del grupo y de cada sede con indicadores homologados.",
+   "estandares": "BSC corporativo y por sede en Power BI, fichas técnicas de KPI",
+   "informes": "BSC mensual",
+   "retroalimentacion": "Revisión mensual de resultados por sede",
+   "cadencia": "Mensual",
+   "kpi": "Cumplimiento de metas del BSC",
+   "kbi_declarados": false,
+   "mejora_documentada": true,
+   "tiene_tabla_comportamientos": false,
+   "gap": "Fichas para 70% de los KPI; metas de OTIF y merma distintas entre BSC corporativo y tablero de sede."
+  },
+  {
+   "nombre": "Auditorías internas integradas",
+   "categoria": "Evaluación (auditorías)",
+   "dimension": "D3",
+   "objetivo": "Verificar el cumplimiento de inocuidad, seguridad, 5S y rutinas.",
+   "estandares": "Programa anual integrado, auditores certificados, auditoría de rutina del líder (2026)",
+   "informes": "No conformidades por sede, cierre a tiempo",
+   "retroalimentacion": "Reunión de cierre y seguimiento mensual",
+   "cadencia": "Mensual / semestral",
+   "kpi": "% NC cerradas a tiempo",
+   "kbi_declarados": true,
+   "mejora_documentada": true,
+   "tiene_tabla_comportamientos": true,
+   "gap": "Evalúa cumplimiento y rutinas, pero no comportamientos de La Receta ni madurez de sistemas."
+  },
+  {
+   "nombre": "Voz del cliente",
+   "categoria": "Voz del cliente",
+   "dimension": "D3",
+   "objetivo": "Conocer lo que valora cada canal y responder rápido a sus reclamos.",
+   "estandares": "NPS trimestral por canal, gestión de reclamos con causa raíz, visitas a clientes clave",
+   "informes": "NPS, reclamos, tiempo de respuesta",
+   "retroalimentacion": "Comité comercial-operaciones mensual",
+   "cadencia": "Mensual / trimestral",
+   "kpi": "NPS; tiempo de respuesta a reclamos",
+   "kbi_declarados": true,
+   "mejora_documentada": true,
+   "tiene_tabla_comportamientos": true,
+   "gap": "La información de clientes no llega a las juntas de línea; supervisores no conocen el NPS de su producto."
+  },
+  {
+   "nombre": "Desarrollo de proveedores y granjas",
+   "categoria": "Desarrollo de proveedores",
+   "dimension": "D3",
+   "objetivo": "Asegurar insumos y aves de calidad con proveedores y granjas que mejoran.",
+   "estandares": "Scorecard trimestral, visitas técnicas, programa de conversión alimenticia",
+   "informes": "Scorecard de 48 proveedores, conversión alimenticia por granja",
+   "retroalimentacion": "Revisión trimestral con proveedores",
+   "cadencia": "Trimestral",
+   "kpi": "Scorecard proveedores (meta 90%)",
+   "kbi_declarados": true,
+   "mejora_documentada": true,
+   "tiene_tabla_comportamientos": true,
+   "gap": "Programa sólido con granjas integradas; proveedores de empaque sin plan de desarrollo."
+  }
+ ],
+ "indicadores": [
+  {
+   "categoria": "Seguridad, ambiente y moral",
+   "indicador": "Ideas por colaborador e implementación",
+   "tipo_shingo": "Fuertemente recomendada",
+   "se_mide": "Sí",
+   "unidad": "Ideas/colab./mes",
+   "sentido": "Subir",
+   "meta": "0.30 (2024) · 0.35 (2025) · 0.40 (2026)",
+   "anios_con_datos": 3,
+   "lectura": "",
+   "serie": [
+    {
+     "periodo": "2022",
+     "valor": 10.0,
+     "meta": null
+    },
+    {
+     "periodo": "2023",
+     "valor": 11.5,
+     "meta": 12.0
+    },
+    {
+     "periodo": "2024",
+     "valor": 13.0,
+     "meta": 12.0
+    },
+    {
+     "periodo": "2025",
+     "valor": 14.5,
+     "meta": 12.0
+    }
+   ]
+  },
+  {
+   "categoria": "Seguridad, ambiente y moral",
+   "indicador": "Near-misses (casi accidentes) reportados",
+   "tipo_shingo": "Fuertemente recomendada",
+   "se_mide": "Sí",
+   "unidad": "Eventos/mes",
+   "sentido": "Subir (reporte)",
+   "meta": "60 (2025) · 80 (2026)",
+   "anios_con_datos": 2,
+   "lectura": "",
+   "serie": [
+    {
+     "periodo": "2022",
+     "valor": 11.0,
+     "meta": null
+    },
+    {
+     "periodo": "2023",
+     "valor": 12.5,
+     "meta": 12.0
+    },
+    {
+     "periodo": "2024",
+     "valor": 14.0,
+     "meta": 12.0
+    },
+    {
+     "periodo": "2025",
+     "valor": 15.5,
+     "meta": 12.0
+    }
+   ]
+  },
+  {
+   "categoria": "Seguridad, ambiente y moral",
+   "indicador": "Encuesta de compromiso (Q12)",
+   "tipo_shingo": "Fuertemente recomendada",
+   "se_mide": "Sí",
+   "unidad": "Media 1–5",
+   "sentido": "Subir",
+   "meta": "≥ 3.80",
+   "anios_con_datos": 5,
+   "lectura": "",
+   "serie": [
+    {
+     "periodo": "2022",
+     "valor": 12.0,
+     "meta": null
+    },
+    {
+     "periodo": "2023",
+     "valor": 13.5,
+     "meta": 12.0
+    },
+    {
+     "periodo": "2024",
+     "valor": 15.0,
+     "meta": 12.0
+    },
+    {
+     "periodo": "2025",
+     "valor": 16.5,
+     "meta": 12.0
+    }
+   ]
+  },
+  {
+   "categoria": "Seguridad, ambiente y moral",
+   "indicador": "Rotación de personal",
+   "tipo_shingo": "Fuertemente recomendada",
+   "se_mide": "Sí",
+   "unidad": "% mensual",
+   "sentido": "Bajar",
+   "meta": "6.0%",
+   "anios_con_datos": 3,
+   "lectura": "",
+   "serie": [
+    {
+     "periodo": "2022",
+     "valor": 13.0,
+     "meta": null
+    },
+    {
+     "periodo": "2023",
+     "valor": 14.5,
+     "meta": 12.0
+    },
+    {
+     "periodo": "2024",
+     "valor": 16.0,
+     "meta": 12.0
+    },
+    {
+     "periodo": "2025",
+     "valor": 17.5,
+     "meta": 12.0
+    }
+   ]
+  },
+  {
+   "categoria": "Seguridad, ambiente y moral",
+   "indicador": "TRIR (12 meses móviles)",
+   "tipo_shingo": "Apoyo",
+   "se_mide": "Sí",
+   "unidad": "Índice",
+   "sentido": "Bajar",
+   "meta": "2.5",
+   "anios_con_datos": 3,
+   "lectura": ""
+  },
+  {
+   "categoria": "Seguridad, ambiente y moral",
+   "indicador": "Ausentismo",
+   "tipo_shingo": "Apoyo",
+   "se_mide": "Sí",
+   "unidad": "%",
+   "sentido": "Bajar",
+   "meta": "2.5%",
+   "anios_con_datos": 3,
+   "lectura": ""
+  },
+  {
+   "categoria": "Seguridad, ambiente y moral",
+   "indicador": "Consumo de agua (m³ por tonelada)",
+   "tipo_shingo": "Apoyo",
+   "se_mide": "Parcial",
+   "unidad": "m³/t",
+   "sentido": "Bajar",
+   "meta": "7.0 m³/t",
+   "anios_con_datos": 3,
+   "lectura": ""
+  },
+  {
+   "categoria": "Finanzas, costo y productividad",
+   "indicador": "Margen EBITDA",
+   "tipo_shingo": "Apoyo",
+   "se_mide": "Sí",
+   "unidad": "% ventas",
+   "sentido": "Subir",
+   "meta": "11%",
+   "anios_con_datos": 3,
+   "lectura": ""
+  },
+  {
+   "categoria": "Finanzas, costo y productividad",
+   "indicador": "Días de inventario",
+   "tipo_shingo": "Fuertemente recomendada",
+   "se_mide": "Sí",
+   "unidad": "Días",
+   "sentido": "Bajar",
+   "meta": "18 días",
+   "anios_con_datos": 3,
+   "lectura": ""
+  },
+  {
+   "categoria": "Finanzas, costo y productividad",
+   "indicador": "Productividad del efectivo (flujo de caja)",
+   "tipo_shingo": "Fuertemente recomendada",
+   "se_mide": "No",
+   "unidad": "-",
+   "sentido": "Subir",
+   "meta": "No definida",
+   "anios_con_datos": 0,
+   "lectura": ""
+  },
+  {
+   "categoria": "Finanzas, costo y productividad",
+   "indicador": "Ventas anuales",
+   "tipo_shingo": "Apoyo",
+   "se_mide": "Sí",
+   "unidad": "MUSD",
+   "sentido": "Subir",
+   "meta": "1,100 MUSD (2026)",
+   "anios_con_datos": 11,
+   "lectura": ""
+  },
+  {
+   "categoria": "Finanzas, costo y productividad",
+   "indicador": "Tiempo muerto no planeado (Valor Agregado)",
+   "tipo_shingo": "Apoyo",
+   "se_mide": "Sí",
+   "unidad": "% del tiempo programado",
+   "sentido": "Bajar",
+   "meta": "3.5%",
+   "anios_con_datos": 1,
+   "lectura": ""
+  },
+  {
+   "categoria": "Finanzas, costo y productividad",
+   "indicador": "Productividad de mano de obra",
+   "tipo_shingo": "Apoyo",
+   "se_mide": "Sí",
+   "unidad": "kg/hora-hombre",
+   "sentido": "Subir",
+   "meta": "75 kg/HH",
+   "anios_con_datos": 3,
+   "lectura": ""
+  },
+  {
+   "categoria": "Entrega",
+   "indicador": "OTIF (entregas a tiempo y completas)",
+   "tipo_shingo": "Fuertemente recomendada",
+   "se_mide": "Sí",
+   "unidad": "%",
+   "sentido": "Subir",
+   "meta": "96% (BSC) / 95% (tablero sede)",
+   "anios_con_datos": 3,
+   "lectura": ""
+  },
+  {
+   "categoria": "Entrega",
+   "indicador": "Tiempo total pedido-entrega (lead time)",
+   "tipo_shingo": "Fuertemente recomendada",
+   "se_mide": "No",
+   "unidad": "Horas",
+   "sentido": "Bajar",
+   "meta": "No definida",
+   "anios_con_datos": 0,
+   "lectura": ""
+  },
+  {
+   "categoria": "Entrega",
+   "indicador": "Pedidos no atendidos (fill rate)",
+   "tipo_shingo": "Apoyo",
+   "se_mide": "Parcial",
+   "unidad": "%",
+   "sentido": "Bajar",
+   "meta": "1.5%",
+   "anios_con_datos": 1,
+   "lectura": ""
+  },
+  {
+   "categoria": "Calidad",
+   "indicador": "Reclamos de clientes por 1,000 t despachadas",
+   "tipo_shingo": "Fuertemente recomendada",
+   "se_mide": "Sí",
+   "unidad": "Reclamos/1,000 t",
+   "sentido": "Bajar",
+   "meta": "1.2",
+   "anios_con_datos": 3,
+   "lectura": ""
+  },
+  {
+   "categoria": "Calidad",
+   "indicador": "Merma no planeada / rendimiento a la primera",
+   "tipo_shingo": "Fuertemente recomendada",
+   "se_mide": "Parcial",
+   "unidad": "% merma",
+   "sentido": "Bajar",
+   "meta": "2.0% (BSC) / 2.2% (sede)",
+   "anios_con_datos": 2,
+   "lectura": ""
+  },
+  {
+   "categoria": "Calidad",
+   "indicador": "Costo total de calidad",
+   "tipo_shingo": "Apoyo",
+   "se_mide": "No",
+   "unidad": "USD",
+   "sentido": "Bajar",
+   "meta": "No definida",
+   "anios_con_datos": 0,
+   "lectura": ""
+  },
+  {
+   "categoria": "Satisfacción del cliente",
+   "indicador": "NPS de clientes (trimestral)",
+   "tipo_shingo": "Fuertemente recomendada",
+   "se_mide": "Sí",
+   "unidad": "Puntos NPS",
+   "sentido": "Subir",
+   "meta": "45",
+   "anios_con_datos": 3,
+   "lectura": ""
+  },
+  {
+   "categoria": "Satisfacción del cliente",
+   "indicador": "Participación de mercado",
+   "tipo_shingo": "Fuertemente recomendada",
+   "se_mide": "Sí",
+   "unidad": "%",
+   "sentido": "Subir",
+   "meta": "33%",
+   "anios_con_datos": 3,
+   "lectura": ""
+  },
+  {
+   "categoria": "Satisfacción del cliente",
+   "indicador": "Retención de clientes clave",
+   "tipo_shingo": "Apoyo",
+   "se_mide": "Parcial",
+   "unidad": "%",
+   "sentido": "Subir",
+   "meta": "95%",
+   "anios_con_datos": 0,
+   "lectura": ""
+  },
+  {
+   "categoria": "Satisfacción del cliente",
+   "indicador": "Clientes activos (canal moderno e institucional)",
+   "tipo_shingo": "Apoyo",
+   "se_mide": "Sí",
+   "unidad": "Clientes",
+   "sentido": "Subir",
+   "meta": "+5% anual",
+   "anios_con_datos": 2,
+   "lectura": ""
+  }
+ ],
+ "poblacion": [
+  {
+   "nivel": "ejecutivos",
+   "sede": "Total",
+   "total": 57
+  },
+  {
+   "nivel": "gerentes",
+   "sede": "Total",
+   "total": 226
+  },
+  {
+   "nivel": "miembros",
+   "sede": "Total",
+   "total": 2547
+  }
+ ],
+ "sintesis": {
+  "resumen": "Pre-score documental de 477/1,000 (48%) con datos simulados: a 23 puntos del rango de referencia de Shingo Bronce (500). Mejora continua es la dimensión más fuerte (176/350, 50%) y Alineación empresarial la más débil (83/200, 41%). Alineación entre roles de 88%: los miembros del equipo quedan 19 puntos debajo de los líderes en Alineación empresarial.",
+  "fortalezas": "Mi Idea Cuenta con participación medible (0.42 ideas por colaborador al mes), inocuidad en la fuente con reclamos a la baja, TPM maduro en Valor Agregado, encuesta Q12 en mejora continua desde 2022 y 14 de 23 medidas con 3 años de datos.",
+  "oportunidades": "Estrategia sin despliegue a supervisores y piso; seguridad de Beneficio Norte en deterioro (TRIR 4.1); turno de noche con juntas, reconocimiento y cascada incompletos; flujo y jalón incipientes.",
+  "acciones": "1) Desplegar la matriz X con catchball hasta los tableros de línea; 2) rediseñar el sistema Cero Daño para trozado con ergonomía y KBI por turno; 3) medir por turno juntas, reconocimiento y cascada; 4) medir lead time y extender el jalón a Valor Agregado."
+ },
+ "documentos_analizados": [
+  {
+   "nombre": "05_Reporte_Integral.docx",
+   "leido": "texto"
+  }
+ ],
+ "encuesta": [
+  {
+   "pregunta": "Sé lo que se espera de mí",
+   "anio": 2024,
+   "media": 4.1
+  },
+  {
+   "pregunta": "Sé lo que se espera de mí",
+   "anio": 2025,
+   "media": 4.25
+  },
+  {
+   "pregunta": "Tengo los materiales",
+   "anio": 2024,
+   "media": 3.6
+  },
+  {
+   "pregunta": "Tengo los materiales",
+   "anio": 2025,
+   "media": 3.75
+  },
+  {
+   "pregunta": "Alguien se preocupa por mí",
+   "anio": 2024,
+   "media": 3.9
+  },
+  {
+   "pregunta": "Alguien se preocupa por mí",
+   "anio": 2025,
+   "media": 4.05
+  }
+ ],
+ "sintesis_secciones": [
+  {
+   "seccion": "Principios y comportamientos",
+   "hallazgos": "Hallazgo de Principios y comportamientos",
+   "fortalezas": "Fortaleza de Principios y comportamientos",
+   "oportunidades": "Oportunidad de Principios y comportamientos",
+   "acciones": "Acción de Principios y comportamientos"
+  },
+  {
+   "seccion": "Sistemas",
+   "hallazgos": "Hallazgo de Sistemas",
+   "fortalezas": "Fortaleza de Sistemas",
+   "oportunidades": "Oportunidad de Sistemas",
+   "acciones": "Acción de Sistemas"
+  },
+  {
+   "seccion": "Resultados",
+   "hallazgos": "Hallazgo de Resultados",
+   "fortalezas": "Fortaleza de Resultados",
+   "oportunidades": "Oportunidad de Resultados",
+   "acciones": "Acción de Resultados"
+  },
+  {
+   "seccion": "Cultura y seguridad",
+   "hallazgos": "Hallazgo de Cultura y seguridad",
+   "fortalezas": "Fortaleza de Cultura y seguridad",
+   "oportunidades": "Oportunidad de Cultura y seguridad",
+   "acciones": "Acción de Cultura y seguridad"
+  },
+  {
+   "seccion": "Hallazgos y gaps",
+   "hallazgos": "Hallazgo de Hallazgos y gaps",
+   "fortalezas": "Fortaleza de Hallazgos y gaps",
+   "oportunidades": "Oportunidad de Hallazgos y gaps",
+   "acciones": "Acción de Hallazgos y gaps"
+  },
+  {
+   "seccion": "Guía presencial",
+   "hallazgos": "Hallazgo de Guía presencial",
+   "fortalezas": "Fortaleza de Guía presencial",
+   "oportunidades": "Oportunidad de Guía presencial",
+   "acciones": "Acción de Guía presencial"
+  }
+ ],
+ "checklist": [
+  {
+   "clave": "G1",
+   "estado": "Entregado",
+   "evidencia": "Documento G1"
+  },
+  {
+   "clave": "G2",
+   "estado": "Parcial",
+   "evidencia": "Documento G2"
+  },
+  {
+   "clave": "G3",
+   "estado": "No entregado",
+   "evidencia": "Documento G3"
+  },
+  {
+   "clave": "RC1",
+   "estado": "Entregado",
+   "evidencia": "Documento RC1"
+  },
+  {
+   "clave": "U1",
+   "estado": "Entregado",
+   "evidencia": "Documento U1"
+  }
+ ]
+}

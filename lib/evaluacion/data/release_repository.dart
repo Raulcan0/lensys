@@ -7,8 +7,8 @@ import 'package:path/path.dart' as p;
 class ReleaseInfo {
   final String appId;
   final String plataforma; // 'android' | 'windows'
-  final String version;    // '1.2.3'
-  final int build;         // 45
+  final String version; // '1.2.3'
+  final int build; // 45
   final String url;
   final String? notas;
   final bool obligatoria;
@@ -44,15 +44,16 @@ class ReleasesService {
   }) async {
     final plataforma = Platform.isAndroid ? 'android' : 'windows';
 
-    final row = await _db
-        .from('releases')
-        .select()
-        .eq('app_id', appId)
-        .eq('plataforma', plataforma)
-        .eq('canal', canal)
-        .order('build', ascending: false)
-        .limit(1)
-        .maybeSingle();
+    final row =
+        await _db
+            .from('releases')
+            .select()
+            .eq('app_id', appId)
+            .eq('plataforma', plataforma)
+            .eq('canal', canal)
+            .order('build', ascending: false)
+            .limit(1)
+            .maybeSingle();
 
     if (row == null) return null;
     final rel = ReleaseInfo.fromMap(row);
@@ -63,7 +64,9 @@ class ReleasesService {
       final raw = rel.url;
       if (raw.isNotEmpty && !raw.toLowerCase().startsWith('http')) {
         try {
-          final signed = await _db.storage.from('releases').createSignedUrl(raw, 60 * 60);
+          final signed = await _db.storage
+              .from('releases')
+              .createSignedUrl(raw, 60 * 60);
           if (signed.isNotEmpty) {
             return ReleaseInfo(
               appId: rel.appId,
@@ -92,7 +95,10 @@ class ReleasesService {
   /// Descarga el ejecutable/archivo apuntado por [info.url] (puede ser una URL pública
   /// o un storage path que ya fue convertido a signed URL por fetchLatestRelease).
   /// Guarda el archivo en temporal y lo ejecuta (Windows). Devuelve true si se lanzó.
-  Future<bool> downloadAndLaunchRelease(ReleaseInfo info, {void Function(double progress)? onProgress}) async {
+  Future<bool> downloadAndLaunchRelease(
+    ReleaseInfo info, {
+    void Function(double progress)? onProgress,
+  }) async {
     try {
       final uri = Uri.parse(info.url);
       final client = http.Client();

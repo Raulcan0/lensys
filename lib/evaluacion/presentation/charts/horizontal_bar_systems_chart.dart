@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:lensys/evaluacion/domain/shingo_catalogo.dart';
 import 'dart:math';
 
 class HorizontalBarSystemsChart extends StatelessWidget {
   final Map<String, Map<String, double>> data;
   final double minY;
   final double maxY;
-  final List<String> sistemasOrdenados;
 
-  static const List<String> _sistemasOrdenados = ShingoCatalogo.sistemas;
+  /// Sistemas del eje X, en orden. Si está vacía se usan las claves de
+  /// [data] (que ya vienen en el orden del catálogo de sistemas asociados).
+  final List<String> sistemasOrdenados;
 
   const HorizontalBarSystemsChart({
     super.key,
@@ -22,7 +22,7 @@ class HorizontalBarSystemsChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sistemas =
-        sistemasOrdenados.isNotEmpty ? sistemasOrdenados : _sistemasOrdenados;
+        sistemasOrdenados.isNotEmpty ? sistemasOrdenados : data.keys.toList();
     if (sistemas.isEmpty) {
       return const Center(child: Text('No hay datos'));
     }
